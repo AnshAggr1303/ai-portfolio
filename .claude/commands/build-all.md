@@ -20,6 +20,8 @@ Loop:
    c. PASS and CI green → `gh pr merge <pr> --auto --squash --delete-branch`, then wait for it to merge.
       Once merged, close the issue yourself (PRs into `redesign` do not auto-close issues):
       `gh issue close <n> --comment "Merged in #<pr> into redesign"`.
+      Once merged, close the issue yourself (PRs into `redesign` do not auto-close issues):
+      `gh issue close <n> --comment "Merged in #<pr> into redesign"`.
    d. FAIL or red CI → send the builder the verifier's list / the failing log and ask it to fix the
       same branch. Re-verify. After 2 failed fix rounds: label the issue `blocked`, comment the reasons,
       close nothing, move on.
