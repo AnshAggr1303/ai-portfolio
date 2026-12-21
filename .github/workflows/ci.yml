@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [redesign, main]
+  push:
+    branches: [redesign]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # Builds must not need real keys; the chat route reads them only at request time.
+      GEMINI_API_KEY_1: ci-placeholder
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: npm test --if-present
+
+      - name: E2E smoke (if tests exist)
+        run: |
+          if [ -d e2e ]; then
+            npx playwright install --with-deps chromium
+            npx playwright test
+          else
+            echo "no e2e/ yet, skipping"
+          fi
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Proves the repo works as a template with only the sample content (added by task 27).
+  template:
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('examples/starter-content/**') != '' }}
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY_1: ci-placeholder
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Swap in starter content
+        run: |
+          rm -rf content public/me
+          cp -R examples/starter-content/content content
+          cp -R examples/starter-content/public-me public/me 2>/dev/null || true
+      - run: npm run build

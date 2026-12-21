@@ -1,0 +1,170 @@
+[
+ {
+  "n": 1,
+  "title": "[01] CI: lint, type-check, build, Playwright smoke test",
+  "phase": "Foundation",
+  "body": "**Phase:** Foundation\n\n**Needs:** none\n\n**Done when:**\n- [ ] `.github/workflows/ci.yml` runs on every PR into `redesign` and passes on the current code\n- [ ] An `e2e/smoke.spec.ts` opens `/`, types a question into the chat box and sees the chat view load (mock the API route in the test)\n- [ ] `npm run lint` and `npx tsc --noEmit` pass with zero errors\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 2,
+  "title": "[02] Pin dependencies and remove unused packages and config",
+  "phase": "Foundation",
+  "body": "**Phase:** Foundation\n\n**Needs:** #P1\n\n**Done when:**\n- [ ] No dependency in package.json uses `latest`; versions pinned to what currently installs\n- [ ] Unused dependencies and leftover config files removed (list them in the PR)\n- [ ] Clean `npm ci && npm run build` works\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 3,
+  "title": "[03] Delete dead components",
+  "phase": "Foundation",
+  "body": "**Phase:** Foundation\n\n**Needs:** #P1\n\n**Done when:**\n- [ ] MoreOptionsPanel.tsx, MoreSectionDrawer.tsx and ChatLanding.tsx removed (confirm nothing imports them first)\n- [ ] Any other component with zero imports is listed in the PR and removed\n- [ ] Build and smoke test pass\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 4,
+  "title": "[04] Move all personal content into content/ and portfolio.config.ts",
+  "phase": "Template",
+  "body": "**Phase:** Template\n\n**Needs:** #P1\n\n**Done when:**\n- [ ] `content/` holds profile, projects, experience, skills, fun, quick questions and knowledge files as described in docs/design-spec.md section Content\n- [ ] `portfolio.config.ts` holds site title, accent, logo paths and which sections show\n- [ ] `grep -ri 'ansh' src/` finds nothing except comments; the site looks identical\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 5,
+  "title": "[05] Content schema with zod validation",
+  "phase": "Template",
+  "body": "**Phase:** Template\n\n**Needs:** #P4\n\n**Done when:**\n- [ ] Every content file is parsed through a zod schema at build time\n- [ ] A missing or wrong field fails the build with the file path and field name\n- [ ] A test covers one valid and one broken sample\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 6,
+  "title": "[06] Build the chat knowledge base from content/",
+  "phase": "Template",
+  "body": "**Phase:** Template\n\n**Needs:** #P4\n\n**Done when:**\n- [ ] The chat system prompt and RAG chunks are generated from `content/` at build time\n- [ ] Changing a project's markdown changes what the chat answers (test with a mock)\n- [ ] The persona name comes from profile.md, nothing hard-coded\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 7,
+  "title": "[07] /api/chat: input caps and validation",
+  "phase": "Security",
+  "body": "**Phase:** Security\n\n**Needs:** #P1\n\n**Done when:**\n- [ ] Request body validated with zod; message max 1,000 characters; history max 20 messages\n- [ ] Oversized or malformed requests return 400/413 without calling the model\n- [ ] Tests cover each rejection\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 8,
+  "title": "[08] /api/chat: rate limiting per IP",
+  "phase": "Security",
+  "body": "**Phase:** Security\n\n**Needs:** #P7\n\n**Done when:**\n- [ ] 20 requests per minute per IP; the 21st returns 429 with Retry-After\n- [ ] Works without any external account (in-memory); PR notes that a shared store (Upstash) is needed for exact limits on Netlify and leaves an adapter interface for it\n- [ ] Test covers the limit\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 9,
+  "title": "[09] API key manager: rotation, cool-down, no key leakage",
+  "phase": "Security",
+  "body": "**Phase:** Security\n\n**Needs:** #P1\n\n**Done when:**\n- [ ] On 429/quota errors the key is cooled down and the next key is used\n- [ ] Keys never appear in logs, errors or responses; errors to the browser are generic\n- [ ] Unit tests cover rotation and all-keys-exhausted\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 10,
+  "title": "[10] Security headers and CSP; remove wildcard image domain",
+  "phase": "Security",
+  "body": "**Phase:** Security\n\n**Needs:** #P1\n\n**Done when:**\n- [ ] Headers set (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame-ancestors) in next.config or netlify.toml\n- [ ] CSP allows what the site actually needs (WebGL, fonts, Gemini calls are server-side) and nothing broader\n- [ ] `remotePatterns` lists exact hosts only\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 11,
+  "title": "[11] Convert images to WebP/AVIF and use next/image properly",
+  "phase": "Performance",
+  "body": "**Phase:** Performance\n\n**Needs:** #P3\n\n**Done when:**\n- [ ] All raster images in public/ converted to WebP (keep originals out of the bundle)\n- [ ] Every image uses next/image with width/height or sizes; above-the-fold images use priority\n- [ ] Lighthouse mobile performance >= 90 on the branch preview (paste the score)\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 12,
+  "title": "[12] Dark theme tokens, background and fonts",
+  "phase": "Design",
+  "body": "**Phase:** Design\n\n**Needs:** #P4\n\n**Done when:**\n- [ ] Tokens from docs/design-spec.md section Tokens defined once (CSS variables)\n- [ ] Every page uses the same background: #P141517 + static glow layers + dot grid\n- [ ] Inter and JetBrains Mono loaded with next/font\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 13,
+  "title": "[13] Add tactile-glass-ui with a fallback wrapper",
+  "phase": "Design",
+  "body": "**Phase:** Design\n\n**Needs:** #P12\n\n**Done when:**\n- [ ] `tactile-glass-ui` pinned in package.json\n- [ ] A `GlassSurface` client component wraps TactileGlassFx and renders a CSS fallback when WebGL2 is missing or reduced motion is on\n- [ ] Glass props match docs/design-spec.md section Glass (no rainbow aura)\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 14,
+  "title": "[14] Landing page redesign",
+  "phase": "Design",
+  "body": "**Phase:** Design\n\n**Needs:** #P13\n\n**Done when:**\n- [ ] Drawn logo from content (white on dark), heading 'AI Portfolio' all white, sizes per spec\n- [ ] Fluid cursor ported from docs/reference/fluid-cursor.js: only on pointer movement, sleeps when idle, colours in the 185-265 hue band\n- [ ] Glass input and 5 tiles per spec; screenshots at 1280 and 375 px in the PR\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 15,
+  "title": "[15] Chat view redesign",
+  "phase": "Design",
+  "body": "**Phase:** Design\n\n**Needs:** #P13\n\n**Done when:**\n- [ ] Composer, quick chips, message bubbles (#P0071E3) and profile card per spec\n- [ ] Profile photo has no animated border or hover beam\n- [ ] Screenshots at 1280 and 375 px\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 16,
+  "title": "[16] Project cards with 3D tilt, filter tabs and detail sheet",
+  "phase": "Design",
+  "body": "**Phase:** Design\n\n**Needs:** #P13, #P6\n\n**Done when:**\n- [ ] Cards are TactileCreditCard (224x320, radius 24, tilt3d, maxTilt 12, auroraFlow 0, fluidAuraWidth 0, fluidBrightness 0) with the custom face from docs/reference/tactile-mount.jsx\n- [ ] Card face: project icon, category, title, stack, year; no name, no contactless icon, no network circles\n- [ ] Tabs All/AI/Data/SaaS filter cards; detail sheet close button per spec; fallback CSS card without WebGL\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 17,
+  "title": "[17] Resume, internship, contacts and adventure cards",
+  "phase": "Design",
+  "body": "**Phase:** Design\n\n**Needs:** #P13\n\n**Done when:**\n- [ ] Each uses GlassSurface with tilt: contacts 12, adventure 12, resume 8, internship 6 degrees\n- [ ] Buttons inside still work (glass sits behind content)\n- [ ] Screenshots at 1280 and 375 px\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 18,
+  "title": "[18] More drawer and skills chips",
+  "phase": "Design",
+  "body": "**Phase:** Design\n\n**Needs:** #P13\n\n**Done when:**\n- [ ] More drawer as a dark glass sheet per spec\n- [ ] Skills stay small dark chips (CSS only, no WebGL)\n- [ ] Matches spec\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 19,
+  "title": "[19] Mobile layouts and reduced motion",
+  "phase": "Design",
+  "body": "**Phase:** Design\n\n**Needs:** #P14, #P15, #P16, #P17, #P18\n\n**Done when:**\n- [ ] No horizontal scroll at 375 px on any page\n- [ ] Project cards scroll horizontally with snap on mobile\n- [ ] With prefers-reduced-motion: no tilt, no cursor trail, no sheen\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 20,
+  "title": "[20] Add Memory Mesh project",
+  "phase": "Content",
+  "body": "**Phase:** Content\n\n**Needs:** #P16\n\n**Done when:**\n- [ ] `content/projects/memory-mesh.md` written from ~/learnbackend/MemoryMesh (read its README and code): one-liner, problem, how it works, stack (FastAPI, Neo4j, local embeddings, MCP server, Next.js), SpectoV SNH'26 AI-03, repo link\n- [ ] Media from ~/portfolio-media/memorymesh: video compressed with ffmpeg to H.264 MP4 under 8 MB + WebP poster; screenshots to WebP\n- [ ] If the media folder is empty, ship text-only and comment that on this issue\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 21,
+  "title": "[21] Add Sahayak project",
+  "phase": "Content",
+  "body": "**Phase:** Content\n\n**Needs:** #P16\n\n**Done when:**\n- [ ] `content/projects/sahayak.md` written from ~/learnbackend/sahayak: voice agent for UP welfare schemes (ration card, income certificate, pension), Sarvam STT/TTS, Groq/Gemini; Ansh built the agent backend; teammate Yash Dagar credited; live link https://sahayak-voice.netlify.app\n- [ ] Media from ~/portfolio-media/sahayak as in the Memory Mesh issue\n- [ ] Filter tab AI\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 22,
+  "title": "[22] Favicon, app icons and social preview image",
+  "phase": "Content",
+  "body": "**Phase:** Content\n\n**Needs:** #P14\n\n**Done when:**\n- [ ] Favicon and apple-touch icons generated from public/brand/logo-black.png\n- [ ] Open Graph / Twitter image 1200x630 in the dark theme with the logo and title\n- [ ] Metadata uses content/profile.md values\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 23,
+  "title": "[23] Theme presets in config",
+  "phase": "Product",
+  "body": "**Phase:** Product\n\n**Needs:** #P12\n\n**Done when:**\n- [ ] `portfolio.config.ts` accepts an accent preset (blue, violet, teal) and it re-themes links, bubbles and buttons\n- [ ] Documented in docs/make-your-own.md\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 24,
+  "title": "[24] npm run setup wizard",
+  "phase": "Product",
+  "body": "**Phase:** Product\n\n**Needs:** #P5\n\n**Done when:**\n- [ ] `npm run setup` asks name, role, links and a Gemini key, writes .env.local and copies examples/starter-content into content/ (asks before overwriting)\n- [ ] `examples/starter-content/` holds a complete generic sample (fictional person, 3 sample projects)\n- [ ] Fresh clone to running dev server in under 5 minutes, steps in the PR\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 25,
+  "title": "[25] Deploy to Netlify button and demo mode",
+  "phase": "Product",
+  "body": "**Phase:** Product\n\n**Needs:** #P24\n\n**Done when:**\n- [ ] README has a Deploy to Netlify button that prompts for GEMINI_API_KEY_1\n- [ ] Without any key the chat shows a friendly demo message instead of erroring\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 26,
+  "title": "[26] README, make-your-own guide, architecture diagram, MIT licence",
+  "phase": "Product",
+  "body": "**Phase:** Product\n\n**Needs:** #P24\n\n**Done when:**\n- [ ] README rewritten: what it is, live demo, screenshots, features, stack, quick start, credits (tactile-glass-ui MIT)\n- [ ] docs/make-your-own.md: the 7-step guide from the plan, with screenshots\n- [ ] Architecture diagram (Mermaid) of pages, API route, key rotation and content build\n- [ ] LICENSE (MIT) noting that the owner's photos and drawn logo are not licensed for reuse\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 27,
+  "title": "[27] Template test in CI",
+  "phase": "Product",
+  "body": "**Phase:** Product\n\n**Needs:** #P26\n\n**Done when:**\n- [ ] The `template` CI job runs (examples/starter-content exists) and passes\n- [ ] It fails if any component depends on files only in the owner's content\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ },
+ {
+  "n": 28,
+  "title": "[28] Final pass and release PR",
+  "phase": "Final",
+  "body": "**Phase:** Final\n\n**Needs:** #P1, #P2, #P3, #P4, #P5, #P6, #P7, #P8, #P9, #P10, #P11, #P12, #P13, #P14, #P15, #P16, #P17, #P18, #P19, #P20, #P21, #P22, #P23, #P24, #P25, #P26, #P27\n\n**Done when:**\n- [ ] Verifier full-site pass at 1280 and 375 px, Lighthouse and axe accessibility reports attached\n- [ ] Release PR from redesign into main opened (NOT merged) listing all merged PRs and any blocked issues\n\nRead CLAUDE.md and docs/design-spec.md first. PR into `redesign`."
+ }
+]
