@@ -19,7 +19,7 @@ import { DataProviders } from "./dataProviders"
 import { ComponentContextManager } from "./componentContextManager"
 import { knowledgeBaseEntries } from "./knowledgeBase"
 import { content } from "../../generated/content"
-import precomputedEmbeddings from "./knowledgeBase.embeddings.json"
+import precomputedEmbeddings from "../../content/knowledge.embeddings.json"
 import {
   GEMINI_CHAT_MODEL,
   GEMINI_EMBEDDING_MODEL,
@@ -72,7 +72,7 @@ export class RAGService {
   }
 
   // Loads the ~7 static knowledge-base documents with their embeddings precomputed by
-  // scripts/precompute-embeddings.ts (see app/lib/knowledgeBase.embeddings.json) instead
+  // scripts/precompute-embeddings.ts (see content/knowledge.embeddings.json) instead
   // of calling the Gemini embedding API for each of them on every process cold start.
   // Synchronous: no request can reach this RAGService instance before its documents are
   // loaded, unlike the old fire-and-forget async initialization.
@@ -85,7 +85,7 @@ export class RAGService {
       const precomputed = precomputedByTitle.get(entry.title)
       if (!precomputed) {
         throw new Error(
-          `No precomputed embedding found for "${entry.title}" in app/lib/knowledgeBase.embeddings.json. ` +
+          `No precomputed embedding found for "${entry.title}" in content/knowledge.embeddings.json. ` +
           `Run \`npm run precompute-embeddings\` and commit the updated file.`
         )
       }
@@ -94,8 +94,8 @@ export class RAGService {
       if (currentHash !== precomputed.contentHash) {
         throw new Error(
           `Precomputed embedding for "${entry.title}" is stale (content hash mismatch). ` +
-          `app/lib/knowledgeBase.ts was edited without re-running \`npm run precompute-embeddings\`. ` +
-          `Re-run it and commit the updated app/lib/knowledgeBase.embeddings.json.`
+          `content/knowledge/ was edited without re-running \`npm run precompute-embeddings\`. ` +
+          `Re-run it and commit the updated content/knowledge.embeddings.json.`
         )
       }
 

@@ -9,7 +9,7 @@ import config from "../portfolio.config"
 import { MessageProcessor } from "../app/lib/messageProcessor"
 import { IntentAnalyzer } from "../app/lib/intentAnalyzer"
 import { ComponentContextManager } from "../app/lib/componentContextManager"
-import embeddings from "../app/lib/knowledgeBase.embeddings.json"
+import embeddings from "../content/knowledge.embeddings.json"
 
 const root = join(__dirname, "..")
 
@@ -24,12 +24,11 @@ test("knowledge text is byte-identical to what was embedded", () => {
   }
 })
 
-// Source files only: knowledgeBase.embeddings.json still carries the name in one document title
-test("the owner's name appears in app/ source only in comments", () => {
+test("the owner's name appears in app/ only in comments", () => {
   const name = content.profile.firstName.toLowerCase()
   const offenders: string[] = []
   for (const file of readdirSync(join(root, "app"), { recursive: true, encoding: "utf8" })) {
-    if (!/\.(tsx?|css)$/.test(file)) continue
+    if (!/\.(tsx?|css|json)$/.test(file)) continue
     const code = readFileSync(join(root, "app", file), "utf8")
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/^\s*\/\/.*$/gm, "")

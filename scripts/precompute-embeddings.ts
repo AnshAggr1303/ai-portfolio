@@ -3,11 +3,11 @@
 // The knowledge-base documents in content/knowledge/ are static content, but
 // RAGService used to call Gemini's embedding API for all of them on every process
 // cold start. This script computes those embeddings once and writes them to
-// app/lib/knowledgeBase.embeddings.json, which RAGService reads synchronously at
+// content/knowledge.embeddings.json, which RAGService reads synchronously at
 // construction instead.
 //
 // Run with: npm run precompute-embeddings
-// Re-run and commit the updated JSON file whenever knowledgeBase.ts content changes --
+// Re-run and commit the updated JSON file whenever content/knowledge/ changes --
 // RAGService verifies a content hash at startup and throws if the two drift apart.
 
 import { createHash } from "crypto"
@@ -18,7 +18,7 @@ import { knowledgeBaseEntries } from "../app/lib/knowledgeBase"
 import { GEMINI_EMBEDDING_MODEL } from "../app/lib/geminiModels"
 
 const ROOT_DIR = join(__dirname, "..")
-const OUTPUT_PATH = join(ROOT_DIR, "app/lib/knowledgeBase.embeddings.json")
+const OUTPUT_PATH = join(ROOT_DIR, "content/knowledge.embeddings.json")
 
 // This must match RAGService's own hashContent() exactly, or every document will look
 // "stale" at startup even when nothing changed.
