@@ -51,21 +51,28 @@ jobs:
   # Proves the repo works as a template with only the sample content (added by task 27).
   template:
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('examples/starter-content/**') != '' }}
     timeout-minutes: 20
     env:
       GEMINI_API_KEY_1: ci-placeholder
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4
+      - name: Check for starter content
+        id: starter
+        run: |
+          if [ -d examples/starter-content ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
+        if: steps.starter.outputs.found == 'true'
         with:
           node-version: 20
           cache: npm
       - run: npm ci
+        if: steps.starter.outputs.found == 'true'
       - name: Swap in starter content
+        if: steps.starter.outputs.found == 'true'
         run: |
           rm -rf content public/me
           cp -R examples/starter-content/content content
           cp -R examples/starter-content/public-me public/me 2>/dev/null || true
       - run: npm run build
+        if: steps.starter.outputs.found == 'true'

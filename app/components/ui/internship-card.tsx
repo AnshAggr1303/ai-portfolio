@@ -113,7 +113,7 @@ const InternshipCard = () => {
         <p className="text-foreground text-sm">
           Join an innovative team building cutting-edge AI tools that matter. I want to contribute hard, learn fast, 
           and make a real impact. <br />
-          I'm fast, driven, and ready to dive deep into challenging problems. Let's build something impactful together! 🔥
+          I&apos;m fast, driven, and ready to dive deep into challenging problems. Let&apos;s build something impactful together! 🔥
         </p>
       </div>
 

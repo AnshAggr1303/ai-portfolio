@@ -26,7 +26,7 @@ export class MessageProcessor {
     const intentAnalysis = IntentAnalyzer.analyzeIntent(message, chatHistory)
     console.log("🎯 Intent analysis:", intentAnalysis)
     
-    let result: ProcessingResult = {
+    const result: ProcessingResult = {
       shouldShowComponent: false,
       shouldUseRAG: true,
       needsContext: intentAnalysis.needsContext,

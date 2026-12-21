@@ -157,9 +157,10 @@ export const useChatLogic = () => {
     const query = searchParams?.get("query")
     console.log("🔗 Extracted query:", query)
     
-    if (query) {
-      console.log("🔗 Processing URL query:", query)
+    // Defer state updates out of the effect body; the timer is cleared if the effect re-runs
+    const timer = setTimeout(() => {
       setInitialized(true)
+      if (!query) return
 
       const userMessage: Message = {
         id: generateUniqueId(),
@@ -170,16 +171,10 @@ export const useChatLogic = () => {
 
       setMessages([userMessage])
       setShowQuickQuestions(false)
-      
-      console.log("🔗 About to call processMessage with:", query)
-      
-      // Add a small delay to ensure state is updated
-      setTimeout(() => {
-        processMessage(query, [userMessage], true) // Pass true for initial query
-      }, 100)
-    } else {
-      setInitialized(true)
-    }
+      processMessage(query, [userMessage], true) // Pass true for initial query
+    }, 0)
+
+    return () => clearTimeout(timer)
   }, [searchParams, initialized, processMessage])
 
   // Clear conversation memory when component unmounts

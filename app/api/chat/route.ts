@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
 
     // Convert chat history to the format expected by RAG service
     const formattedHistory =
-      chatHistory?.map((msg: any) => ({
+      chatHistory?.map((msg: { role: string; content: string }) => ({
         role: msg.role,
         content: msg.content,
       })) || []

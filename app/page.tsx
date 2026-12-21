@@ -3,7 +3,7 @@
 import FluidCursor from "./components/FluidCursor"
 import { Button } from "@/components/ui/button"
 import { GithubButton } from "@/components/ui/github-button"
-import { motion } from "framer-motion"
+import { motion, type Variants } from "framer-motion"
 import { ArrowRight, BriefcaseBusiness, Laugh, Layers, PartyPopper, UserRoundSearch, Loader2 } from "lucide-react"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -45,7 +45,7 @@ export default function Home() {
   }
 
   /* hero animations */
-  const topElementVariants = {
+  const topElementVariants: Variants = {
     hidden: { opacity: 0, y: -60 },
     visible: {
       opacity: 1,
@@ -53,7 +53,7 @@ export default function Home() {
       transition: { ease: "easeOut", duration: 0.8 },
     },
   }
-  const bottomElementVariants = {
+  const bottomElementVariants: Variants = {
     hidden: { opacity: 0, y: 80 },
     visible: {
       opacity: 1,

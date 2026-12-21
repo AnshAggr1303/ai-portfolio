@@ -3,9 +3,20 @@
 import type { Message } from "../types/chat"
 import type { ComponentType } from "./messageProcessor"
 
+// The subset of COMPONENT_DATA fields that buildContextString reads
+interface ComponentData {
+  adventures?: string[]
+  featured?: string[]
+  categories?: string[]
+  favorites?: string[]
+  expertise?: string
+  highlights?: Record<string, { description?: string; experience?: string; challenges?: string }>
+  details?: Record<string, { description?: string; impact?: string; duration?: string }>
+}
+
 interface ComponentMemory {
   type: ComponentType
-  data: any
+  data: ComponentData
   shownAt: Date
   userQuery: string
 }
@@ -200,8 +211,8 @@ export class ConversationMemory {
     console.log("🧹 Conversation memory cleared")
   }
 
-  private static getComponentData(componentType: ComponentType): any {
-    return (this.COMPONENT_DATA as any)[componentType] || {}
+  private static getComponentData(componentType: ComponentType): ComponentData {
+    return (this.COMPONENT_DATA as Record<string, ComponentData>)[componentType] || {}
   }
 
   static getEnhancedContext(query: string, componentType?: ComponentType): string {
