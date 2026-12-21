@@ -1,28 +1,19 @@
 // app/api/chat/route.ts
 
 import { type NextRequest, NextResponse } from "next/server"
+import { parseChatRequest } from "../../lib/chatRequest"
 import { ragService } from "../../lib/ragService"
 
 export async function POST(request: NextRequest) {
   try {
-    const { 
-      message, 
-      chatHistory, 
-      componentContext, 
-      enhancedContext,
-      intentType 
-    } = await request.json()
-
-    if (!message) {
-      return NextResponse.json({ error: "Message is required" }, { status: 400 })
+    // Reject bad input before anything reaches the model
+    const parsed = await parseChatRequest(request)
+    if (!parsed.ok) {
+      const error = parsed.status === 413 ? "Request too large" : "Invalid request"
+      return NextResponse.json({ error }, { status: parsed.status })
     }
 
-    // Convert chat history to the format expected by RAG service
-    const formattedHistory =
-      chatHistory?.map((msg: { role: string; content: string }) => ({
-        role: msg.role,
-        content: msg.content,
-      })) || []
+    const { message, chatHistory, componentContext, enhancedContext, intentType } = parsed.data
 
     // Build comprehensive context for RAG service
     let fullContext = ""
@@ -71,12 +62,10 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    console.log("🔄 RAG Service Context:", fullContext)
-
     // Pass comprehensive context to RAG service
     const response = await ragService.generateResponse(
-      message, 
-      formattedHistory, 
+      message,
+      chatHistory,
       componentContext,
       fullContext,
       intentType
