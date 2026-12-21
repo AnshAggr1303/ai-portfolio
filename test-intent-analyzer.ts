@@ -4,7 +4,8 @@
 // Run with: npx tsx test-intent-analyzer.ts
 
 import { IntentAnalyzer } from "./app/lib/intentAnalyzer"
-import type { Message } from "./app/types/chat"
+import type { Message, ComponentContext } from "./app/types/chat"
+import type { ComponentType } from "./app/lib/messageProcessor"
 
 interface TestCase {
     message: string
@@ -20,8 +21,8 @@ function makeRecentComponentMessage(type: string): Message {
         role: "assistant",
         content: "",
         timestamp: new Date(),
-        type: type as any,
-        componentContext: { type, shown: true, userQuery: "previous query" } as any,
+        type: type as ComponentType,
+        componentContext: { type, shown: true, userQuery: "previous query" } as ComponentContext,
     }
 }
 

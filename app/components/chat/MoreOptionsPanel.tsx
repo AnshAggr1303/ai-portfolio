@@ -111,7 +111,7 @@ export default function MoreOptionsPanel({ isOpen, onClose, onSendMessage }: Mor
                 className="text-base text-gray-500 mt-1 font-medium"
                 style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif' }}
               >
-                Choose what you'd like to explore
+                Choose what you&apos;d like to explore
               </motion.p>
             </div>
 

@@ -205,7 +205,7 @@ export class RAGService {
 
   private async buildComponentFollowUpText(componentContext: ComponentContext, chatHistory: ChatMessage[]): Promise<string> {
     // Build component-specific context
-    let contextPrompt = ComponentContextManager.buildComponentContext(componentContext)
+    const contextPrompt = ComponentContextManager.buildComponentContext(componentContext)
 
     // Retrieve relevant documents based on component type
     const relevantDocs = await this.retrieveRelevantDocuments(

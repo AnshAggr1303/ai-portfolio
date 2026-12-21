@@ -49,3 +49,8 @@ yarn-debug.log*
 !**/study-buddy-*.png
 !public/**/study-buddy-*.png
 logs/
+
+# playwright
+/test-results/
+/playwright-report/
+.screens/

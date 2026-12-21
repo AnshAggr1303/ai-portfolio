@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion"
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, type PanInfo } from "framer-motion"
 import { 
   X, 
   User2, 
@@ -62,7 +62,7 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
 
   const drawerHeight = useTransform(springY, (val) => `calc(85vh - ${Math.max(0, val)}px)`)
 
-  const handleDragEnd = (event: any, info: any) => {
+  const handleDragEnd = (_event: unknown, info: PanInfo) => {
     const threshold = 120
     const velocity = info.velocity.y
 
@@ -140,7 +140,7 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                   className="text-base text-gray-500 mt-1 font-medium"
                   style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif' }}
                 >
-                  Choose what you'd like to explore
+                  Choose what you&apos;d like to explore
                 </motion.p>
               </div>
 

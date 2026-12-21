@@ -13,10 +13,10 @@ export interface ComponentContext {
   interests?: string[]
   achievements?: string[]
   enhancedData?: {
-    projectDetails?: Record<string, any>
-    skillDetails?: Record<string, any>
-    adventureDetails?: Record<string, any>
-    [key: string]: any
+    projectDetails?: Record<string, unknown>
+    skillDetails?: Record<string, unknown>
+    adventureDetails?: Record<string, unknown>
+    [key: string]: unknown
   }
 }
 
@@ -32,7 +32,7 @@ export interface Message {
 export interface ConversationState {
   messages: Message[]
   recentComponents: ComponentType[]
-  contextMemory: Map<ComponentType, any>
+  contextMemory: Map<ComponentType, unknown>
 }
 
 // Intent analysis types

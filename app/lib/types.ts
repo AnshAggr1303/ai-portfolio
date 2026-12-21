@@ -30,12 +30,12 @@ export interface ComponentContext {
   interests?: string[]
   achievements?: string[]
   enhancedData?: {
-    projectDetails?: Record<string, any>
-    skillDetails?: Record<string, any>
-    adventureDetails?: Record<string, any>
-    [key: string]: any
+    projectDetails?: Record<string, unknown>
+    skillDetails?: Record<string, unknown>
+    adventureDetails?: Record<string, unknown>
+    [key: string]: unknown
   }
-  details?: Record<string, any>
+  details?: Record<string, unknown>
 }
 
 export interface APIKey {

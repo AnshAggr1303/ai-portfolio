@@ -3,7 +3,7 @@
 import type React from "react"
 import { useEffect } from "react"
 
-export const useOutsideClick = (ref: React.RefObject<HTMLDivElement>, callback: (event: Event) => void) => {
+export const useOutsideClick = (ref: React.RefObject<HTMLDivElement | null>, callback: (event: Event) => void) => {
   useEffect(() => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const listener = (event: any) => {

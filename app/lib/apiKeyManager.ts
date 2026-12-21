@@ -3,6 +3,13 @@ import { GoogleGenerativeAI } from "@google/generative-ai"
 import { APIKey, RateLimitConfig } from "./types"
 import { GEMINI_CHAT_MODEL, GEMINI_HEALTH_CHECK_CONFIG } from "./geminiModels"
 
+// Shape of the errors the Gemini SDK throws that we inspect
+interface ApiError {
+  status?: number
+  message?: string
+  errorDetails?: Array<{ violations?: Array<{ quotaId?: string }> }>
+}
+
 export class APIKeyManager {
   private apiKeys: APIKey[] = []
   private currentKeyIndex = 0
@@ -55,7 +62,8 @@ export class APIKeyManager {
   }
 
   // Fix 4: Detect if a 429 error is a daily quota exhaustion vs per-minute rate limit
-  private isDailyQuotaExhausted(error: any): boolean {
+  private isDailyQuotaExhausted(rawError: unknown): boolean {
+    const error = rawError as ApiError | null
     try {
       const errorDetails = error?.errorDetails || []
       for (const detail of errorDetails) {
@@ -157,8 +165,9 @@ export class APIKeyManager {
         this.updateKeyStats(key, true)
         return result
 
-      } catch (error: any) {
-        lastError = error
+      } catch (caught: unknown) {
+        const error = caught as ApiError
+        lastError = caught instanceof Error ? caught : new Error(String(error?.message))
         console.error(`API call failed with key ${key.id}:`, error.message)
         this.updateKeyStats(key, false)
 
@@ -179,7 +188,7 @@ export class APIKeyManager {
           key.isHealthy = false
           key.permanentlyDisabled = true
           console.error(`Key ${key.id} permanently disabled due to auth error (${error.status})`)
-        } else if (error.status >= 500) {
+        } else if ((error.status ?? 0) >= 500) {
           console.log(`Server error with key ${key.id}, will retry`)
         }
       }
@@ -239,7 +248,8 @@ export class APIKeyManager {
         key.requestCount = 0
         console.log(`Key ${key.id} re-enabled after health check`)
 
-      } catch (error: any) {
+      } catch (caught: unknown) {
+        const error = caught as ApiError
         // Fix 12: If health check itself returns 403, permanently disable immediately
         if (error.status === 403 || error.status === 401) {
           key.permanentlyDisabled = true

@@ -34,9 +34,18 @@ const MOTION_CONFIG = {
   },
 }
 
+// Loose props shared by the markdown element overrides
+type MdProps = {
+  node?: unknown
+  inline?: boolean
+  className?: string
+  href?: string
+  children?: React.ReactNode
+}
+
 // Custom components for ReactMarkdown
 const MarkdownComponents = {
-  code: ({ node, inline, className, children, ...props }: any) => {
+  code: ({ node, inline, className, children, ...props }: MdProps) => {
     const match = /language-(\w+)/.exec(className || '')
     const language = match ? match[1] : ''
     
@@ -63,33 +72,33 @@ const MarkdownComponents = {
       </code>
     )
   },
-  p: ({ children }: any) => (
+  p: ({ children }: MdProps) => (
     <p className="mb-3 last:mb-0 leading-relaxed">{children}</p>
   ),
-  h1: ({ children }: any) => (
+  h1: ({ children }: MdProps) => (
     <h1 className="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">{children}</h1>
   ),
-  h2: ({ children }: any) => (
+  h2: ({ children }: MdProps) => (
     <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">{children}</h2>
   ),
-  h3: ({ children }: any) => (
+  h3: ({ children }: MdProps) => (
     <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-gray-100">{children}</h3>
   ),
-  ul: ({ children }: any) => (
+  ul: ({ children }: MdProps) => (
     <ul className="list-disc list-inside mb-3 space-y-1">{children}</ul>
   ),
-  ol: ({ children }: any) => (
+  ol: ({ children }: MdProps) => (
     <ol className="list-decimal list-inside mb-3 space-y-1">{children}</ol>
   ),
-  li: ({ children }: any) => (
+  li: ({ children }: MdProps) => (
     <li className="text-sm leading-relaxed">{children}</li>
   ),
-  blockquote: ({ children }: any) => (
+  blockquote: ({ children }: MdProps) => (
     <blockquote className="border-l-4 border-gray-300 dark:border-gray-600 pl-4 italic my-4 text-gray-700 dark:text-gray-300">
       {children}
     </blockquote>
   ),
-  a: ({ href, children }: any) => (
+  a: ({ href, children }: MdProps) => (
     <a 
       href={href} 
       className="text-blue-600 dark:text-blue-400 hover:underline" 
@@ -99,19 +108,19 @@ const MarkdownComponents = {
       {children}
     </a>
   ),
-  table: ({ children }: any) => (
+  table: ({ children }: MdProps) => (
     <div className="overflow-x-auto my-4">
       <table className="min-w-full border border-gray-300 dark:border-gray-600">
         {children}
       </table>
     </div>
   ),
-  th: ({ children }: any) => (
+  th: ({ children }: MdProps) => (
     <th className="border border-gray-300 dark:border-gray-600 px-4 py-2 bg-gray-50 dark:bg-gray-800 font-semibold text-left">
       {children}
     </th>
   ),
-  td: ({ children }: any) => (
+  td: ({ children }: MdProps) => (
     <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">
       {children}
     </td>
