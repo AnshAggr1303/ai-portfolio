@@ -8,6 +8,8 @@ import { ArrowRight, BriefcaseBusiness, Laugh, Layers, PartyPopper, UserRoundSea
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useRef, useState } from "react"
+import config from "../portfolio.config"
+import { content } from "../generated/content"
 
 /* ---------- quick-question data ---------- */
 const questions = {
@@ -18,13 +20,15 @@ const questions = {
   Contact: "How can I contact you?",
 } as const
 
-const questionConfig = [
-  { key: "Me", color: "#329696", icon: Laugh },
-  { key: "Projects", color: "#3E9858", icon: BriefcaseBusiness },
-  { key: "Skills", color: "#856ED9", icon: Layers },
-  { key: "Fun", color: "#B95F9D", icon: PartyPopper },
-  { key: "Contact", color: "#C19433", icon: UserRoundSearch },
-] as const
+const questionConfig = (
+  [
+    { key: "Me", section: "profile", color: "#329696", icon: Laugh },
+    { key: "Projects", section: "projects", color: "#3E9858", icon: BriefcaseBusiness },
+    { key: "Skills", section: "skills", color: "#856ED9", icon: Layers },
+    { key: "Fun", section: "fun", color: "#B95F9D", icon: PartyPopper },
+    { key: "Contact", section: "contact", color: "#C19433", icon: UserRoundSearch },
+  ] as const
+).filter(({ section }) => config.sections[section])
 
 /* ---------- component ---------- */
 export default function Home() {
@@ -103,7 +107,7 @@ export default function Home() {
           className="hidden bg-gradient-to-b from-neutral-500/10 to-neutral-500/0 bg-clip-text text-[10rem] leading-none font-black text-transparent select-none sm:block lg:text-[16rem]"
           style={{ marginBottom: "-2.5rem" }}
         >
-          Ansh
+          {content.profile.firstName}
         </div>
       </div>
 
@@ -113,12 +117,12 @@ export default function Home() {
           animationDuration={1.5}
           label="GitHub Repo"
           size={"sm"}
-          repoUrl="https://github.com/AnshAggr1303/ai-portfolio"
+          repoUrl={config.repoUrl}
         />
       </div>
 
       <div className="absolute top-6 left-6 z-20">
-        <motion.button
+        {config.sections.internship && <motion.button
           onClick={() => goToChat("Are you looking for an internship?")}
           disabled={isNavigating}
           className="relative flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-black shadow-md transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
@@ -135,7 +139,7 @@ export default function Home() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
           </span>
           Looking for a talent?
-        </motion.button>
+        </motion.button>}
       </div>
 
       {/* header */}
@@ -154,8 +158,8 @@ export default function Home() {
         >
           <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg">
             <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/vecteezy_avengers-logo-vector-avengers-icon-free-vector_19136349.jpg-jQ2Z7mP0WosUinWFiVSbqQ00PCOhHH.jpeg"
-              alt="Ansh Logo"
+              src={config.logo.light}
+              alt={`${content.profile.firstName} Logo`}
               width={80}
               height={80}
               className="w-full h-full object-cover"
@@ -164,7 +168,7 @@ export default function Home() {
           </div>
         </motion.div>
 
-        <h2 className="text-secondary-foreground mt-1 text-xl font-semibold md:text-2xl">Hey, I&apos;m Ansh 👋</h2>
+        <h2 className="text-secondary-foreground mt-1 text-xl font-semibold md:text-2xl">Hey, I&apos;m {content.profile.firstName} 👋</h2>
         <h1 className="text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">AI Portfolio</h1>
       </motion.div>
 

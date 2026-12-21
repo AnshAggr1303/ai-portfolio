@@ -1,29 +1,24 @@
 "use client"
-import { Github, Linkedin, Instagram } from "lucide-react"
+import { Github, Linkedin, Instagram, Link2, type LucideIcon } from "lucide-react"
+import { content } from "../../../generated/content"
+
+// Links with other names get a generic link icon
+const SOCIAL_ICONS: Record<string, LucideIcon> = {
+  LinkedIn: Linkedin,
+  GitHub: Github,
+  Instagram: Instagram,
+}
 
 export function Contact() {
   // Contact information - Email and social links (no phone number)
+  const { email, handle, links } = content.profile
   const contactInfo = {
-    name: "Ansh Agrawal",
-    email: "anshagrawal148@gmail.com",
-    handle: "@_anshhagrawal_",
-    social: [
-      {
-        name: "LinkedIn",
-        url: "https://www.linkedin.com/in/anshagrawall/",
-        icon: <Linkedin className="h-5 w-5" />,
-      },
-      {
-        name: "GitHub",
-        url: "https://github.com/AnshAggr1303",
-        icon: <Github className="h-5 w-5" />,
-      },
-      {
-        name: "Instagram",
-        url: "https://instagram.com/_anshhagrawal_",
-        icon: <Instagram className="h-5 w-5" />,
-      },
-    ],
+    email,
+    handle,
+    social: Object.entries(links).map(([name, url]) => {
+      const Icon = SOCIAL_ICONS[name] ?? Link2
+      return { name, url, icon: <Icon className="h-5 w-5" /> }
+    }),
   }
 
   // Function to handle opening links

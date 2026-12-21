@@ -3,6 +3,9 @@
 import type { Message } from "../types/chat"
 import type { ComponentType } from "./messageProcessor"
 import { ConversationMemory } from "./conversationMemory"
+import { content as site } from "../../generated/content"
+
+const { context, localFallbacks } = site.chat
 
 interface ComponentContext {
   type: ComponentType
@@ -79,7 +82,7 @@ export const handleComponentMessage = async (
         shown: true,
         userQuery: content
       }
-      fallbackMessage = "That's me in a nutshell! Currently living the student + developer life in Gurgaon. What would you like to know more about?"
+      fallbackMessage = localFallbacks.profile
       break
 
     case "projects":
@@ -88,9 +91,9 @@ export const handleComponentMessage = async (
         type: "projects",
         shown: true,
         userQuery: content,
-        availableProjects: ["Study Buddy", "ReconAI", "FloatChat", "Smart Inventory"]
+        availableProjects: site.projects.map((p) => p.title)
       }
-      fallbackMessage = "Hope you liked what you saw! 🚀 Study Buddy, ReconAI, and FloatChat are what I've been heads-down on lately. Which project caught your eye?"
+      fallbackMessage = localFallbacks.projects
       break
 
     case "skills":
@@ -99,9 +102,9 @@ export const handleComponentMessage = async (
         type: "skills",
         shown: true,
         userQuery: content,
-        skillCategories: ["Frontend", "Backend", "AI/ML", "Tools"]
+        skillCategories: context.skillCategories
       }
-      fallbackMessage = "That's my tech arsenal! 💪 React and Python are my favorites - React for the UI magic, Python for AI wizardry. What's your go-to tech stack?"
+      fallbackMessage = localFallbacks.skills
       break
 
     case "contact":
@@ -111,7 +114,7 @@ export const handleComponentMessage = async (
         shown: true,
         userQuery: content
       }
-      fallbackMessage = "Let's connect! 🤝 I'm always up for interesting conversations about tech, AI, or just life in general. Feel free to reach out!"
+      fallbackMessage = localFallbacks.contact
       break
 
     case "resume":
@@ -121,7 +124,7 @@ export const handleComponentMessage = async (
         shown: true,
         userQuery: content
       }
-      fallbackMessage = "Click the download button above to get my latest resume! Any specific role you have in mind?"
+      fallbackMessage = localFallbacks.resume
       break
 
     case "fun":
@@ -130,9 +133,9 @@ export const handleComponentMessage = async (
         type: "fun",
         shown: true,
         userQuery: content,
-        adventureHighlights: ["Kedarnath Trek", "Mountain Photography", "Outdoor Adventures"]
+        adventureHighlights: context.adventureHighlights
       }
-      fallbackMessage = "That Kedarnath trek was absolutely incredible! 14km of pure adventure at high altitude. Do you enjoy trekking or outdoor adventures too?"
+      fallbackMessage = localFallbacks.fun
       break
 
     case "internship":
@@ -141,10 +144,10 @@ export const handleComponentMessage = async (
         type: "internship",
         shown: true,
         userQuery: content,
-        availability: "Graduating June 2027",
-        interests: ["AI/ML", "Full-stack Development", "Startups"]
+        availability: context.availability,
+        interests: context.interests
       }
-      fallbackMessage = "I'm graduating June 2027 and open to SDE/AI internships and full-time roles! What kind of role are you working on?"
+      fallbackMessage = localFallbacks.internship
       break
 
     case "more":

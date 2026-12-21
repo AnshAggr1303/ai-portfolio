@@ -1,6 +1,6 @@
 // scripts/precompute-embeddings.ts
 //
-// The knowledge-base documents in app/lib/knowledgeBase.ts are static content, but
+// The knowledge-base documents in content/knowledge/ are static content, but
 // RAGService used to call Gemini's embedding API for all of them on every process
 // cold start. This script computes those embeddings once and writes them to
 // app/lib/knowledgeBase.embeddings.json, which RAGService reads synchronously at
@@ -14,15 +14,7 @@ import { createHash } from "crypto"
 import { writeFileSync, readFileSync, existsSync } from "fs"
 import { join } from "path"
 import { GoogleGenerativeAI } from "@google/generative-ai"
-import {
-  systemPrompt,
-  philosophyContent,
-  educationContent,
-  goalsContent,
-  experienceContent,
-  availabilityContent,
-  projectDetails,
-} from "../app/lib/knowledgeBase"
+import { knowledgeBaseEntries } from "../app/lib/knowledgeBase"
 import { GEMINI_EMBEDDING_MODEL } from "../app/lib/geminiModels"
 
 const ROOT_DIR = join(__dirname, "..")
@@ -58,23 +50,6 @@ function loadEnvFiles() {
   }
 }
 
-interface KnowledgeBaseEntry {
-  title: string
-  type: string
-  content: string
-}
-
-// Same title/type pairing RAGService has always used for these seven documents.
-const entries: KnowledgeBaseEntry[] = [
-  { title: "System Prompt - Ansh's Personality", type: "system", content: systemPrompt },
-  { title: "Work Philosophy & Approach", type: "philosophy", content: philosophyContent },
-  { title: "Educational Background", type: "education", content: educationContent },
-  { title: "Career Goals & Aspirations", type: "goals", content: goalsContent },
-  { title: "Professional Experience", type: "experience", content: experienceContent },
-  { title: "Availability & Opportunities", type: "availability", content: availabilityContent },
-  { title: "Detailed Projects & Achievements", type: "projects", content: projectDetails },
-]
-
 async function main() {
   loadEnvFiles()
 
@@ -92,7 +67,7 @@ async function main() {
   const embeddingModel = genAI.getGenerativeModel({ model: GEMINI_EMBEDDING_MODEL })
 
   const output = []
-  for (const entry of entries) {
+  for (const entry of knowledgeBaseEntries) {
     console.log(`Embedding "${entry.title}"...`)
     const result = await embeddingModel.embedContent(entry.content)
 

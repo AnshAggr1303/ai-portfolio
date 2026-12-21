@@ -1,21 +1,16 @@
 "use client"
-import { Photos, type PhotoItem } from "./photos"
+import { content } from "../../../generated/content"
+import { Photos } from "./photos"
 
 const Crazy = () => {
-  const funPhotos: PhotoItem[] = [
-    {
-      src: "/kedarnath.jpg",
-      alt: "Ansh during Kedarnath trek",
-      caption: "Exploring Kedarnath – one of the most unforgettable treks I've done!",
-    },
-  ]
+  const { title, photos } = content.fun
 
   return (
     <div className="mx-auto w-full">
       <div className="mb-8">
-        <h2 className="text-foreground text-3xl font-semibold md:text-4xl">Kedarnath Trek</h2>
+        <h2 className="text-foreground text-3xl font-semibold md:text-4xl">{title}</h2>
       </div>
-      <Photos photos={funPhotos} />
+      <Photos photos={photos} />
     </div>
   )
 }

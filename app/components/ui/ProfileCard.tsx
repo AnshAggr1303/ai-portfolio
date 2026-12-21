@@ -2,10 +2,11 @@
 
 import type React from "react"
 import { useState } from "react"
+import { content } from "../../../generated/content"
 
 export interface ProfileCardProps {
   name: string
-  age: number
+  age?: number
   location: string
   title: string
   company: string
@@ -63,8 +64,12 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, c
               {name}
             </h1>
             <div className="mt-1 flex flex-col gap-1 md:flex-row md:items-center md:gap-4">
-              <p className="text-gray-600 font-medium text-sm">{age} years old</p>
-              <div className="bg-gray-300 hidden h-1.5 w-1.5 rounded-full md:block" />
+              {age !== undefined && (
+                <>
+                  <p className="text-gray-600 font-medium text-sm">{age} years old</p>
+                  <div className="bg-gray-300 hidden h-1.5 w-1.5 rounded-full md:block" />
+                </>
+              )}
               <p className="text-gray-600 font-medium text-sm">{location}</p>
             </div>
             <p className="text-gray-800 mt-1 text-base font-semibold">{title}</p>
@@ -137,15 +142,17 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, c
   )
 }
 
+const { profile } = content
+
 export const profileData: ProfileCardProps = {
-  name: "Ansh Agrawal",
-  age: 21,
-  location: "Gurgaon, Haryana, IN",
-  title: "Full-Stack Developer",
-  company: "AI/ML + SaaS Enthusiast",
-  bio: "Hey 👋\n\nI'm Ansh, a full-stack developer currently studying at Manipal University Jaipur. I'm passionate about AI, web technologies, and building innovative, scalable solutions. I've built a production AI agent on AWS at Apollo Tyres, and placed in the top 13% of 8,300+ teams in the Amazon ML Challenge 2026.",
-  tags: ["AI", "developer", "SaaS builder", "GGN"],
-  profileImage: "/profile.png",
+  name: profile.name,
+  age: profile.age,
+  location: profile.location,
+  title: profile.role,
+  company: profile.tagline,
+  bio: profile.bio,
+  tags: profile.tags,
+  profileImage: profile.photo,
 }
 
 export default ProfileCard

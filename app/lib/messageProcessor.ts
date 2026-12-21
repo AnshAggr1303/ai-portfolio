@@ -3,6 +3,7 @@
 import type { Message } from "@/types/chat"
 import { IntentAnalyzer, type IntentAnalysis } from "./intentAnalyzer"
 import { ConversationMemory } from "./conversationMemory"
+import config from "../../portfolio.config"
 
 export type ComponentType = "profile" | "projects" | "skills" | "contact" | "resume" | "fun" | "more" | "internship"
 
@@ -35,6 +36,11 @@ export class MessageProcessor {
 
     switch (intentAnalysis.intentType) {
       case 'component':
+        // A section switched off in portfolio.config.ts is answered in words instead
+        if (intentAnalysis.componentType && !config.sections[intentAnalysis.componentType]) {
+          result.intentAnalysis = { ...intentAnalysis, intentType: 'informational', componentType: undefined }
+          break
+        }
         // User explicitly wants to see a component
         result.shouldShowComponent = true
         result.componentType = intentAnalysis.componentType

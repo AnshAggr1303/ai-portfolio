@@ -17,15 +17,8 @@ import type { ComponentType } from "./messageProcessor"
 import { APIKeyManager } from "./apiKeyManager"
 import { DataProviders } from "./dataProviders"
 import { ComponentContextManager } from "./componentContextManager"
-import {
-  systemPrompt,
-  philosophyContent,
-  educationContent,
-  goalsContent,
-  experienceContent,
-  availabilityContent,
-  projectDetails
-} from "./knowledgeBase"
+import { knowledgeBaseEntries } from "./knowledgeBase"
+import { content } from "../../generated/content"
 import precomputedEmbeddings from "./knowledgeBase.embeddings.json"
 import {
   GEMINI_CHAT_MODEL,
@@ -84,16 +77,6 @@ export class RAGService {
   // Synchronous: no request can reach this RAGService instance before its documents are
   // loaded, unlike the old fire-and-forget async initialization.
   private loadPrecomputedDocuments() {
-    const knowledgeBaseEntries: { title: string; type: string; content: string }[] = [
-      { title: "System Prompt - Ansh's Personality", type: "system", content: systemPrompt },
-      { title: "Work Philosophy & Approach", type: "philosophy", content: philosophyContent },
-      { title: "Educational Background", type: "education", content: educationContent },
-      { title: "Career Goals & Aspirations", type: "goals", content: goalsContent },
-      { title: "Professional Experience", type: "experience", content: experienceContent },
-      { title: "Availability & Opportunities", type: "availability", content: availabilityContent },
-      { title: "Detailed Projects & Achievements", type: "projects", content: projectDetails },
-    ]
-
     const precomputedByTitle = new Map(
       (precomputedEmbeddings as PrecomputedEmbedding[]).map((entry) => [entry.title, entry])
     )
@@ -236,7 +219,7 @@ ${historyContext}
 
 Instructions:
 - You just showed your ${componentContext.type} component to the user
-- Generate a personalized, engaging follow-up response as Ansh
+- Generate a personalized, engaging follow-up response as ${content.profile.firstName}
 - Reference specific items that were shown in the component
 - Add personal commentary, stories, or fun facts about the displayed content
 - Keep it casual, friendly, and conversational
@@ -324,7 +307,7 @@ ${historyContext}
 Current question: ${query}
 
 Instructions:
-- Respond as Ansh Agrawal based on the context above
+- Respond as ${content.profile.name} based on the context above
 - Keep it casual, fun, and personal
 - If the question is about philosophy, approach, goals, experience, or education, use the detailed info from the knowledge base
 - If there's enhanced context about recently shown components, reference that information appropriately

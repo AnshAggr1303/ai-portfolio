@@ -3,6 +3,7 @@
 import { motion, type Variants } from "framer-motion"
 import { Award, Code, Mail, MessageSquare } from "lucide-react"
 import type React from "react"
+import { content } from "../../../generated/content"
 
 interface ChatLandingProps {
   submitQuery: (query: string) => void
@@ -61,9 +62,9 @@ const ChatLanding: React.FC<ChatLandingProps> = ({ submitQuery }) => {
     >
       {/* Welcome message */}
       <motion.div className="mb-8 text-center" variants={itemVariants}>
-        <h2 className="mb-3 text-2xl font-semibold">I&apos;m Ansh&apos;s AI Portfolio</h2>
+        <h2 className="mb-3 text-2xl font-semibold">I&apos;m {content.profile.firstName}&apos;s AI Portfolio</h2>
         <p className="text-muted-foreground mx-auto max-w-md">
-          Ask me anything about Ansh&apos;s projects, skills, or experience!
+          Ask me anything about {content.profile.firstName}&apos;s projects, skills, or experience!
         </p>
       </motion.div>
 
