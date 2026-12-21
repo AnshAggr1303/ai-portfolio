@@ -47,4 +47,5 @@ yarn-debug.log*
 
 # Explicitly include study buddy images (if needed)
 !**/study-buddy-*.png
-!public/**/study-buddy-*.pnglogs/
+!public/**/study-buddy-*.png
+logs/
