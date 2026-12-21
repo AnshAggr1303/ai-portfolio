@@ -1,0 +1,48 @@
+import { expect, test, type Page } from "@playwright/test"
+
+// Collects every CSP violation the browser reports, from the first byte of each page
+async function watchViolations(page: Page) {
+  const violations: string[] = []
+  await page.exposeFunction("reportViolation", (v: string) => violations.push(v))
+  await page.addInitScript(() => {
+    document.addEventListener("securitypolicyviolation", (e) => {
+      // @ts-expect-error injected by exposeFunction
+      window.reportViolation(`${e.violatedDirective} ${e.blockedURI}`)
+    })
+  })
+  return violations
+}
+
+test("pages send the security headers", async ({ request }) => {
+  for (const path of ["/", "/chat"]) {
+    const headers = (await request.get(path)).headers()
+    expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'")
+    expect(headers["content-security-policy"]).not.toContain("unsafe-eval")
+    expect(headers["strict-transport-security"]).toContain("max-age=")
+    expect(headers["x-content-type-options"]).toBe("nosniff")
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin")
+    expect(headers["permissions-policy"]).toContain("camera=()")
+  }
+})
+
+test("landing and chat components load without CSP violations", async ({ page }) => {
+  const violations = await watchViolations(page)
+  await page.route("**/api/chat", (route) => route.fulfill({ json: { response: "Mocked reply." } }))
+
+  await page.goto("/")
+  await page.mouse.move(200, 200)
+  await page.mouse.move(600, 400, { steps: 10 })
+  await page.waitForLoadState("networkidle")
+  expect(violations).toEqual([])
+
+  // Each question renders a different component, which pulls its own images and fonts
+  const questions = ["Who are you?", "What are your projects?", "What are your skills?",
+    "What's the craziest thing you've ever done?", "How can I contact you?", "Show me your resume",
+    "Are you looking for an internship?"]
+  for (const question of questions) {
+    await page.goto(`/chat?query=${encodeURIComponent(question)}`)
+    await expect(page.getByText("Mocked reply.").first()).toBeVisible()
+    await page.waitForLoadState("networkidle")
+    expect(violations, question).toEqual([])
+  }
+})
