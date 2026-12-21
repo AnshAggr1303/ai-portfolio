@@ -151,3 +151,10 @@ Both the precompute script and `RAGService`'s own live query-embedding call (in 
 2. Move key-rotation/quota state to something shared across invocations — Upstash Redis or Vercel KV are the lowest-friction options for a Next.js app on serverless — so the rotation is actually global instead of per-instance. This is the fix that addresses the root cause in issue #1.
 3. Add response caching for repeated/common queries (hash of query, short TTL).
 4. Pin `@google/generative-ai` to a specific version.
+## Embeddings (agents have no API keys)
+- Never run `npm run precompute-embeddings`; it needs a real key and agents must not have one.
+- Task 6 must remove the startup crash: generate embeddings during the Netlify build (keys exist
+  there) or compute them on first request and cache them. A missing or stale embeddings file
+  must never stop the server starting.
+- Until task 6 is merged, do not change what the chat's knowledge contains. If a task needs it,
+  label the issue `blocked` and say so.
