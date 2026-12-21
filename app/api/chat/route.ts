@@ -71,8 +71,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    console.log("🔄 RAG Service Context:", fullContext)
-
     // Pass comprehensive context to RAG service
     const response = await ragService.generateResponse(
       message, 
@@ -84,7 +82,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ response })
   } catch (error) {
-    console.error("Error in chat API:", error)
+    // Name only: the message of a parse error can quote the request body
+    console.error("Error in chat API:", error instanceof Error ? error.name : "unknown")
     return NextResponse.json({ error: "Internal server error" }, { status: 500 })
   }
 }
