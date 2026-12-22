@@ -11,7 +11,11 @@ test("every page has the dark background and self-hosted fonts", async ({ page }
       await document.fonts.ready
       const body = getComputedStyle(document.body)
       const layers = getComputedStyle(document.body, "::before")
-      const mono = getComputedStyle(document.documentElement).getPropertyValue("--font-jetbrains-mono")
+      // Only the first family: the next one is next/font's fallback, local(Arial), and asking for it
+      // fails with a NetworkError on machines without Arial, such as the CI runner
+      const mono = getComputedStyle(document.documentElement)
+        .getPropertyValue("--font-jetbrains-mono")
+        .split(",")[0]
       // color-mix() does not compute to rgb(), so paint the colour to compare it as bytes
       const ctx = document.createElement("canvas").getContext("2d")!
       ctx.fillStyle = body.backgroundColor
