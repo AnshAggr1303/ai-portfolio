@@ -31,12 +31,6 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     // Visitors get a file sized for their screen, as AVIF or WebP when the browser accepts it
     formats: ["image/avif", "image/webp"],
