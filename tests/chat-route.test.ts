@@ -26,10 +26,13 @@ before(async () => {
 
 beforeEach(() => model.mock.resetCalls())
 
-const send = (body: unknown) =>
+// A fresh address per request keeps the other tests clear of the rate limit
+let lastIp = 0
+const send = (body: unknown, ip = `test-${++lastIp}`) =>
   POST(
     new NextRequest("http://localhost/api/chat", {
       method: "POST",
+      headers: { "x-nf-client-connection-ip": ip },
       body: typeof body === "string" ? body : JSON.stringify(body),
     }),
   )
@@ -104,4 +107,33 @@ test("accepts the client's history for a long conversation with long replies", a
   }))
   const response = await send({ message: "hi", chatHistory: toHistoryPayload(messages) })
   assert.equal(response.status, 200)
+})
+
+test("the 21st request in a minute from one IP gets 429 with Retry-After", async (t) => {
+  let now = 1_000_000
+  t.mock.method(Date, "now", () => now)
+  const ask = () => send({ message: "hi" }, "203.0.113.1")
+
+  for (let i = 0; i < 20; i++) {
+    assert.equal((await ask()).status, 200)
+    now += 1000
+  }
+
+  const blocked = await ask()
+  assert.equal(blocked.status, 429)
+  // The first request was 20 seconds ago, so its slot frees in 40
+  assert.equal(blocked.headers.get("Retry-After"), "40")
+  assert.deepEqual(await blocked.json(), { error: "Too many requests" })
+  assert.equal(model.mock.callCount(), 20)
+
+  assert.equal((await send({ message: "hi" }, "203.0.113.2")).status, 200)
+
+  now += 40_000
+  assert.equal((await ask()).status, 200)
+  assert.equal((await ask()).status, 429)
+})
+
+test("invalid requests count towards the limit", async () => {
+  for (let i = 0; i < 20; i++) assert.equal((await send({}, "203.0.113.3")).status, 400)
+  assert.equal((await send({}, "203.0.113.3")).status, 429)
 })
