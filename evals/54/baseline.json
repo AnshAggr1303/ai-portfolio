@@ -1,0 +1,33 @@
+{
+  "issue": 54,
+  "base": "cfd6ab0",
+  "correctness": {
+    "pass": ["C1: no other Next config file in the repo root ignores build errors"],
+    "fail": [
+      "C1: next.config.js does not ignore type or lint errors during builds",
+      "C2: a type error under app/ makes next build fail and name the file",
+      "C4: the guide says what a failed build means",
+      "C4: the guide says to run npm run build locally to see the error",
+      "C4: the guide says to read the deploy log on Netlify"
+    ]
+  },
+  "edge": {
+    "pass": [
+      "C1: no other Next config file in the root ignores errors",
+      "C3: the current code type-checks",
+      "C3: a starter-content clone type-checks, so its first strict build can pass",
+      "C3: the template job runs setup, build and type check, none skippable or allowed to fail",
+      "C5: security headers and image formats are unchanged in production and development",
+      "eval-54-edge.spec.ts: all 9 browser tests"
+    ],
+    "fail": [
+      "C1: no environment switches the build's type or lint errors back off",
+      "C4: the failed-build text says what failure means for the site",
+      "C4: the failed-build text says how to see the error, locally and on Netlify"
+    ]
+  },
+  "e2e": {
+    "pass": ["eval-54.spec.ts: all 4 browser tests"],
+    "fail": []
+  }
+}

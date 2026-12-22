@@ -166,6 +166,21 @@ git commit -m "feat: my portfolio"
 git push
 ```
 
+### If the build fails
+
+A failed build means something in the code or in `content/` is wrong, such as a type error or a
+missing field. The build stops and the new version is not deployed. On Netlify, a site that is
+already live keeps showing its last successful deploy.
+
+To see the error:
+
+- **On your computer:** run `npm run build`. The error near the end of the output names the file.
+- **On Netlify:** open your site, go to **Deploys**, click the failed deploy and read its log.
+
+Fix the file it names, run `npm run build` again, then commit and push.
+
+### Tests and deploying
+
 `npm test` and `npx playwright test` work with your content as well as the demo's, and the CI
 workflow in `.github/` runs them on your fork. CI checks them against the sample content, so very
 different content (a single project, say) may still trip a test that needs more.
