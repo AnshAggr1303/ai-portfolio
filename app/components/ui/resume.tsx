@@ -1,5 +1,6 @@
 "use client"
 import { Download } from "lucide-react"
+import Image from "next/image"
 import { content } from "../../../generated/content"
 import { TiltGlassCard } from "./TiltGlassCard"
 
@@ -37,11 +38,14 @@ export function Resume() {
         className="group cursor-pointer p-2"
       >
         {/* Preview Image */}
-        <div className="aspect-[3/4] w-full overflow-hidden rounded-lg">
-          <img
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg">
+          <Image
             src={resumeDetails.previewImageSrc || "/placeholder.svg"}
             alt="Resume Preview"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 100vw, 736px"
+            priority
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
 

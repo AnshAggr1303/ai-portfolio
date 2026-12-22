@@ -26,8 +26,8 @@ const config: PortfolioConfig = {
   repoUrl: "https://github.com/AnshAggr1303/ai-portfolio",
   accentPreset: "blue",
   logo: {
-    light: "/brand/logo-black.png",
-    dark: "/brand/logo-white.png",
+    light: "/brand/logo-black.webp",
+    dark: "/brand/logo-white.webp",
   },
   sections: {
     profile: true,
