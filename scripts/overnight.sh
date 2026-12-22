@@ -16,12 +16,17 @@ open_count() {
     --jq '[.[] | select(([.labels[].name] | index("blocked")) | not)] | length'
 }
 
+closed_count() {
+  gh issue list --label autobuild --state closed --limit 200 --json number --jq 'length'
+}
+
 stale=0
 for round in $(seq 1 "$MAX_ROUNDS"); do
   git fetch origin --quiet
   git switch redesign --quiet && git pull --ff-only --quiet
 
   before=$(open_count)
+  closed_before=$(closed_count)
   if [ "$before" -eq 0 ]; then
     echo "$(date '+%F %T') backlog empty, done." | tee -a logs/overnight.log
     break
@@ -37,7 +42,8 @@ for round in $(seq 1 "$MAX_ROUNDS"); do
   code=$?
 
   after=$(open_count)
-  echo "$(date '+%F %T') round $round exit=$code open: $before -> $after" | tee -a logs/overnight.log
+  closed_after=$(closed_count)
+  echo "$(date '+%F %T') round $round exit=$code open: $before -> $after, merged so far: $closed_after" | tee -a logs/overnight.log
 
   if [ "$code" -ne 0 ]; then
     # Usually a usage limit or a network drop: wait, then carry on.
@@ -45,10 +51,10 @@ for round in $(seq 1 "$MAX_ROUNDS"); do
     sleep "$WAIT_ON_LIMIT"
   fi
 
-  if [ "$after" -ge "$before" ]; then
+  if [ "$closed_after" -le "$closed_before" ]; then
     stale=$((stale + 1))
     if [ "$stale" -ge "$NO_PROGRESS_LIMIT" ]; then
-      echo "  no progress in $stale rounds, stopping for a human look." | tee -a logs/overnight.log
+      echo "  nothing merged in $stale rounds, stopping for a human look." | tee -a logs/overnight.log
       break
     fi
   else
