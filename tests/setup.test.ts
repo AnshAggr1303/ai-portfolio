@@ -86,6 +86,25 @@ test("setup writes the answers into a fresh copy of the sample", async (t) => {
   assert.ok(!shown.includes(DUMMY_KEY), "the key must not be printed")
 })
 
+test("in a terminal the key is not echoed while it is typed", async (t) => {
+  const dir = clone(t)
+  const input = Object.assign(new PassThrough(), { isTTY: true, setRawMode: () => {} })
+  const output = Object.assign(new PassThrough(), { isTTY: true })
+  // Decline the content question, then type the key once it is asked for
+  const answers = ["n", DUMMY_KEY]
+  let shown = ""
+  output.on("data", (chunk) => {
+    shown += chunk
+    if (/(\[y\/N\]|hidden\):) $/.test(String(chunk))) setImmediate(() => input.write(`${answers.shift()}\r`))
+  })
+
+  await runSetup({ root: dir, input, output })
+
+  assert.equal(envSize(dir), envFile(DUMMY_KEY).length)
+  assert.ok(shown.includes("n"), "ordinary answers are echoed")
+  assert.ok(!shown.includes(DUMMY_KEY))
+})
+
 test("saying no to both questions changes nothing", async (t) => {
   const dir = clone(t)
   writeFileSync(join(dir, ".env.local"), "untouched")
