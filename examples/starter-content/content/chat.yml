@@ -1,0 +1,74 @@
+# Canned replies and prompt context for the chat. Facts for retrieval live in knowledge/.
+
+# Lines used if the follow-up request fails in the browser
+localFallbacks:
+  profile: "That's me in a nutshell! What would you like to know more about?"
+  projects: "Those are a few things I've built. Which one caught your eye?"
+  skills: "That's my toolbox! What's your go-to tech stack?"
+  contact: "Let's connect! Feel free to reach out."
+  resume: "Click the download button above to get my resume."
+  fun: "Weekends outdoors keep me sane. Do you enjoy hiking too?"
+  internship: "I'm open to full-time and freelance work. What are you working on?"
+
+# Lines the server answers with while no generated follow-up is cached
+fallbacks:
+  projects: "**A few projects I'm proud of!** Want to dive into one?"
+  skills: "My toolkit: **TypeScript, React, Node.js and Python**. What tech are you into?"
+  fun: "**Weekend hikes** are my reset button. Are you into the outdoors?"
+  profile: "**Developer by day, hiker on weekends.** What about you?"
+  contact: "Reach out by **email or the links above**. I'd love to hear from you."
+  internship: "**Open to full-time and freelance work.** Send it my way!"
+  resume: "**My resume** is one click away. Curious about anything in it?"
+  adventureFollowUp: "**Sunrise on the trail** is worth the early alarm. Done anything like that?"
+  workFollowUp: "How I work: **build small, test, learn.** Do you have a dev philosophy?"
+
+# What the chat is told was shown on screen
+context:
+  skillCategories: [Frontend, Backend, Data]
+  adventureHighlights: [Weekend Hikes]
+  availability: Available from next month
+  interests: [Web Development, Open Source]
+  projects: |-
+    - Trail Notes: turns voice memos from a walk into a journal entry
+    - Pantry Pulse: dashboard for a community pantry
+    - Slot Book: booking page for tutors
+  skillsDefault: "- TypeScript, React, Node.js, Python"
+  skills: |-
+    - Comfortable across frontend and backend
+    - Cares about accessibility and testing
+  funDefault: "- Weekend hikes"
+  fun: "- Weekend hikes, usually starting before sunrise"
+  profileDetails: |-
+    - Web developer
+    - Enjoys open source and the outdoors
+  profile: |-
+    - Background and location
+    - Interests in web development and hiking
+  contact: |-
+    - Email and social links
+    - Status: Open to work
+  internshipDefault: "- Open to full-time and freelance work"
+  interestsDefault: "- Web development, open source"
+  resume: "- Resume with experience and projects"
+
+# Extra messages that count as asking for more detail about what is on screen (regex)
+elaboration:
+  fun: "tell me about.*hike|how was.*trail|describe.*adventure"
+  projects: "how did you build|what was.*challenging|describe.*development"
+  skills: "how did you learn|describe your.*development"
+
+# Details remembered about each component after it has been shown
+memory:
+  fun:
+    adventures: [Weekend Hikes]
+  projects: {}
+  skills:
+    categories: [Frontend, Backend, Data]
+    favorites: [TypeScript, React, Python]
+    expertise: "Web apps from interface to database"
+  profile:
+    status: Web developer
+    location: Springfield
+    experience: Builds web apps for small organisations
+  funQueryNote: User is asking about adventures after seeing the fun component.
+  experienceQueryNote: User wants details about professional experience - focus on roles and projects rather than just showing the profile.

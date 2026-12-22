@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "setup": "node scripts/setup.mjs",
     "content": "node scripts/generate-content.mjs",
     "prebuild": "npm run content",
     "build": "next build",

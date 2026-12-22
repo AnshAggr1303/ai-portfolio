@@ -1,0 +1,15 @@
+# Groups shown in the More drawer
+groups:
+  - category: Professional
+    questions:
+      - { id: resume, question: "Can I see your resume?", label: View Resume }
+      - { id: availability, question: "Are you available for work?", label: Availability Status }
+      - { id: work-philosophy, question: "What is your work philosophy and approach?", label: Work Philosophy }
+  - category: Tech & Code
+    questions:
+      - { id: tech-stack, question: "What's your complete tech stack?", label: Tech Stack Deep Dive }
+      - { id: learning, question: "What are you currently learning?", label: Current Learning }
+  - category: Hobbies & Interests
+    questions:
+      - { id: adventures, question: "Share some of your adventure stories and travels", label: Adventures & Travel }
+      - { id: hobbies, question: "List your other hobbies and interests", label: Other Hobbies }
