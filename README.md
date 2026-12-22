@@ -119,7 +119,7 @@ Instead of making you scroll endlessly through sections, my portfolio **adapts t
 </div>
 
 ### 📋 Prerequisites
-- ![Node.js](https://img.shields.io/badge/Node.js-v18+-339933?style=flat&logo=nodedotjs&logoColor=white)
+- ![Node.js](https://img.shields.io/badge/Node.js-v20.9+-339933?style=flat&logo=nodedotjs&logoColor=white)
 - ![npm](https://img.shields.io/badge/npm-or_yarn-CB3837?style=flat&logo=npm&logoColor=white)
 - ![API Key](https://img.shields.io/badge/Google_Gemini-API_Key-4285F4?style=flat&logo=google&logoColor=white)
 
@@ -133,8 +133,9 @@ cd ai-portfolio
 # 2️⃣ Install dependencies
 npm install
 
-# 3️⃣ Create environment file
-echo "GEMINI_API_KEY=your_gemini_api_key_here" > .env.local
+# 3️⃣ Make it yours: asks your name, role, links and Gemini key,
+#    writes .env.local and fills content/ with a sample to edit
+npm run setup
 
 # 4️⃣ Start development server
 npm run dev
@@ -145,7 +146,7 @@ npm run dev
 
 <div align="center">
 
-**🔑 Get your API Key:** [Google AI Studio](https://makersuite.google.com/app/apikey)
+**🔑 Get your API Key:** [Google AI Studio](https://aistudio.google.com/apikey)
 
 </div>
 
