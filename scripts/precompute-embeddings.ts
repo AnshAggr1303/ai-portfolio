@@ -1,14 +1,10 @@
 // scripts/precompute-embeddings.ts
 //
-// The knowledge-base documents in content/knowledge/ are static content, but
-// RAGService used to call Gemini's embedding API for all of them on every process
-// cold start. This script computes those embeddings once and writes them to
-// content/knowledge.embeddings.json, which RAGService reads synchronously at
-// construction instead.
+// Optional. Saves the embeddings of the chat's documents to content/knowledge.embeddings.json,
+// so the server doesn't have to compute them on its first question. A document whose text
+// has changed since is simply embedded at run time.
 //
 // Run with: npm run precompute-embeddings
-// Re-run and commit the updated JSON file whenever content/knowledge/ changes --
-// RAGService verifies a content hash at startup and throws if the two drift apart.
 
 import { createHash } from "crypto"
 import { writeFileSync, readFileSync, existsSync } from "fs"
@@ -20,8 +16,7 @@ import { GEMINI_EMBEDDING_MODEL } from "../app/lib/geminiModels"
 const ROOT_DIR = join(__dirname, "..")
 const OUTPUT_PATH = join(ROOT_DIR, "content/knowledge.embeddings.json")
 
-// This must match RAGService's own hashContent() exactly, or every document will look
-// "stale" at startup even when nothing changed.
+// Must match the hash in scripts/build-chat-knowledge.mjs, or saved vectors are never used
 function hashContent(content: string): string {
   return createHash("sha256").update(content, "utf8").digest("hex")
 }

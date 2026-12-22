@@ -2,7 +2,6 @@
 // app/lib/ragService.ts
 import { GoogleGenerativeAI } from "@google/generative-ai"
 import { v4 as uuidv4 } from "uuid"
-import { createHash } from "crypto"
 
 // Import all the separated modules
 import {
@@ -13,28 +12,15 @@ import {
 import type { ComponentType } from "./messageProcessor"
 import { APIKeyManager } from "./apiKeyManager"
 import { ComponentContextManager } from "./componentContextManager"
-import { knowledgeBaseEntries } from "./knowledgeBase"
+import { knowledgeBaseEntries, systemPrompt } from "./knowledgeBase"
+import type { ChatKnowledge } from "./contentTypes"
 import { content } from "../../generated/content"
-import precomputedEmbeddings from "../../content/knowledge.embeddings.json"
 import {
   GEMINI_CHAT_MODEL,
   GEMINI_EMBEDDING_MODEL,
   GEMINI_COMPONENT_FOLLOWUP_CONFIG,
   GEMINI_RAG_RESPONSE_CONFIG,
 } from "./geminiModels"
-
-interface PrecomputedEmbedding {
-  title: string
-  type: string
-  contentHash: string
-  embedding: number[]
-}
-
-// Must match scripts/precompute-embeddings.ts's hashContent() exactly, or every document
-// will look "stale" at startup even when nothing changed.
-function hashDocumentContent(content: string): string {
-  return createHash("sha256").update(content, "utf8").digest("hex")
-}
 
 export class RAGService {
   private documents: Document[] = []
@@ -49,10 +35,24 @@ export class RAGService {
   private followUpCache: Map<ComponentType, string> = new Map()
   private followUpPriming: Set<ComponentType> = new Set()
 
-  constructor() {
+  // Set while missing embeddings are being computed, so concurrent requests share one call
+  private embedding: Promise<void> | undefined
+  private systemPrompt: string
+
+  constructor(knowledge: ChatKnowledge = { systemPrompt, chunks: knowledgeBaseEntries }) {
     this.apiKeyManager = new APIKeyManager()
     this.initializeModels()
-    this.loadPrecomputedDocuments()
+    this.systemPrompt = knowledge.systemPrompt
+    this.documents = knowledge.chunks.map((chunk) => ({
+      id: uuidv4(),
+      content: chunk.content,
+      metadata: {
+        title: chunk.title,
+        type: chunk.type,
+        timestamp: Date.now(),
+      },
+      embedding: chunk.embedding,
+    }))
   }
 
   private initializeModels() {
@@ -67,45 +67,33 @@ export class RAGService {
     this.generativeModel = genAI.getGenerativeModel({ model: GEMINI_CHAT_MODEL })
   }
 
-  // Loads the ~7 static knowledge-base documents with their embeddings precomputed by
-  // scripts/precompute-embeddings.ts (see content/knowledge.embeddings.json) instead
-  // of calling the Gemini embedding API for each of them on every process cold start.
-  // Synchronous: no request can reach this RAGService instance before its documents are
-  // loaded, unlike the old fire-and-forget async initialization.
-  private loadPrecomputedDocuments() {
-    const precomputedByTitle = new Map(
-      (precomputedEmbeddings as PrecomputedEmbedding[]).map((entry) => [entry.title, entry])
-    )
+  // Embeds, in one batch call, whatever the build had no saved vector for. Done on the first
+  // question rather than at startup, then kept for the life of the process. A failure is
+  // retried on the next question; meanwhile the documents that have vectors still work.
+  private async embedMissingDocuments(): Promise<void> {
+    const missing = this.documents.filter((doc) => !doc.embedding)
+    if (missing.length === 0) return
 
-    for (const entry of knowledgeBaseEntries) {
-      const precomputed = precomputedByTitle.get(entry.title)
-      if (!precomputed) {
-        throw new Error(
-          `No precomputed embedding found for "${entry.title}" in content/knowledge.embeddings.json. ` +
-          `Run \`npm run precompute-embeddings\` and commit the updated file.`
-        )
-      }
-
-      const currentHash = hashDocumentContent(entry.content)
-      if (currentHash !== precomputed.contentHash) {
-        throw new Error(
-          `Precomputed embedding for "${entry.title}" is stale (content hash mismatch). ` +
-          `content/knowledge/ was edited without re-running \`npm run precompute-embeddings\`. ` +
-          `Re-run it and commit the updated content/knowledge.embeddings.json.`
-        )
-      }
-
-      this.documents.push({
-        id: uuidv4(),
-        content: entry.content,
-        metadata: {
-          title: entry.title,
-          type: entry.type,
-          timestamp: Date.now(),
-        },
-        embedding: precomputed.embedding,
+    this.embedding ??= this.apiKeyManager
+      .executeWithRetry(async (genAI) => {
+        const model = genAI.getGenerativeModel({ model: GEMINI_EMBEDDING_MODEL })
+        return await model.batchEmbedContents({
+          requests: missing.map((doc) => ({ content: { role: "user", parts: [{ text: doc.content }] } })),
+        })
       })
-    }
+      .then(({ embeddings }) => {
+        missing.forEach((doc, i) => {
+          doc.embedding = embeddings[i].values
+        })
+      })
+      .catch((error) => {
+        console.error("Error embedding knowledge base:", error)
+      })
+      .finally(() => {
+        this.embedding = undefined
+      })
+
+    await this.embedding
   }
 
   private cosineSimilarity(a: number[], b: number[]): number {
@@ -117,6 +105,8 @@ export class RAGService {
 
   private async retrieveRelevantDocuments(query: string, topK = 3): Promise<Document[]> {
     try {
+      await this.embedMissingDocuments()
+
       // Generate query embedding using multi-key system
       const result = await this.apiKeyManager.executeWithRetry(async (genAI) => {
         const embeddingModel = genAI.getGenerativeModel({ model: GEMINI_EMBEDDING_MODEL })
@@ -231,6 +221,7 @@ Instructions:
     const result = await this.apiKeyManager.executeWithRetry(async (genAI) => {
       const generativeModel = genAI.getGenerativeModel({
         model: GEMINI_CHAT_MODEL,
+        systemInstruction: this.systemPrompt,
         generationConfig: GEMINI_COMPONENT_FOLLOWUP_CONFIG,
       })
       return await generativeModel.generateContent(prompt)
@@ -323,6 +314,7 @@ Instructions:
       const result = await this.apiKeyManager.executeWithRetry(async (genAI) => {
         const generativeModel = genAI.getGenerativeModel({
           model: GEMINI_CHAT_MODEL,
+          systemInstruction: this.systemPrompt,
           generationConfig: GEMINI_RAG_RESPONSE_CONFIG,
         })
         return await generativeModel.generateContent(prompt)
