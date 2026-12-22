@@ -46,7 +46,9 @@ export interface APIKey {
   dailyExhausted: boolean       // 429 daily quota hit — skipped until midnight UTC
   dailyExhaustedUntil: number   // timestamp (ms) of next midnight UTC reset
   lastUsed: number
-  requestCount: number
+  requestCount: number          // lifetime total, used for the error rate
+  minuteWindowStart: number     // start of the current per-minute window
+  minuteRequestCount: number    // requests made in that window
   errorCount: number
   rateLimitResetTime: number
   dailyRequestCount: number
