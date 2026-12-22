@@ -51,6 +51,8 @@ test("project detail modal shows its images under the CSP", async ({ page }) => 
   const screenshot = page.getByAltText("Study Buddy Welcome Interface")
   await screenshot.scrollIntoViewIfNeeded()
   await expect.poll(() => screenshot.evaluate(loaded)).toBe(true)
+  // Served resized by the image optimizer, not as the raw file from public/
+  await expect(screenshot).toHaveAttribute("src", /^\/_next\/image\?/)
   expect(violations).toEqual([])
 })
 

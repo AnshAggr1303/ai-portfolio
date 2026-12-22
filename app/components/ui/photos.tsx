@@ -69,7 +69,13 @@ export function Photos({ photos, className = "", title }: PhotosProps) {
                   src={photo.src || "/placeholder.svg"}
                   alt={photo.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                  // A lone photo spans the whole chat column, so it needs a wider file
+                  sizes={
+                    photos.length === 1
+                      ? "(max-width: 768px) 100vw, 688px"
+                      : "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 344px"
+                  }
+                  priority={index === 0}
                   className="h-full w-full object-cover transition-transform"
                 />
 

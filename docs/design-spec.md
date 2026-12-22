@@ -26,7 +26,7 @@ Three layers, all fixed, nothing animated:
 
 ## Landing
 - Top-left pill "Looking for a talent?" 186x34 with green dot; top-right "GitHub Repo" 130x32 radius 10.
-- Logo: the owner's drawing from `portfolio.config.ts` (`public/brand/logo-white.png` on dark),
+- Logo: the owner's drawing from `portfolio.config.ts` (`public/brand/logo-white.webp` on dark),
   132x85, no tile or card behind it, `drop-shadow(0 4px 6px rgba(0,0,0,.25))`.
 - "Hey, I'm {name} 👋" 20px 600, then h1 "AI Portfolio" 72px weight 800, letter-spacing -2.5px,
   all white (no gradient, no rainbow outline).
