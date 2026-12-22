@@ -6,6 +6,7 @@ import ReactMarkdown from "react-markdown"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism"
 import type { Message } from "../../types/chat"
+import { latestProjectsId } from "../../lib/latestProjects"
 import ProfileCard, { profileData } from "../ui/ProfileCard"
 import Skills from "../ui/skills"
 import Contact from "../ui/contact"
@@ -150,6 +151,8 @@ export default function MessagesArea({ messages, isLoading, messagesEndRef, onSe
     return currentMessage.role === "user" || previousMessage.role === "user"
   }
 
+  const glassReplyId = latestProjectsId(messages)
+
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="max-w-3xl mx-auto px-4 py-6 pt-20">
@@ -185,7 +188,7 @@ export default function MessagesArea({ messages, isLoading, messagesEndRef, onSe
 
                   {message.type === "projects" && (
                     <motion.div className="mt-6 w-full" {...MOTION_CONFIG}>
-                      <AllProjects />
+                      <AllProjects glass={message.id === glassReplyId} />
                     </motion.div>
                   )}
 
