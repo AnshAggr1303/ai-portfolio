@@ -1,6 +1,7 @@
 "use client"
 import { Github, Linkedin, Instagram, Link2, type LucideIcon } from "lucide-react"
 import { content } from "../../../generated/content"
+import { TiltGlassCard } from "./TiltGlassCard"
 
 // Links with other names get a generic link icon
 const SOCIAL_ICONS: Record<string, LucideIcon> = {
@@ -28,7 +29,7 @@ export function Contact() {
 
   return (
     <div className="mx-auto mt-8 w-full">
-      <div className="bg-accent w-full overflow-hidden rounded-3xl px-6 py-8 font-sans sm:px-10 md:px-16 md:py-12">
+      <TiltGlassCard maxTilt={12} data-testid="contact-card" className="w-full px-6 py-8 font-sans sm:px-10 md:px-16 md:py-12">
         {/* Header Section */}
         <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-foreground text-3xl font-semibold md:text-4xl">Contacts</h2>
@@ -55,7 +56,7 @@ export function Contact() {
             ))}
           </div>
         </div>
-      </div>
+      </TiltGlassCard>
     </div>
   )
 }

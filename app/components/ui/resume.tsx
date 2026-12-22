@@ -1,7 +1,7 @@
 "use client"
-import { motion } from "framer-motion"
 import { Download } from "lucide-react"
 import { content } from "../../../generated/content"
+import { TiltGlassCard } from "./TiltGlassCard"
 
 export function Resume() {
   // Resume details
@@ -28,16 +28,16 @@ export function Resume() {
 
   return (
     <div className="mx-auto w-full py-8 font-sans">
-      <motion.div
+      {/* p-2 leaves the 8px of glass showing around the preview */}
+      <TiltGlassCard
+        maxTilt={8}
+        radius={16}
+        data-testid="resume-card"
         onClick={handleDownload}
-        className="group relative cursor-pointer overflow-hidden rounded-xl bg-accent p-0 transition-all duration-300"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.0, ease: "easeOut" }}
-        whileHover={{ scale: 1.01 }}
+        className="group cursor-pointer p-2"
       >
         {/* Preview Image */}
-        <div className="aspect-[3/4] w-full overflow-hidden rounded-t-xl">
+        <div className="aspect-[3/4] w-full overflow-hidden rounded-lg">
           <img
             src={resumeDetails.previewImageSrc || "/placeholder.svg"}
             alt="Resume Preview"
@@ -60,15 +60,17 @@ export function Resume() {
               </div>
             </div>
             {/* Download indicator */}
-            <motion.div
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-primary-foreground group-hover:bg-black/80"
-              initial={{ scale: 1 }}
+            {/* No handler of its own: the click reaches the card, and the keyboard can get here */}
+            <button
+              type="button"
+              aria-label="Download resume"
+              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-black text-primary-foreground group-hover:bg-black/80"
             >
               <Download className="h-5 w-5" />
-            </motion.div>
+            </button>
           </div>
         </div>
-      </motion.div>
+      </TiltGlassCard>
     </div>
   )
 }

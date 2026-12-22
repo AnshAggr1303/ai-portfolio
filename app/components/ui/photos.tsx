@@ -4,6 +4,7 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { X } from "lucide-react"
+import { TiltGlassCard } from "./TiltGlassCard"
 
 export interface PhotoItem {
   src: string
@@ -46,48 +47,42 @@ export function Photos({ photos, className = "", title }: PhotosProps) {
 
   return (
     <div className={`mx-auto w-full ${className}`}>
-      <div className="bg-accent w-full overflow-hidden rounded-3xl px-6 py-8 font-sans ">
+      {/* One frame around all the photos keeps the page's glass count low however many there are */}
+      <TiltGlassCard maxTilt={12} data-testid="adventure-card" className="w-full p-2 font-sans">
         {/* Title Section (if provided) */}
         {title && (
-          <div className="mb-8">
+          <div className="p-4">
             <h2 className="text-foreground text-3xl font-semibold md:text-4xl">{title}</h2>
           </div>
         )}
 
         {/* Photos Grid */}
-        <div className={`grid ${getGridClasses()} gap-6`}>
+        <div className={`grid ${getGridClasses()} gap-2`}>
           {photos.map((photo, index) => (
-            <motion.div
+            <button
+              type="button"
               key={index}
-              className="relative aspect-square overflow-hidden rounded-2xl cursor-pointer"
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.2 }}
+              className="relative aspect-square cursor-pointer overflow-hidden rounded-2xl"
               onClick={() => openPhoto(photo)}
             >
-              <div className="relative h-full w-full overflow-hidden rounded-2xl">
-                <Image
-                  src={photo.src || "/placeholder.svg"}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
-                  className="h-full w-full object-cover transition-transform"
-                />
+              <Image
+                src={photo.src || "/placeholder.svg"}
+                alt={photo.alt}
+                fill
+                sizes={photos.length === 1 ? "(max-width: 768px) 100vw, 736px" : "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"}
+                className="object-cover"
+              />
 
-                {/* Caption overlay (shown on hover) */}
-                {photo.caption && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
-                    className="absolute inset-0 bg-black/30 flex items-end p-4"
-                  >
-                    <p className="text-white text-sm sm:text-base font-medium">{photo.caption}</p>
-                  </motion.div>
-                )}
-              </div>
-            </motion.div>
+              {/* Frosted caption bar, plain CSS: the WebGL glass cannot blur a photo behind it */}
+              {photo.caption && (
+                <span className="absolute inset-x-0 bottom-0 flex h-14 items-center bg-black/35 px-4 text-left backdrop-blur-md">
+                  <span className="line-clamp-2 text-sm font-medium text-white">{photo.caption}</span>
+                </span>
+              )}
+            </button>
           ))}
         </div>
-      </div>
+      </TiltGlassCard>
 
       {/* Fullscreen Photo Modal */}
       <AnimatePresence>
@@ -108,6 +103,8 @@ export function Photos({ photos, className = "", title }: PhotosProps) {
             >
               {/* Close button */}
               <button
+                type="button"
+                aria-label="Close photo"
                 className="absolute top-4 right-4 z-10 rounded-full bg-black/50 p-2 text-white hover:bg-black/70"
                 onClick={closePhoto}
               >
