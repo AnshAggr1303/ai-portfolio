@@ -85,7 +85,7 @@ for (const width of [1280, 375]) {
     const overflowing = () =>
       cards(page).first().evaluate((card) => {
         const found: string[] = []
-        const row = card.parentElement!.parentElement!
+        const row = card.closest('[data-testid="project-row"]')!
         for (let el = row.parentElement; el; el = el.parentElement) {
           if (el.scrollWidth > el.clientWidth + 1) found.push(`${el.tagName} ${el.className}`)
         }

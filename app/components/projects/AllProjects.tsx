@@ -76,10 +76,19 @@ export default function AllProjects({ glass = true }: { glass?: boolean }) {
       </GlassSurface>
 
       {/* The padding leaves room for a tilted card, which a scrolling row would otherwise clip */}
-      <div ref={rowRef} onScroll={checkScroll} className="overflow-x-auto px-2 py-5 [scrollbar-width:none]">
+      {/* On phones a swipe comes to rest on a card rather than between two */}
+      <div
+        ref={rowRef}
+        data-testid="project-row"
+        onScroll={checkScroll}
+        className="snap-x snap-mandatory overflow-x-auto px-2 py-5 [scrollbar-width:none] md:snap-none"
+      >
         <div className="mx-auto flex w-max gap-[18px]">
           {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} glass={glass} onOpen={() => setOpen(project)} />
+            // The wrapper is the snap target, so a tilting card does not move its own snap point
+            <div key={project.slug} className="snap-center">
+              <ProjectCard project={project} glass={glass} onOpen={() => setOpen(project)} />
+            </div>
           ))}
         </div>
         {projects.length === 0 && <p className="text-sm text-muted-foreground">No projects here yet.</p>}

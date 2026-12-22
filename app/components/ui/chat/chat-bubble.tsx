@@ -91,7 +91,8 @@ const ChatBubbleMessage = React.forwardRef<
     <div
       className={cn(
         chatBubbleMessageVariants({ variant, layout }),
-        "break-words max-w-fit whitespace-pre-wrap inline-block",
+        // "anywhere", unlike break-words, also lets a flex item shrink below a long link's width
+        "min-w-0 [overflow-wrap:anywhere] max-w-fit whitespace-pre-wrap inline-block",
         className
       )}
       ref={ref}
