@@ -128,6 +128,39 @@ test("saying no to both questions changes nothing", async (t) => {
   assert.equal(readFileSync(join(dir, "portfolio.config.ts"), "utf8"), config)
 })
 
+test("the demo pictures go on the first run only, so later ones of the same name are safe", async (t) => {
+  const dir = clone(t)
+  mkdirSync(join(dir, "public"))
+  const photo = join(dir, "public", "profile.webp")
+  const answers = ["y", "Ada", "Engineer", "", "", "", ""]
+
+  writeFileSync(photo, "the demo owner's")
+  await run(dir, [...answers, DUMMY_KEY])
+  assert.ok(!existsSync(photo))
+
+  writeFileSync(photo, "mine")
+  await run(dir, [...answers, "n"])
+  assert.equal(readFileSync(photo, "utf8"), "mine")
+})
+
+test("tooling stays unless the answer is a yes, and is not offered once it is gone", async (t) => {
+  const dir = clone(t)
+  writeFileSync(join(dir, ".env.local"), "untouched")
+  writeFileSync(join(dir, "CLAUDE.md"), "rules")
+  mkdirSync(join(dir, "backlog"))
+
+  assert.match(await run(dir, ["n", "n", "nah"]), /tooling/)
+  assert.ok(existsSync(join(dir, "backlog")))
+
+  await run(dir, ["n", "n", ""])
+  assert.ok(!existsSync(join(dir, "backlog")) && !existsSync(join(dir, "CLAUDE.md")))
+
+  // Written by the user afterwards
+  writeFileSync(join(dir, "CLAUDE.md"), "mine")
+  assert.doesNotMatch(await run(dir, ["n", "n"]), /tooling/)
+  assert.ok(existsSync(join(dir, "CLAUDE.md")))
+})
+
 test("quitting half way changes nothing", async (t) => {
   const dir = clone(t)
   await assert.rejects(run(dir, ["y", "Ada"]), /cancelled/)

@@ -48,7 +48,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # Proves the repo works as a template: the owner's files are deleted, the setup wizard fills in
+  # Proves the repo works as a template: the owner's files and the agent tooling are deleted, the setup wizard fills in
   # the sample content, and the app has to pass its checks with only that.
   template:
     runs-on: ubuntu-latest
@@ -65,6 +65,8 @@ jobs:
       - run: npm ci
       - name: Delete the owner's files and run setup
         run: node scripts/make-template.mjs
+      - name: No owner files or build tooling left
+        run: node scripts/check-template.mjs
       - run: npm run build
       - run: npx tsc --noEmit
       - run: npm test

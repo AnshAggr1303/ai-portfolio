@@ -1,22 +1,24 @@
 // Used by the `template` CI job: turns this checkout into what a stranger gets, by deleting
-// everything that belongs to the demo's owner and then running the real setup wizard.
+// everything that belongs to the demo's owner and then running the real setup wizard, which also
+// removes the agent tooling.
 // It destroys content, so see refusal() for when it is allowed to run.
 import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, realpathSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { PassThrough } from "node:stream"
 import { fileURLToPath } from "node:url"
+import { TOOLING_PATHS } from "./owner-files.mjs"
 import { runSetup } from "./setup.mjs"
 
 // Everything this script or the wizard deletes or rewrites, apart from .env.local
-const AT_RISK = ["content", "assets", "public", "portfolio.config.ts"]
+const AT_RISK = ["content", "assets", "public", "portfolio.config.ts", ...TOOLING_PATHS]
 
 /**
  * Why the script must not run, or null when it may.
  * @param {{ root: string, env: Record<string, string | undefined>, argv: string[] }} options
  */
 export function refusal({ root, env, argv }) {
-  const warning = `This deletes content/, assets/ and the pictures in public/, and rewrites portfolio.config.ts.`
+  const warning = `This deletes content/, assets/, the agent tooling and the pictures in public/, and rewrites portfolio.config.ts.`
 
   // Not `CI`: people export that for other tools, and any value of it is truthy
   if (env.GITHUB_ACTIONS !== "true" && !argv.includes("--yes")) {
@@ -51,8 +53,9 @@ async function makeTemplate(root) {
   const hadEnv = existsSync(envPath)
 
   const input = new PassThrough()
-  // Name, role, email, three links, then the key (or "no" to keep an existing key file)
-  input.end(["Sam Sample", "Developer", "", "github.com/sam", "", "", hadEnv ? "n" : "placeholder-key"].join("\n") + "\n")
+  // Name, role, email, three links, the key (or "no" to keep an existing key file), then "remove tooling"
+  const answers = ["Sam Sample", "Developer", "", "github.com/sam", "", "", hadEnv ? "n" : "placeholder-key", "y"]
+  input.end(answers.join("\n") + "\n")
   await runSetup({ root, input })
 
   // The build has to work the way a fresh deploy does, without a key

@@ -35,7 +35,9 @@ Setup asks for your name, role, email, links and key. It asks before replacing a
 - replaces `content/` with a sample portfolio that already has your answers in it
 - copies sample pictures and a sample resume to `public/me/`
 - points the logo in `portfolio.config.ts` at `public/me/logo.svg`
+- on its first run, deletes the original owner's pictures and resume from `public/` and `assets/`
 - writes your key to `.env.local`, which git ignores
+- offers to remove the agent tooling the repo was built with (Enter removes it, `n` keeps it)
 
 Open http://localhost:3000.
 
@@ -144,18 +146,16 @@ card.
 ## 7. Clean up and deploy
 
 The original owner's photos and drawn logo are **not** licensed for reuse (see [LICENSE](../LICENSE)).
-Setup does not delete them, so remove them before you publish:
+Setup deletes them on its first run. The screenshots of the original demo are still in `docs/`,
+including `landing-1280.png` and `landing-375.png`, which show the drawn logo, so remove them before
+you publish:
 
 ```bash
-rm -r assets public/brand
-rm public/profile.webp public/kedarnath.webp public/ansh-logo.webp public/Ansh_Agrawal_CV_P*
-rm public/{aarogya-ai,datai,exam-guard,floatchat,mujeats,reconai,smart-inventory,study-buddy}-*.webp
 rm docs/screenshots/{app,cards,landing}-*
 ```
 
-Leave the `public/placeholder*` files: a test uses them. The last command removes the screenshots of
-the original demo, including `landing-1280.png` and `landing-375.png`, which show the drawn logo.
-The `README.md` displays some of them, so replace it with your own.
+The `README.md` displays some of them, so replace it with your own. Leave the `public/placeholder*`
+files: a test uses them.
 
 Check that it builds, then commit and push:
 
