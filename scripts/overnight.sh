@@ -49,6 +49,7 @@ for round in $(seq 1 "$MAX_ROUNDS"); do
     # Usually a usage limit or a network drop: wait, then carry on.
     echo "  non-zero exit, sleeping ${WAIT_ON_LIMIT}s" | tee -a logs/overnight.log
     sleep "$WAIT_ON_LIMIT"
+    continue   # a usage limit or network drop is not "no progress"
   fi
 
   if [ "$closed_after" -le "$closed_before" ]; then
