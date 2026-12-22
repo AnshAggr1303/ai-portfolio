@@ -32,22 +32,32 @@ test("prompt and fallback text comes from content/", () => {
   assert.equal(ComponentContextManager.getComponentFallbackResponse(shown), content.chat.fallbacks.projects)
 })
 
-test("elaboration patterns from content/ still match", () => {
-  const recent = [
-    {
-      id: "1",
-      role: "assistant" as const,
-      content: "",
-      timestamp: new Date(),
-      type: "fun" as const,
-      componentContext: { type: "fun" as const, shown: true, userQuery: "q" },
-    },
-  ]
+const afterFunCard = [
+  {
+    id: "1",
+    role: "assistant" as const,
+    content: "",
+    timestamp: new Date(),
+    type: "fun" as const,
+    componentContext: { type: "fun" as const, shown: true, userQuery: "q" },
+  },
+]
+
+// Only the demo's content/ names this trek, so a fork skips it
+test(
+  "the demo's own elaboration pattern matches",
+  { skip: !content.chat.elaboration.fun.includes("kedarnath") },
+  () => {
+    assert.equal(IntentAnalyzer.analyzeIntent("how was kedarnath", afterFunCard).intentType, "elaboration")
+  },
+)
+
+test("elaboration patterns from content/ are used", () => {
   // A pattern of the test's own, so this holds for anyone's content/
   const original = content.chat.elaboration.fun
   content.chat.elaboration.fun = "how was.*zeppelin"
   try {
-    assert.equal(IntentAnalyzer.analyzeIntent("how was the zeppelin", recent).intentType, "elaboration")
+    assert.equal(IntentAnalyzer.analyzeIntent("how was the zeppelin", afterFunCard).intentType, "elaboration")
   } finally {
     content.chat.elaboration.fun = original
   }

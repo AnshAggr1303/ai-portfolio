@@ -27,9 +27,17 @@ for (const viewport of [
 
     // The list scrolls inside the sheet, and touch is left free to scroll it
     const list = page.getByTestId("more-list")
-    // A short list of questions fits without scrolling, so this checks that a long one could
-    await expect(list).toHaveCSS("overflow-y", "auto")
     expect(await sheet.evaluate((el) => getComputedStyle(el).touchAction)).toBe("auto")
+    // The owner's questions overflow but a short list doesn't, so pad it until any list must
+    await list.evaluate((el) => {
+      const rows = [...el.children]
+      while (el.scrollHeight <= window.innerHeight * 2) el.append(...rows.map((row) => row.cloneNode(true)))
+    })
+    const [listBox, sheetBox] = [await list.boundingBox(), await sheet.boundingBox()]
+    expect(listBox!.y + listBox!.height).toBeLessThanOrEqual(sheetBox!.y + sheetBox!.height + 1)
+    await list.hover()
+    await page.mouse.wheel(0, 400)
+    await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
 
     // Stretch the 600ms close delay, or a busy machine can miss the selected row
     await page.evaluate(() => {
