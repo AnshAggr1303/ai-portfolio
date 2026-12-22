@@ -37,13 +37,12 @@ function profileText(source, { name, role, email, links }) {
   return `---\n${profile.toString({ lineWidth: 0 })}---\n${body}`
 }
 
-function siteConfigText(source, { name, role }) {
+// The title and description follow content/profile.md, so only the logo needs changing
+function siteConfigText(source) {
   const set = (text, field, value) =>
     text.replace(new RegExp(`(\\b${field}:\\s*)"(?:[^"\\\\]|\\\\.)*"`), (_, label) => label + JSON.stringify(value))
 
-  let text = set(source, "siteTitle", `${name} - AI Portfolio`)
-  text = set(text, "siteDescription", `${name}, ${role}`)
-  text = set(text, "light", "/me/logo.svg")
+  const text = set(source, "light", "/me/logo.svg")
   return set(text, "dark", "/me/logo.svg")
 }
 
@@ -153,7 +152,7 @@ export async function runSetup({ root, input = process.stdin, output = process.s
   if (profile) {
     // Build the new text first: a broken sample or config then fails before anything is removed
     const profileMd = profileText(readFileSync(join(starter, "content", "profile.md"), "utf8"), profile)
-    const config = siteConfigText(readFileSync(configPath, "utf8"), profile)
+    const config = siteConfigText(readFileSync(configPath, "utf8"))
 
     rmSync(content, { recursive: true, force: true })
     rmSync(pictures, { recursive: true, force: true })
