@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
+import { content } from "../generated/content"
 
 // Collects every CSP violation the browser reports, from the first byte of each page
 async function watchViolations(page: Page) {
@@ -39,7 +40,7 @@ test("an unlisted host is blocked", async ({ page }) => {
 
 test("the landing logo loads", async ({ page }) => {
   await page.goto("/")
-  await expect.poll(() => page.getByAltText("Ansh Logo").evaluate(loaded)).toBe(true)
+  await expect.poll(() => page.getByAltText(`${content.profile.firstName} Logo`).evaluate(loaded)).toBe(true)
 })
 
 test("project detail modal shows its images under the CSP", async ({ page }) => {
@@ -47,12 +48,14 @@ test("project detail modal shows its images under the CSP", async ({ page }) => 
   await page.route("**/api/chat", (route) => route.fulfill({ json: { response: "Mocked reply." } }))
 
   await page.goto(`/chat?query=${encodeURIComponent("What are your projects?")}`)
-  await page.getByRole("button", { name: /Study Buddy/ }).click()
-  const screenshot = page.getByAltText("Study Buddy Welcome Interface")
+  const [project] = content.projects
+  const [image] = project.media.images
+  await page.getByRole("button", { name: `Open ${project.title}` }).click()
+  const screenshot = page.getByRole("dialog").getByAltText(image.alt)
   await screenshot.scrollIntoViewIfNeeded()
   await expect.poll(() => screenshot.evaluate(loaded)).toBe(true)
-  // Served resized by the image optimizer, not as the raw file from public/
-  await expect(screenshot).toHaveAttribute("src", /^\/_next\/image\?/)
+  // Served resized by the image optimizer, not as the raw file from public/ (which SVGs are)
+  await expect(screenshot).toHaveAttribute("src", image.src.endsWith(".svg") ? image.src : /^\/_next\/image\?/)
   expect(violations).toEqual([])
 })
 

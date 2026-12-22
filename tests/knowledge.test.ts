@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { after, before, mock, test } from "node:test"
@@ -50,7 +50,8 @@ test("editing a project's markdown changes what the chat answers", async () => {
   batches = 0
   assert.doesNotMatch(await ask(build()), /zeppelin zeppelin/)
 
-  edit("projects/2-reconai.md", /An AI-powered payment/, "It also steers a zeppelin zeppelin. An AI-powered payment")
+  const project = readdirSync(join(dir, "projects")).sort()[0]
+  edit(`projects/${project}`, /$/, "\nIt also steers a zeppelin zeppelin.\n")
   assert.match(await ask(build()), /It also steers a zeppelin zeppelin/)
 })
 

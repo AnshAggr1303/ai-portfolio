@@ -43,7 +43,14 @@ test("elaboration patterns from content/ still match", () => {
       componentContext: { type: "fun" as const, shown: true, userQuery: "q" },
     },
   ]
-  assert.equal(IntentAnalyzer.analyzeIntent("how was kedarnath", recent).intentType, "elaboration")
+  // A pattern of the test's own, so this holds for anyone's content/
+  const original = content.chat.elaboration.fun
+  content.chat.elaboration.fun = "how was.*zeppelin"
+  try {
+    assert.equal(IntentAnalyzer.analyzeIntent("how was the zeppelin", recent).intentType, "elaboration")
+  } finally {
+    content.chat.elaboration.fun = original
+  }
 })
 
 test("remembered highlights and query notes are labelled from content/", () => {

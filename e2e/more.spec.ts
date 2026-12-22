@@ -27,7 +27,8 @@ for (const viewport of [
 
     // The list scrolls inside the sheet, and touch is left free to scroll it
     const list = page.getByTestId("more-list")
-    expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true)
+    // A short list of questions fits without scrolling, so this checks that a long one could
+    await expect(list).toHaveCSS("overflow-y", "auto")
     expect(await sheet.evaluate((el) => getComputedStyle(el).touchAction)).toBe("auto")
 
     // Stretch the 600ms close delay, or a busy machine can miss the selected row
