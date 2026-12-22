@@ -1,4 +1,45 @@
 import { expect, test } from "@playwright/test"
+import { content } from "../generated/content"
+import config from "../portfolio.config"
+
+test("the accent preset recolours bubbles, buttons and links", async ({ page }) => {
+  await page.route("**/api/chat", (route) => route.fulfill({ json: { response: "Mocked reply." } }))
+  await page.goto("/chat")
+  const root = page.locator("html")
+  await expect(root).toHaveAttribute("data-accent", config.accentPreset)
+
+  await page.getByRole("button", { name: "Contact", exact: true }).click()
+  const bubble = page.locator("div.bg-primary").first()
+  const send = page.getByRole("button", { name: "Send message" })
+  const link = page.getByTestId("contact-card").getByText(content.profile.email)
+
+  // Set by hand, so that all three presets are checked from one build
+  for (const [preset, accent, linkColour] of [
+    ["blue", [0, 113, 227], [59, 130, 246]],
+    ["violet", [124, 58, 237], [167, 139, 250]],
+    ["teal", [15, 118, 110], [45, 212, 191]],
+  ] as const) {
+    await root.evaluate((html, value) => html.setAttribute("data-accent", value), preset)
+    for (const [target, property, expected] of [
+      [bubble, "background-color", accent],
+      [send, "background-color", accent],
+      [link, "color", linkColour],
+    ] as const) {
+      // color-mix() does not compute to rgb(), so paint the colour to compare it as bytes
+      await expect
+        .poll(() =>
+          target.evaluate((el, name) => {
+            const ctx = document.createElement("canvas").getContext("2d")!
+            ctx.fillStyle = getComputedStyle(el).getPropertyValue(name)
+            ctx.fillRect(0, 0, 1, 1)
+            return Array.from(ctx.getImageData(0, 0, 1, 1).data.slice(0, 3))
+          }, property),
+          { message: `${preset} ${property}` },
+        )
+        .toEqual(expected)
+    }
+  }
+})
 
 test("every page has the dark background and self-hosted fonts", async ({ page }) => {
   // A light OS setting must not switch the site to light

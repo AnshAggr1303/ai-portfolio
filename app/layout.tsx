@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetBrainsMono.variable}`}>
+    <html lang="en" className={`dark ${inter.variable} ${jetBrainsMono.variable}`} data-accent={config.accentPreset}>
       <body className="font-sans">{children}</body>
     </html>
   )
