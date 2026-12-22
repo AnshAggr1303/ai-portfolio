@@ -43,9 +43,127 @@ test("a card opens the detail sheet, closed by its button, Escape or a click out
   await expect(sheet).toHaveCount(0)
 })
 
+const glassCards = (page: Page) => page.locator(".tactile-credit-card")
+
+// Every card is the CSS one, and it still opens
+async function expectFallbackCards(page: Page) {
+  await expect(cards(page).locator("[data-glass=fallback]")).toHaveCount(content.projects.length)
+  await expect(glassCards(page)).toHaveCount(0)
+  await cards(page).first().click()
+  await expect(page.getByRole("dialog", { name: content.projects[0].title })).toBeVisible()
+}
+
+for (const width of [1280, 375]) {
+  test(`at ${width}px no card text is clipped and nothing overflows sideways`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await showProjects(page)
+    await expect(glassCards(page)).toHaveCount(content.projects.length)
+    await page.evaluate(() => document.fonts.ready)
+
+    const clipped = await cards(page).evaluateAll((all) =>
+      all.flatMap((card) => {
+        const box = card.getBoundingClientRect()
+        return [...card.querySelectorAll<HTMLElement>("span, div")]
+          .filter((el) => el.textContent)
+          .filter((el) => {
+            const rect = el.getBoundingClientRect()
+            const outside =
+              rect.left < box.left - 1 || rect.right > box.right + 1 ||
+              rect.top < box.top - 1 || rect.bottom > box.bottom + 1
+            // Only an element that hides its overflow can cut off its own text
+            const cut =
+              getComputedStyle(el).overflow !== "visible" &&
+              (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
+            return outside || cut
+          })
+          .map((el) => `${card.getAttribute("aria-label")}: ${el.textContent}`)
+      }),
+    )
+    expect(clipped).toEqual([])
+
+    // The card row scrolls on purpose; nothing around it may
+    const overflowing = () =>
+      cards(page).first().evaluate((card) => {
+        const found: string[] = []
+        const row = card.parentElement!.parentElement!
+        for (let el = row.parentElement; el; el = el.parentElement) {
+          if (el.scrollWidth > el.clientWidth + 1) found.push(`${el.tagName} ${el.className}`)
+        }
+        return found
+      })
+    await expect.poll(overflowing).toEqual([])
+
+    await cards(page).first().click()
+    const sheet = page.getByRole("dialog")
+    await expect(sheet).toBeVisible()
+    expect(await sheet.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0)
+  })
+}
+
 test("reduced motion gets the CSS cards", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await showProjects(page)
-  await expect(cards(page).first().locator("[data-glass=fallback]")).toBeVisible()
-  await expect(page.locator(".tactile-credit-card")).toHaveCount(0)
+  await cards(page).first().hover()
+  await expect(cards(page).first().locator("[data-glass=fallback]")).toHaveCSS("transform", "none")
+  await expectFallbackCards(page)
+})
+
+test("a browser without WebGL2 gets the CSS cards", async ({ page }) => {
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return type === "webgl2" ? null : Reflect.apply(getContext, this, [type, ...rest])
+    } as typeof getContext
+  })
+  await showProjects(page)
+  await expectFallbackCards(page)
+  expect(errors).toEqual([])
+})
+
+test("asking for projects again and again leaves no card blank", async ({ page }) => {
+  // Software WebGL draws every card on the page, which is slow on a CI runner
+  test.slow()
+  // Enough sets that one WebGL context per card would pass the browser's limit of 16
+  const sets = 4
+  await page.addInitScript(() => {
+    const contexts = new Set<HTMLCanvasElement>()
+    Object.assign(window, { webgl2Canvases: contexts })
+    const getContext = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      const context = Reflect.apply(getContext, this, [type, ...rest])
+      if (type === "webgl2" && context) contexts.add(this)
+      return context
+    } as typeof getContext
+  })
+  await showProjects(page)
+
+  const input = page.getByPlaceholder("Ask me anything")
+  const replies = page.getByText("Mocked reply.")
+  const rows = page.getByRole("group", { name: "Filter projects" })
+  for (let asked = 1; asked < sets; asked++) {
+    await expect(replies).toHaveCount(asked)
+    await input.fill("Show me your projects")
+    await input.press("Enter")
+    await expect(rows).toHaveCount(asked + 1)
+  }
+  await expect(replies).toHaveCount(sets)
+  await expect(glassCards(page)).toHaveCount(sets * content.projects.length)
+
+  // Each card paints the shared context's output onto its own 2D canvas
+  for (const card of await glassCards(page).all()) {
+    await card.scrollIntoViewIfNeeded()
+    await expect
+      .poll(() =>
+        card.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
+          const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height)
+          return data.some((value, i) => i % 4 === 3 && value > 0)
+        }),
+      )
+      .toBe(true)
+  }
+  // The support probe and the library's shared renderer, however many cards there are
+  const used = await page.evaluate(() => (window as unknown as { webgl2Canvases: Set<unknown> }).webgl2Canvases.size)
+  expect(used).toBeLessThanOrEqual(2)
 })
