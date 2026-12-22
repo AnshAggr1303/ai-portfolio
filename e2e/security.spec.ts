@@ -57,6 +57,8 @@ test("project detail modal shows its images under the CSP", async ({ page }) => 
 })
 
 test("landing and chat components load without CSP violations",async ({ page }) => {
+  // Loads eight pages, several drawing WebGL glass, which is slow without a GPU (as on CI)
+  test.slow()
   const violations = await watchViolations(page)
   await page.route("**/api/chat", (route) => route.fulfill({ json: { response: "Mocked reply." } }))
 
@@ -72,7 +74,7 @@ test("landing and chat components load without CSP violations",async ({ page }) 
     "Are you looking for an internship?"]
   for (const question of questions) {
     await page.goto(`/chat?query=${encodeURIComponent(question)}`)
-    await expect(page.getByText("Mocked reply.").first()).toBeVisible()
+    await expect(page.getByText("Mocked reply.").first()).toBeVisible({ timeout: 20_000 })
     await page.waitForLoadState("networkidle")
     expect(violations, question).toEqual([])
   }
