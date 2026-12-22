@@ -1,0 +1,16 @@
+{
+  "issue": 58,
+  "base": "redesign after #62",
+  "correctness": {
+    "pass": ["eval-58-correctness.test.ts: 1 (C2 lighthouse/ already git-ignored)"],
+    "fail": ["eval-58-correctness.test.ts: 18 (C1, C3, C4)"]
+  },
+  "edge": {
+    "pass": ["eval-58-edge.test.ts: 1 (C5 source scan)", "eval-58-edge.spec.ts: all 3 browser tests"],
+    "fail": ["eval-58-edge.test.ts: 13 (C3, C4)"]
+  },
+  "e2e": {
+    "pass": ["eval-58.spec.ts: all 10 C6 tests (8 in the full run, 2 re-run after a fix to the test)"],
+    "fail": []
+  }
+}
