@@ -87,7 +87,8 @@ test("setup writes the answers into a fresh copy of the sample", async (t) => {
   assert.deepEqual(readdirSync(join(dir, "public", "me")), readdirSync(join(starter, "public-me")))
 
   const config = readFileSync(join(dir, "portfolio.config.ts"), "utf8")
-  assert.ok(config.includes(`siteTitle: ${JSON.stringify('Ada "The: First" $& Byron - AI Portfolio')}`))
+  // A fixed title here would override the name in profile.md
+  assert.doesNotMatch(config, /^\s*siteTitle:\s*"/m)
   assert.match(config, /light:\s*"\/me\/logo\.svg"/)
   assert.match(config, /dark: "\/me\/logo\.svg"/)
 

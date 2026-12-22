@@ -14,8 +14,8 @@ export type SectionName =
 export type AccentPreset = "blue" | "violet" | "teal"
 
 export interface PortfolioConfig {
-  siteTitle: string
-  siteDescription: string
+  /** Browser tab title. Leave unset to use "<your name> - AI Portfolio" from content/profile.md */
+  siteTitle?: string
   repoUrl: string
   /** Colour of links, your chat bubbles and the main buttons: "blue", "violet" or "teal" */
   accentPreset: AccentPreset
@@ -25,8 +25,6 @@ export interface PortfolioConfig {
 }
 
 const config: PortfolioConfig = {
-  siteTitle: "Ansh Agrawal - AI Portfolio",
-  siteDescription: "Full-stack developer and AI enthusiast building innovative solutions",
   repoUrl: "https://github.com/AnshAggr1303/ai-portfolio",
   accentPreset: "blue",
   logo: {
