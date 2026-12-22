@@ -19,7 +19,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, b
   const [imageError, setImageError] = useState(false)
 
   return (
-    <div className="mx-auto w-full max-w-5xl py-4">
+    <div data-testid="profile-card" className="mx-auto w-full max-w-5xl py-4">
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[360px_minmax(0,1fr)]">
         {/* Image section */}
         <div className="mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-2xl bg-card">
