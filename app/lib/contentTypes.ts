@@ -53,6 +53,8 @@ export interface Project {
   live?: string
   media: { video?: string; poster: string; images: ProjectImage[] }
   credits?: string
+  /** Extra facts the chat should know that the card doesn't show */
+  notes?: string[]
   description: string
 }
 
@@ -88,7 +90,21 @@ export interface Knowledge {
   content: string
 }
 
-type FallbackSection = Exclude<SectionName, "more">
+export interface KnowledgeChunk {
+  title: string
+  type: string
+  content: string
+  /** Absent until computed, when no saved vector matches the text */
+  embedding?: number[]
+}
+
+/** What the chat knows, as compiled into generated/chat-knowledge.ts */
+export interface ChatKnowledge {
+  systemPrompt: string
+  chunks: KnowledgeChunk[]
+}
+
+type FallbackSection= Exclude<SectionName, "more">
 
 export interface ChatCopy {
   localFallbacks: Record<FallbackSection, string>

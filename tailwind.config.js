@@ -1,3 +1,6 @@
+// Colour from a CSS variable that still accepts Tailwind opacity modifiers such as bg-input/30
+const token = (name) => `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -6,47 +9,37 @@ module.exports = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "*.{js,ts,jsx,tsx,mdx}",
   ],
+  // Dark only: `dark:` variants must follow <html class="dark">, not the visitor's OS setting
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
+        border: token("--hairline"),
+        input: token("--elevated"),
+        ring: token("--accent"),
+        background: token("--page-bg"),
+        foreground: token("--text-primary"),
+        primary: { DEFAULT: token("--accent"), foreground: token("--text-primary") },
+        secondary: { DEFAULT: token("--elevated"), foreground: token("--text-primary") },
+        destructive: { DEFAULT: token("--destructive"), foreground: token("--text-primary") },
+        muted: { DEFAULT: token("--elevated"), foreground: token("--text-secondary") },
+        accent: { DEFAULT: token("--elevated"), foreground: token("--text-primary") },
+        popover: { DEFAULT: token("--surface"), foreground: token("--text-primary") },
+        card: { DEFAULT: token("--surface"), foreground: token("--text-primary") },
+        subtle: token("--text-muted"),
+        available: { DEFAULT: token("--available"), bg: token("--available-bg") },
+      },
+      fontFamily: {
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        lg: "var(--radius-12)",
+        md: "calc(var(--radius-12) - 2px)",
+        sm: "var(--radius-8)",
+      },
+      boxShadow: {
+        surface: "var(--surface-shadow)",
       },
       animation: {
         spin: "spin 1s linear infinite",

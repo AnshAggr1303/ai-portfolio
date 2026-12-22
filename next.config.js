@@ -1,8 +1,3 @@
-// The only third-party hosts the pages load from. Add a host here only when a component needs it.
-const IMAGE_HOST = "hebbkx1anhila5yf.public.blob.vercel-storage.com" // landing logo
-const FONT_CSS_HOST = "https://fonts.googleapis.com" // @import in ProfileCard
-const FONT_FILE_HOST = "https://fonts.gstatic.com"
-
 // `next dev` needs eval and a websocket for hot reload; production gets neither.
 const isDev = process.env.NODE_ENV === "development"
 
@@ -12,9 +7,11 @@ const csp = [
   // rendered dynamically, so inline is allowed. No third-party script hosts.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   // framer-motion and styled-jsx write inline styles
-  `style-src 'self' 'unsafe-inline' ${FONT_CSS_HOST}`,
-  `img-src 'self' https://${IMAGE_HOST}`,
-  `font-src 'self' ${FONT_FILE_HOST}`,
+  "style-src 'self' 'unsafe-inline'",
+  // No third-party hosts: every picture is in public/
+  "img-src 'self'",
+  // next/font serves the fonts from this origin
+  "font-src 'self'",
   // Gemini is called from the server only, so the browser never needs another origin
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "object-src 'none'",
@@ -41,7 +38,6 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: IMAGE_HOST }],
     // Visitors get a file sized for their screen, as AVIF or WebP when the browser accepts it
     formats: ["image/avif", "image/webp"],
   },

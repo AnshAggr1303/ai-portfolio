@@ -1,0 +1,22 @@
+# icon names are the keys of the icon map in app/components/ui/skills.tsx
+groups:
+  - title: Frontend Development
+    icon: code
+    items:
+      - { name: TypeScript, icon: terminal }
+      - { name: React, icon: code }
+      - { name: Next.js, icon: globe }
+      - { name: CSS, icon: palette }
+  - title: Backend & Data
+    icon: cpu
+    items:
+      - { name: Node.js, icon: terminal }
+      - { name: Python, icon: terminal }
+      - { name: PostgreSQL, icon: database }
+      - { name: Git, icon: git }
+  - title: Soft Skills
+    icon: users
+    items:
+      - { name: Communication, icon: message }
+      - { name: Problem-Solving, icon: brain }
+      - { name: Teamwork, icon: users }

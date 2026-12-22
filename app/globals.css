@@ -2,51 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.75rem;
-  }
+/* Design tokens (docs/design-spec.md, "Tokens"). Each value is written once, here:
+   tailwind.config.js and the rules below refer to the variables. */
+:root {
+  color-scheme: dark;
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 84% 4.9%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 94.1%;
-  }
+  --page-bg: #141517;
+  --surface: rgba(27, 30, 33, 0.88);
+  --hairline: rgba(255, 255, 255, 0.05);
+  --surface-shadow: inset 0 0 0 1px var(--hairline);
+  --elevated: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #ffffff;
+  --text-secondary: #9da0a6;
+  --text-muted: #71757e;
+
+  --accent: #0071e3;
+  --available: #4ade80;
+  --available-bg: rgba(34, 197, 94, 0.12);
+  --destructive: #dc2626;
+
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-28: 28px;
+  --radius-32: 32px;
 }
 
 @layer base {
@@ -56,15 +37,27 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Page background: glows and dot grid over --page-bg, on every page, never animated.
+     The first image in the list is painted on top, so the dot grid comes first. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.3px),
+      radial-gradient(32% 28% at 28% 38%, rgba(120, 140, 255, 0.16), transparent 70%),
+      radial-gradient(28% 30% at 72% 56%, rgba(255, 255, 255, 0.1), transparent 70%),
+      radial-gradient(30% 26% at 50% 82%, rgba(90, 200, 220, 0.12), transparent 70%),
+      linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.04) 50%, transparent 60%);
+    background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  }
 }
 
 /* Custom Project Heading Class */
 .project-heading {
-  color: hsl(222.2, 84%, 4.9%); /* Dark color for light mode */
-}
-
-.dark .project-heading {
-  color: hsl(210, 40%, 98%); /* Light color for dark mode */
+  color: var(--text-primary);
 }
 
 /* Custom scrollbar */
@@ -73,14 +66,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: var(--elevated);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
+  background: var(--text-muted);
 }

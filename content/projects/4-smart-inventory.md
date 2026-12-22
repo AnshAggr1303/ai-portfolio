@@ -7,6 +7,9 @@ icon: package
 stack: [Next.js, TypeScript, PostgreSQL, Supabase, Tesseract.js, Gemini Vision, Vercel Cron]
 year: "2026"
 repo: https://github.com/AnshAggr1303/smart-inventory
+notes:
+  - "Status: deployed to production on Vercel"
+  - "Agentic inventory management"
 media:
   poster: /smart-inventory-main.webp
   images:
