@@ -8,6 +8,7 @@ import { ArrowRight, BriefcaseBusiness, Laugh, Layers, PartyPopper, UserRoundSea
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useRef, useState } from "react"
+import { MAX_MESSAGE_CHARS } from "./lib/chatLimits"
 
 /* ---------- quick-question data ---------- */
 const questions = {
@@ -187,6 +188,7 @@ export default function Home() {
             <input
               ref={inputRef}
               type="text"
+              maxLength={MAX_MESSAGE_CHARS}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask me anything…"

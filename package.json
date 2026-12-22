@@ -7,6 +7,7 @@
     "dev": "next dev",
     "lint": "eslint .",
     "start": "next start",
+    "test": "tsx --test tests/*.test.ts",
     "precompute-embeddings": "tsx scripts/precompute-embeddings.ts",
     "prepare": "husky"
   },

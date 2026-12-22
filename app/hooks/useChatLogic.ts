@@ -6,6 +6,7 @@ import type { Message } from "../types/chat"
 import { MessageProcessor } from "../lib/messageProcessor"
 import { handleComponentMessage, handleRAGResponse, generateUniqueId } from "../lib/componentHandlers"
 import { ConversationMemory } from "../lib/conversationMemory"
+import { MAX_MESSAGE_CHARS } from "../lib/chatLimits"
 
 export const useChatLogic = () => {
   const [messages, setMessages] = useState<Message[]>([])
@@ -154,7 +155,8 @@ export const useChatLogic = () => {
       return
     }
 
-    const query = searchParams?.get("query")
+    // A hand-written URL can be any length; keep it within what /api/chat accepts
+    const query = searchParams?.get("query")?.slice(0, MAX_MESSAGE_CHARS)
     console.log("🔗 Extracted query:", query)
     
     // Defer state updates out of the effect body; the timer is cleared if the effect re-runs
