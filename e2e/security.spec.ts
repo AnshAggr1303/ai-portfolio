@@ -72,7 +72,7 @@ test("landing and chat components load without CSP violations",async ({ page }) 
     "Are you looking for an internship?"]
   for (const question of questions) {
     await page.goto(`/chat?query=${encodeURIComponent(question)}`)
-    await expect(page.getByText("Mocked reply.").first()).toBeVisible()
+    await expect(page.getByText("Mocked reply.").first()).toBeVisible({ timeout: 20_000 })
     await page.waitForLoadState("networkidle")
     expect(violations, question).toEqual([])
   }

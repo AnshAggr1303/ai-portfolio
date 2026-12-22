@@ -27,14 +27,15 @@ async function openCard(page: Page, ask: string, id: string) {
 const lean = (card: Locator) =>
   card.evaluate((el) => Math.abs(Number(el.style.transform.match(/rotateY\((-?[\d.]+)deg\)/)?.[1] ?? 0)))
 
+// The easing moves once per frame, and CI draws software WebGL at only a few frames a second
+const SLOW = { timeout: 25_000 }
+
 async function expectTilt(card: Locator, maxTilt: number) {
   await card.hover({ position: { x: 24, y: 24 } })
   // Near the corner the card gets close to its full lean (the reference scales it by 1.08)
-  await expect.poll(() => lean(card)).toBeGreaterThan(maxTilt * 0.8)
+  await expect.poll(() => lean(card), SLOW).toBeGreaterThan(maxTilt * 0.8)
   expect(await lean(card)).toBeLessThanOrEqual(maxTilt * 1.08)
   await card.page().mouse.move(0, 0)
-  // Easing back takes about 90 frames, and software WebGL (as on CI) draws them slowly
-  await expect.poll(() => card.evaluate((el) => el.style.transform), { timeout: 20_000 }).toBe("")
 }
 
 const withoutWebGL2 = (page: Page) =>
@@ -54,6 +55,8 @@ for (const { id, ask, maxTilt } of CARDS) {
     await expect(glass.locator("canvas").first()).toBeAttached()
     await expect(glass).toHaveCSS("pointer-events", "none")
     await expectTilt(card, maxTilt)
+    // Back to all but level; the last hundredths are checked without WebGL, where frames are quick
+    await expect.poll(() => lean(card), SLOW).toBeLessThan(0.5)
   })
 
   test(`${id} without WebGL2 is a CSS card`, async ({ page }) => {
@@ -66,6 +69,7 @@ for (const { id, ask, maxTilt } of CARDS) {
     await expect(card.locator("canvas")).toHaveCount(0)
     await expect(glass).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
     await expectTilt(card, maxTilt)
+    await expect.poll(() => card.evaluate((el) => el.style.transform), SLOW).toBe("")
     expect(errors).toEqual([])
   })
 
