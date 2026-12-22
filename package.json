@@ -28,6 +28,7 @@
     "react-dom": "19.1.1",
     "react-markdown": "10.1.0",
     "react-syntax-highlighter": "15.6.1",
+    "tactile-glass-ui": "0.1.1",
     "tailwind-merge": "2.6.0",
     "uuid": "11.1.0",
     "zod": "3.25.76"
