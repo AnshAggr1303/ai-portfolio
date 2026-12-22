@@ -127,7 +127,12 @@ export default function ChatInput({
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full">
           <form onSubmit={handleSubmit} className="relative w-full max-w-2xl mx-auto">
             {/* radius 28 on a 54px box gives a pill */}
-            <GlassSurface radius={28} data-testid="composer" className="flex h-[54px] items-center gap-2 pr-2 pl-6">
+            <GlassSurface
+              radius={28}
+              data-testid="composer"
+              // The ring goes round the whole pill: the input inside it has no visible edge
+              className="flex h-[54px] items-center gap-2 pr-2 pl-6 has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-link"
+            >
               <span aria-hidden="true" data-testid="composer-glint" className={styles.glint} />
               <input
                 type="text"

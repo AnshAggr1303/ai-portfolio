@@ -38,21 +38,26 @@ export function Contact() {
 
         {/* Email Section */}
         <div className="mt-8 flex flex-col md:mt-10">
-          <div className="group mb-6 cursor-pointer" onClick={() => openLink(`mailto:${contactInfo.email}`)}>
+          <button
+            type="button"
+            className="group mb-6 cursor-pointer self-start text-left"
+            onClick={() => openLink(`mailto:${contactInfo.email}`)}
+          >
             <span className="text-base font-medium text-link hover:underline sm:text-lg">{contactInfo.email}</span>
-          </div>
+          </button>
 
           {/* Social Links - Horizontal Layout */}
           <div className="flex flex-wrap gap-6">
             {contactInfo.social.map((social, index) => (
-              <div
+              <button
+                type="button"
                 key={index}
                 className="group flex cursor-pointer items-center gap-3 transition-colors hover:text-link"
                 onClick={() => openLink(social.url)}
               >
                 {social.icon}
                 <span className="text-base font-medium hover:underline">{social.name}</span>
-              </div>
+              </button>
             ))}
           </div>
         </div>

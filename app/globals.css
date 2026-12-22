@@ -51,6 +51,11 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* One focus ring for every control. Glass hulls are never focusable, so none gets an outline. */
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
   /* Page background: glows and dot grid over --page-bg, on every page, never animated.
      The first image in the list is painted on top, so the dot grid comes first. */
   body::before {

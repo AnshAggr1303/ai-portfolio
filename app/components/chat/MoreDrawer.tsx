@@ -152,7 +152,7 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                                   key={item.id}
                                   type="button"
                                   onClick={() => handleQuestionClick(item.question, item.id)}
-                                  className={`group flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-base font-medium transition-colors ${
+                                  className={`group flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-base font-medium transition-colors focus-visible:-outline-offset-2 ${
                                     selected ? "bg-primary text-primary-foreground" : "hover:bg-muted"
                                   }`}
                                 >
