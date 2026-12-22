@@ -11,9 +11,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ci:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     env:
       # Builds must not need real keys; the chat route reads them only at request time.
       GEMINI_API_KEY_1: ci-placeholder
@@ -34,19 +34,51 @@ jobs:
       - run: npm run build
       - run: npm test --if-present
 
-      - name: E2E smoke (if tests exist)
-        run: |
-          if [ -d e2e ]; then
-            npx playwright install --with-deps chromium
-            npx playwright test
-          else
-            echo "no e2e/ yet, skipping"
-          fi
-
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # The browser tests take over 20 minutes on one runner, so they are split across several. Each
+  # runner still runs one test at a time (see playwright.config.ts).
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      # One failing shard must not hide what the others would have found
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      GEMINI_API_KEY_1: ci-placeholder
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # --fully-parallel shares out single tests rather than whole files, which evens up the shards.
+      # The list reporter prints each test's duration.
+      - run: npx playwright test --fully-parallel --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=list,github
+
+  # The check that merging relies on. It runs even when a job above fails, because a skipped
+  # check would count as passed, and fails unless every one of them succeeded.
+  ci:
+    needs: [checks, e2e]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every check and every test shard passed
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          E2E: ${{ needs.e2e.result }}
+        run: |
+          echo "checks: $CHECKS, e2e: $E2E"
+          test "$CHECKS" = success && test "$E2E" = success
 
   # Proves the repo works as a template: the owner's files and the agent tooling are deleted, the setup wizard fills in
   # the sample content, and the app has to pass its checks with only that.

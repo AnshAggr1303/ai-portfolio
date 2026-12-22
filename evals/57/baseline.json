@@ -1,0 +1,19 @@
+{
+  "issue": 57,
+  "base": "db4ad29",
+  "correctness": {
+    "pass": [],
+    "fail": ["eval-57-correctness.test.ts: all 10 tests (no dependency, no e2e/a11y.spec.ts)"]
+  },
+  "edge": {
+    "pass": ["eval-57-edge.spec.ts: 32 browser tests"],
+    "fail": [
+      "eval-57-edge.spec.ts: 3 (landing input focus, composer focus, contact card keyboard)",
+      "eval-57-edge.test.ts: 2 (e2e/a11y.spec.ts does not exist)"
+    ]
+  },
+  "e2e": {
+    "pass": ["eval-57.spec.ts: 16 browser tests"],
+    "fail": ["eval-57.spec.ts: 3 (C2 builder suite missing; contact journey at both widths)"]
+  }
+}

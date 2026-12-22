@@ -72,13 +72,13 @@ export default function Home() {
           </motion.div>
         )}
 
-        {/* giant faint name behind the bottom of the page */}
+        {/* giant faint name behind the bottom of the page. It is decoration and not text to read, so CSS
+            draws it: its deliberately low contrast is then no accessibility failure */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex select-none justify-center overflow-hidden whitespace-nowrap text-[min(300px,34vw)] font-extrabold leading-[0.8] text-white/[0.03]"
-        >
-          {content.profile.firstName}
-        </div>
+          data-name={content.profile.firstName}
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex select-none justify-center overflow-hidden whitespace-nowrap text-[min(300px,34vw)] font-extrabold leading-[0.8] text-white/[0.03] before:content-[attr(data-name)]"
+        />
 
         <FluidCursor />
 
@@ -143,7 +143,11 @@ export default function Home() {
             }}
             className="w-full max-w-[512px]"
           >
-            <GlassSurface radius={32} className="flex h-[62px] items-center pl-6 pr-2">
+            <GlassSurface
+              radius={32}
+              // The ring goes round the whole pill: the input inside it has no visible edge
+              className="flex h-[62px] items-center pl-6 pr-2 has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-link"
+            >
               <input
                 type="text"
                 maxLength={MAX_MESSAGE_CHARS}

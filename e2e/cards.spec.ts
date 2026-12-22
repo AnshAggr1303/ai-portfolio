@@ -106,6 +106,21 @@ test("contact links open from on top of the glass", async ({ page }) => {
   expect(await opened()).toHaveLength(2)
 })
 
+test("contact links are reached and opened by keyboard, with a focus ring", async ({ page }) => {
+  const opened = await recordOpenedWindows(page)
+  const card = await openCard(page, CARDS[0].ask, "contact-card")
+  const email = card.getByRole("button", { name: "@" })
+  await email.focus()
+  await page.keyboard.press("Enter")
+  await page.keyboard.press("Tab")
+  // The email comes first, then the social links in the order content/profile.md gives them
+  const social = card.getByRole("button").nth(1)
+  await expect(social).toBeFocused()
+  await expect(social).toHaveCSS("outline-style", "solid")
+  await page.keyboard.press("Space")
+  expect(await opened()).toEqual([expect.stringMatching(/^mailto:/), expect.stringMatching(/^https:/)])
+})
+
 test("the internship card's button opens an email", async ({ page }) => {
   const opened = await recordOpenedWindows(page)
   const card = await openCard(page, CARDS[3].ask, "internship-card")
