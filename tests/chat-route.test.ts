@@ -26,10 +26,13 @@ before(async () => {
 
 beforeEach(() => model.mock.resetCalls())
 
-const send = (body: unknown) =>
+// A fresh address per request keeps the other tests clear of the rate limit
+let lastIp = 0
+const send = (body: unknown, ip = `test-${++lastIp}`) =>
   POST(
     new NextRequest("http://localhost/api/chat", {
       method: "POST",
+      headers: { "x-nf-client-connection-ip": ip },
       body: typeof body === "string" ? body : JSON.stringify(body),
     }),
   )

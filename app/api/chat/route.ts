@@ -3,9 +3,22 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { parseChatRequest } from "../../lib/chatRequest"
 import { ragService } from "../../lib/ragService"
+import { clientIp, createMemoryRateLimitStore, type RateLimitStore } from "../../lib/rateLimit"
+
+// Swap in a shared store here for exact limits across instances
+const rateLimitStore: RateLimitStore = createMemoryRateLimitStore()
 
 export async function POST(request: NextRequest) {
   try {
+    // Checked first, so invalid requests count too and a blocked body is never read
+    const limit = await rateLimitStore.hit(clientIp(request.headers))
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests" },
+        { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+      )
+    }
+
     // Reject bad input before anything reaches the model
     const parsed = await parseChatRequest(request)
     if (!parsed.ok) {
