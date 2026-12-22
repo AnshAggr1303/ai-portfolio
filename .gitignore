@@ -57,3 +57,4 @@ logs/
 /test-results/
 /playwright-report/
 .screens/
+lighthouse/

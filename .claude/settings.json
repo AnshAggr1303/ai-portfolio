@@ -50,7 +50,11 @@
       "Bash(git push:*)",
       "Bash(git merge origin/redesign:*)",
       "Bash(git -C:*)",
-      "Bash(npx next:*)"
+      "Bash(npx next:*)",
+      "Bash(npx tsx:*)",
+      "Bash(npx lighthouse:*)",
+      "Bash(npx --yes lighthouse:*)",
+      "Bash(git branch -m:*)"
     ],
     "deny": [
       "Read(./.env)",

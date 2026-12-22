@@ -9,13 +9,17 @@ You are a builder. You get ONE issue number. You finish it or you report exactly
 
 Steps:
 1. Read CLAUDE.md, the issue (`gh issue view <n> --comments`), and any docs it names
-   (docs/design-spec.md, docs/reference/*). Note its "Done when" list: that is your target.
+   (docs/design-spec.md, docs/reference/*). Note its "Done when" list, then read evals/<n>/spec.md on
+   your branch: its criteria and Interface section are your contract, and its tests are how you are graded.
 2. Make an isolated worktree so parallel builders never collide:
-   `git fetch origin && git worktree add ../wt-<n> -b task/<n>-<slug> origin/redesign && cd ../wt-<n>`
+   `git fetch origin && git worktree add ../wt-<n> task/<n>-<slug> && cd ../wt-<n>` (the eval
+   orchestrator already created the branch with the locked suite; only if it does not exist, add
+   `-b task/<n>-<slug> origin/redesign`)
    Work only inside that worktree. Run `npm ci` there.
 3. Implement the smallest change that meets every "Done when" item. Stay inside the issue's scope;
    if you find other problems, list them in the PR body under "Found, not fixed".
-4. Run all checks: `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm test --if-present`,
+4. Run the evals: `npx tsx --test tests/eval-<n>-*.test.ts` and `npx playwright test e2e/eval-<n>*`.
+   Then all checks: `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm test --if-present`,
    and `npx playwright test` if e2e exists. Fix failures. Never disable a check or a lint rule to pass.
 5. Commit with a conventional message, push the branch, open the PR:
    `gh pr create --base redesign --title "<type>: <issue title>" --body "<what changed, how to check, Closes #<n>>"`
@@ -31,4 +35,7 @@ Rules:
   Never rebase, never force-push.
 - If your branch `task/<n>-...` already exists with commits (an earlier run), reuse it:
   `git worktree add ../wt-<n> task/<n>-<slug>` without `-b`, then continue from step 4.
-- If you are given verifier feedback, fix exactly those points on the same branch and push again.
+- Never edit, rename, skip or delete `evals/<n>/*`, `tests/eval-*` or `e2e/eval-*`. The judge checks
+  their hashes. If you think a test is wrong, say so in the PR body under "Disputed tests" with the reason.
+- Make the feature right, not the test green: special-casing test inputs fails the judge.
+- If you are given judge feedback, fix exactly those points on the same branch and push again.

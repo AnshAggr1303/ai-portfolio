@@ -158,3 +158,12 @@ Both the precompute script and `RAGService`'s own live query-embedding call (in 
   must never stop the server starting.
 - Until task 6 is merged, do not change what the chat's knowledge contains. If a task needs it,
   label the issue `blocked` and say so.
+
+## Evals (every issue is graded)
+
+- Before an issue is built, `/eval-suite <n>` writes `evals/<n>/spec.md` and three suites
+  (correctness, edge cases, end to end) and locks them with `scripts/eval-lock.mjs`. See evals/README.md.
+- Builders read `evals/<n>/spec.md` first and build to its Interface. Nobody but the eval agents edits
+  `evals/`, `tests/eval-*` or `e2e/eval-*`, and only after a judge dispute.
+- The `judge` replaces the old verifier. A PR merges only on a judge PASS.
+- Eval tests never call Gemini: mock `/api/chat` or use demo mode.
