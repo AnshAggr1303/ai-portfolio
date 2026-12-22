@@ -6,6 +6,8 @@ import { categoryButtons } from "../../constants/quickQuestions"
 import { motion } from "framer-motion"
 import type { Message } from "../../types/chat"
 import { MAX_MESSAGE_CHARS } from "../../lib/chatLimits"
+import { GlassSurface } from "../ui/GlassSurface"
+import styles from "./composerGlint.module.css"
 
 interface ChatInputProps {
   inputValue: string
@@ -124,7 +126,9 @@ export default function ChatInput({
         {/* Input Field */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full">
           <form onSubmit={handleSubmit} className="relative w-full max-w-2xl mx-auto">
-            <div className="flex items-center rounded-full border border-border bg-input py-2 pr-2 pl-6">
+            {/* radius 28 on a 54px box gives a pill */}
+            <GlassSurface radius={28} data-testid="composer" className="flex h-[54px] items-center gap-2 pr-2 pl-6">
+              <span aria-hidden="true" data-testid="composer-glint" className={styles.glint} />
               <input
                 type="text"
                 maxLength={MAX_MESSAGE_CHARS}
@@ -132,17 +136,18 @@ export default function ChatInput({
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask me anything"
-                className="text-md w-full border-none bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none"
+                className="w-full min-w-0 border-none bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
                 disabled={isLoading}
               />
               <button
                 type="submit"
                 disabled={isLoading || !inputValue.trim()}
-                className="flex items-center justify-center rounded-full bg-primary p-2 text-primary-foreground disabled:opacity-50 hover:bg-primary/90 transition-colors"
+                aria-label="Send message"
+                className="flex flex-shrink-0 items-center justify-center rounded-full bg-primary p-2 text-primary-foreground disabled:opacity-50 hover:bg-primary/90 transition-colors"
               >
                 <ArrowUp className="h-5 w-5" />
               </button>
-            </div>
+            </GlassSurface>
           </form>
         </motion.div>
       </div>
