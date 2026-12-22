@@ -50,6 +50,9 @@ yarn-debug.log*
 !public/**/study-buddy-*.png
 logs/
 
+# compiled from content/
+/generated/
+
 # playwright
 /test-results/
 /playwright-report/

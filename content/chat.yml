@@ -1,0 +1,95 @@
+# Canned replies and prompt context for the chat. Facts for retrieval live in knowledge/.
+
+# Lines used if the follow-up request fails in the browser
+localFallbacks:
+  profile: "That's me in a nutshell! Currently living the student + developer life in Gurgaon. What would you like to know more about?"
+  projects: "Hope you liked what you saw! 🚀 Study Buddy, ReconAI, and FloatChat are what I've been heads-down on lately. Which project caught your eye?"
+  skills: "That's my tech arsenal! 💪 React and Python are my favorites - React for the UI magic, Python for AI wizardry. What's your go-to tech stack?"
+  contact: "Let's connect! 🤝 I'm always up for interesting conversations about tech, AI, or just life in general. Feel free to reach out!"
+  resume: "Click the download button above to get my latest resume! Any specific role you have in mind?"
+  fun: "That Kedarnath trek was absolutely incredible! 14km of pure adventure at high altitude. Do you enjoy trekking or outdoor adventures too?"
+  internship: "I'm graduating June 2027 and open to SDE/AI internships and full-time roles! What kind of role are you working on?"
+
+# Lines the server answers with while no generated follow-up is cached
+fallbacks:
+  projects: "**A few projects I'm really proud of!** My favs? **Study Buddy**, **ReconAI**, and **FloatChat**. Wanna dive into one?"
+  skills: "My toolkit's sharp – **React, Python, Gemini, Supabase, Flutter**, and more! What tech are you into?"
+  fun: "Bro, that **Kedarnath trek** (22 km uphill madness) changed me. And Goa? Beaches + scooty = unbeatable vibe. You into adventure?"
+  profile: "**Techie by day, trekker by heart.** Gurgaon boy, 21 y/o, living the dev life with no regrets 😎 What about you?"
+  contact: "Reach out on **LinkedIn, GitHub, or email** – I reply faster than a CI/CD pipeline deploys."
+  internship: "**Graduating June 2027!** Open to SDE/AI internships and full-time roles – send ‘em my way!"
+  resume: "**Updated resume** is one click away. Curious about anything specific inside?"
+  adventureFollowUp: "**Kedarnath trek** was wild – 22km, freezing wind, legs dead – but the holy vibes? Worth every step 🛐 You done something this mad?"
+  workFollowUp: "Work ethic? **Build, break, learn.** Clean code. Real problems. No fluff. You got a dev philosophy too?"
+
+# What the chat is told was shown on screen
+context:
+  skillCategories: [Frontend, Backend, AI/ML, Tools]
+  adventureHighlights: [Kedarnath Trek, Mountain Photography, Outdoor Adventures]
+  availability: Graduating June 2027
+  interests: [AI/ML, Full-stack Development, Startups]
+  projects: |-
+    - Study Buddy: Voice AI learning tool (6 months dev)
+    - ReconAI: AI-powered payment reconciliation engine, 100% precision/recall (Razorpay Buildathon)
+    - FloatChat: Natural-language analytics over ARGO ocean float data (Smart India Hackathon)
+    - Smart Inventory: AI-powered inventory management platform with OCR and background agents
+  skillsDefault: "- Full-stack Dev, AI/ML, Flutter, Cloud, DBs"
+  skills: |-
+    - Loves React + Python
+    - Good at building full-stack AI apps
+    - Specializes in GenAI, Flutter, and Supabase magic
+  funDefault: |-
+    - Kedarnath trek (22 km)
+    - Goa beach exploration on scooty
+  fun: |-
+    - Kedarnath Trek: 22 km trek, post-1st year, with 3 friends
+    - Experience: Spiritual, intense, soul-touching
+    - Goa: Finalist @ BITS Hackathon, beach-hopping on scooty
+  profileDetails: |-
+    - Student @ MUJ, CSE 4th year
+    - From Gurgaon, India
+    - Tech passions: Full-stack, GenAI, startups
+    - Personal vibe: Techie by day, trekker by heart
+  profile: |-
+    - Academic track and location
+    - Into full-stack, GenAI, adventures
+    - Hobbies: Cricket, basketball, chess, pool, TT, gaming (console > mobile), car lover 🏎️
+  contact: |-
+    - Email, GitHub, LinkedIn
+    - Location: Gurgaon
+    - Status: Open to internships/freelance
+  internshipDefault: "- Graduating June 2027, open to internships + full-time"
+  interestsDefault: "- Full-stack, GenAI, startup vibes"
+  resume: "- Updated resume with hackathons, projects, experience"
+
+# Extra messages that count as asking for more detail about what is on screen (regex)
+elaboration:
+  fun: "tell me about.*trek|how was.*kedarnath|what happened.*mountain|describe.*adventure"
+  projects: "tell me about.*study buddy|how did you build|what was.*challenging|describe.*development"
+  skills: "how did you learn|tell me about.*react|what's your experience.*python|describe your.*development"
+
+# Details remembered about each component after it has been shown
+memory:
+  fun:
+    adventures: [Kedarnath Trek, BITS Goa Exploration]
+    highlight:
+      label: Kedarnath Trek Details
+      description: Epic 22km trek to Kedarnath Temple
+      challenges: High altitude, weather conditions, physical endurance
+      experience: Life-changing spiritual and physical journey with friends
+  projects:
+    highlight:
+      label: Study Buddy
+      description: AI-powered, voice-enabled study companion
+      duration: 6 months development
+      impact: Helped 200+ students improve study efficiency
+  skills:
+    categories: [Frontend, Backend, AI/ML, Tools, Databases]
+    favorites: [React, Python, Gemini AI, AWS, LangGraph]
+    expertise: "Frontend with React & Tailwind, AI/ML with Python + LLM agents"
+  profile:
+    status: BTech Student at Manipal University Jaipur
+    location: Gurgaon, Haryana
+    experience: BTech CSE student at MUJ with strong project & hackathon experience
+  funQueryNote: User is asking about crazy/adventure experiences after seeing the fun component with Kedarnath trek details.
+  experienceQueryNote: User wants details about professional experience - should focus on hackathons, achievements, and experience narrative rather than just showing profile.

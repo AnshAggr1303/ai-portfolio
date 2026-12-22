@@ -4,92 +4,20 @@
 import Image from "next/image"
 import { ChevronRight, Link } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
+import { content } from "../../../generated/content"
 
-const PROJECT_CONTENT: ProjectProps[] = [
-  {
-    title: "Study Buddy",
-    description:
-      "A real-time voice assistant for academic support with contextual memory, agentic behavior, and web search. Built using Gemini 2.0/2.5, Supabase, and LangGraph.",
-    techStack: [
-      "Next.js",
-      "Gemini 2.0/2.5",
-      "Supabase",
-      "VAD",
-      "LangGraph",
-      "Ngrok",
-      "REST APIs",
-      "Web Speech API",
-    ],
-    date: "2025",
-    links: [
-      {
-        name: "GitHub",
-        url: "https://github.com/AnshAggr1303/Agentic-Chatbot-System",
-      },
-    ],
-    images: [
-      { src: "/study-buddy-1.png", alt: "Study Buddy Welcome Interface" },
-      { src: "/study-buddy-2.png", alt: "Study Buddy Voice Features" },
-      { src: "/study-buddy-3.png", alt: "Study Buddy Dashboard" },
-      { src: "/study-buddy-4.png", alt: "Study Buddy Advanced Features" },
-      { src: "/study-buddy-5.png", alt: "Study Buddy Backpropagation Explanation", aspectRatio: "square" },
-    ],
-  },
-  {
-    title: "ReconAI",
-    description:
-      "An AI-powered payment reconciliation engine built for the Razorpay Buildathon. A 5-stage pipeline matches orders against bank settlements — deterministic rules first (fee deductions, rounding, missing IDs), LLM fallback only for ambiguous cases — reaching 100% precision and recall against hidden ground truth. Redesigned as a crash-safe, two-pass batch pipeline with database-level claim locking after diagnosing a race condition causing duplicate settlement claims.",
-    techStack: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "Supabase", "Next.js", "TypeScript"],
-    date: "2026",
-    links: [
-      {
-        name: "GitHub",
-        url: "https://github.com/AnshAggr1303/finance-controller",
-      },
-    ],
-    images: [
-      { src: "/reconai-1.png", alt: "ReconAI Screenshot 1" },
-      { src: "/reconai-2.png", alt: "ReconAI Screenshot 2" },
-      { src: "/reconai-3.png", alt: "ReconAI Screenshot 3" },
-    ],
-  },
-  {
-    title: "FloatChat",
-    description:
-      "A natural-language analytics tool over ARGO oceanographic float data, built for Smart India Hackathon (cleared the internal round). A router sends simple questions to text-to-SQL generation and complex spatial queries to tool orchestration, reaching 95% query success. Geospatial data is stored in PostgreSQL/PostGIS with interactive Plotly/Streamlit dashboards for exploring results.",
-    techStack: ["Python", "FastAPI", "PostgreSQL", "PostGIS", "LangChain", "ChromaDB", "Groq", "Streamlit", "Plotly"],
-    date: "2026",
-    links: [
-      {
-        name: "GitHub",
-        url: "https://github.com/AnshAggr1303/FloatChat",
-      },
-    ],
-    images: [
-      { src: "/floatchat-1.png", alt: "FloatChat Screenshot 1" },
-      { src: "/floatchat-2.png", alt: "FloatChat Screenshot 2" },
-      { src: "/floatchat-3.png", alt: "FloatChat Screenshot 3" },
-    ],
-  },
-  {
-    title: "Smart Inventory",
-    description:
-      "An AI-powered inventory management platform for SMBs with a ledger-based stock model enforced by PostgreSQL triggers and atomic transactions. Automates stock entry via OCR bill scanning (Tesseract.js + Gemini Vision) and runs three background agents — reorder, shrinkage, demand forecasting — via Vercel Cron with human approval. User API keys are secured with AES-256-GCM encryption (BYOK).",
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Tesseract.js", "Gemini Vision", "Vercel Cron"],
-    date: "2026",
-    links: [
-      {
-        name: "GitHub",
-        url: "https://github.com/AnshAggr1303/smart-inventory",
-      },
-    ],
-    images: [
-      { src: "/smart-inventory-1.png", alt: "Smart Inventory Screenshot 1" },
-      { src: "/smart-inventory-2.png", alt: "Smart Inventory Screenshot 2" },
-      { src: "/smart-inventory-3.png", alt: "Smart Inventory Screenshot 3" },
-    ],
-  },
-]
+// Built from content/projects/*.md
+const PROJECT_CONTENT: ProjectProps[] = content.projects.map((project) => ({
+  title: project.title,
+  description: project.description,
+  techStack: project.stack,
+  date: project.year,
+  links: [
+    ...(project.repo ? [{ name: "GitHub", url: project.repo }] : []),
+    ...(project.live ? [{ name: "Live", url: project.live }] : []),
+  ],
+  images: project.media.images,
+}))
 
 interface ProjectProps {
   title: string
@@ -215,29 +143,9 @@ const ProjectContent = ({ project }: { project: ProjectProps }) => {
   )
 }
 
-export const data = [
-  {
-    category: "AI Assistant",
-    title: "Study Buddy",
-    src: "/study-buddy-main.png",
-    content: <ProjectContent project={{ title: "Study Buddy" }} />,
-  },
-  {
-    category: "FinTech AI",
-    title: "ReconAI",
-    src: "/reconai-main.png",
-    content: <ProjectContent project={{ title: "ReconAI" }} />,
-  },
-  {
-    category: "Data Analytics",
-    title: "FloatChat",
-    src: "/floatchat-main.png",
-    content: <ProjectContent project={{ title: "FloatChat" }} />,
-  },
-  {
-    category: "SaaS",
-    title: "Smart Inventory",
-    src: "/smart-inventory-main.png",
-    content: <ProjectContent project={{ title: "Smart Inventory" }} />,
-  },
-]
+export const data = content.projects.map((project) => ({
+  category: project.label,
+  title: project.title,
+  src: project.media.poster,
+  content: <ProjectContent project={{ title: project.title }} />,
+}))

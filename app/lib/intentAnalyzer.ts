@@ -2,6 +2,7 @@
 
 import type { ComponentType } from "./messageProcessor"
 import type { Message } from "../types/chat"
+import { content } from "../../generated/content"
 
 export interface IntentAnalysis {
   intentType: 'component' | 'elaboration' | 'philosophical' | 'informational'
@@ -142,15 +143,15 @@ export class IntentAnalyzer {
     switch (componentType) {
       case 'fun':
         // Only elaborate on fun if asking about specific adventure details
-        return /tell me about.*trek|how was.*kedarnath|what happened.*mountain|describe.*adventure/i.test(message)
+        return new RegExp(content.chat.elaboration.fun, "i").test(message)
       
       case 'projects':
         // Only elaborate if asking about specific project details (not general project requests)
-        return /tell me about.*study buddy|how did you build|what was.*challenging|describe.*development/i.test(message)
+        return new RegExp(content.chat.elaboration.projects, "i").test(message)
       
       case 'skills':
         // Only elaborate if asking about learning/experience with specific skills
-        return /how did you learn|tell me about.*react|what's your experience.*python|describe your.*development/i.test(message)
+        return new RegExp(content.chat.elaboration.skills, "i").test(message)
       
       case 'profile':
         // Only elaborate if asking for more personal details

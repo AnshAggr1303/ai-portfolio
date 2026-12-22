@@ -8,25 +8,14 @@ import { createHash } from "crypto"
 import {
   Document,
   ChatMessage,
-  ComponentContext,
-  ProjectData,
-  SkillCategory,
-  Achievement
+  ComponentContext
 } from "./types"
 import type { ComponentType } from "./messageProcessor"
 import { APIKeyManager } from "./apiKeyManager"
-import { DataProviders } from "./dataProviders"
 import { ComponentContextManager } from "./componentContextManager"
-import {
-  systemPrompt,
-  philosophyContent,
-  educationContent,
-  goalsContent,
-  experienceContent,
-  availabilityContent,
-  projectDetails
-} from "./knowledgeBase"
-import precomputedEmbeddings from "./knowledgeBase.embeddings.json"
+import { knowledgeBaseEntries } from "./knowledgeBase"
+import { content } from "../../generated/content"
+import precomputedEmbeddings from "../../content/knowledge.embeddings.json"
 import {
   GEMINI_CHAT_MODEL,
   GEMINI_EMBEDDING_MODEL,
@@ -79,21 +68,11 @@ export class RAGService {
   }
 
   // Loads the ~7 static knowledge-base documents with their embeddings precomputed by
-  // scripts/precompute-embeddings.ts (see app/lib/knowledgeBase.embeddings.json) instead
+  // scripts/precompute-embeddings.ts (see content/knowledge.embeddings.json) instead
   // of calling the Gemini embedding API for each of them on every process cold start.
   // Synchronous: no request can reach this RAGService instance before its documents are
   // loaded, unlike the old fire-and-forget async initialization.
   private loadPrecomputedDocuments() {
-    const knowledgeBaseEntries: { title: string; type: string; content: string }[] = [
-      { title: "System Prompt - Ansh's Personality", type: "system", content: systemPrompt },
-      { title: "Work Philosophy & Approach", type: "philosophy", content: philosophyContent },
-      { title: "Educational Background", type: "education", content: educationContent },
-      { title: "Career Goals & Aspirations", type: "goals", content: goalsContent },
-      { title: "Professional Experience", type: "experience", content: experienceContent },
-      { title: "Availability & Opportunities", type: "availability", content: availabilityContent },
-      { title: "Detailed Projects & Achievements", type: "projects", content: projectDetails },
-    ]
-
     const precomputedByTitle = new Map(
       (precomputedEmbeddings as PrecomputedEmbedding[]).map((entry) => [entry.title, entry])
     )
@@ -102,7 +81,7 @@ export class RAGService {
       const precomputed = precomputedByTitle.get(entry.title)
       if (!precomputed) {
         throw new Error(
-          `No precomputed embedding found for "${entry.title}" in app/lib/knowledgeBase.embeddings.json. ` +
+          `No precomputed embedding found for "${entry.title}" in content/knowledge.embeddings.json. ` +
           `Run \`npm run precompute-embeddings\` and commit the updated file.`
         )
       }
@@ -111,8 +90,8 @@ export class RAGService {
       if (currentHash !== precomputed.contentHash) {
         throw new Error(
           `Precomputed embedding for "${entry.title}" is stale (content hash mismatch). ` +
-          `app/lib/knowledgeBase.ts was edited without re-running \`npm run precompute-embeddings\`. ` +
-          `Re-run it and commit the updated app/lib/knowledgeBase.embeddings.json.`
+          `content/knowledge/ was edited without re-running \`npm run precompute-embeddings\`. ` +
+          `Re-run it and commit the updated content/knowledge.embeddings.json.`
         )
       }
 
@@ -236,7 +215,7 @@ ${historyContext}
 
 Instructions:
 - You just showed your ${componentContext.type} component to the user
-- Generate a personalized, engaging follow-up response as Ansh
+- Generate a personalized, engaging follow-up response as ${content.profile.firstName}
 - Reference specific items that were shown in the component
 - Add personal commentary, stories, or fun facts about the displayed content
 - Keep it casual, friendly, and conversational
@@ -324,7 +303,7 @@ ${historyContext}
 Current question: ${query}
 
 Instructions:
-- Respond as Ansh Agrawal based on the context above
+- Respond as ${content.profile.name} based on the context above
 - Keep it casual, fun, and personal
 - If the question is about philosophy, approach, goals, experience, or education, use the detailed info from the knowledge base
 - If there's enhanced context about recently shown components, reference that information appropriately
@@ -354,19 +333,6 @@ Instructions:
       console.error("Error generating regular response:", error)
       return "Yo! Something went wrong on my end. Mind trying again? 🤖"
     }
-  }
-
-  // Utility methods - delegated to DataProviders
-  getProjectData(): ProjectData[] {
-    return DataProviders.getProjectData()
-  }
-
-  getSkillsData(): Record<string, SkillCategory> {
-    return DataProviders.getSkillsData()
-  }
-
-  getAchievementsData(): Achievement[] {
-    return DataProviders.getAchievementsData()
   }
 
   // Utility methods for monitoring

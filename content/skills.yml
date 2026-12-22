@@ -1,0 +1,57 @@
+# icon names are the keys of the icon map in app/components/ui/skills.tsx
+groups:
+  - title: Frontend Development
+    icon: code
+    items:
+      - { name: HTML, icon: file }
+      - { name: CSS, icon: palette }
+      - { name: JavaScript/TypeScript, icon: terminal }
+      - { name: Flutter, icon: smartphone }
+      - { name: Tailwind CSS, icon: palette }
+      - { name: Next.js, icon: globe }
+      - { name: React, icon: code }
+  - title: Backend, AI & Systems
+    icon: cpu
+    items:
+      - { name: Python, icon: terminal }
+      - { name: FastAPI, icon: terminal }
+      - { name: LangGraph, icon: brain }
+      - { name: LangChain, icon: brain }
+      - { name: "LLMs (Gemini, GPT-4, Claude)", icon: message }
+      - { name: Groq, icon: zap }
+      - { name: Prompt Engineering, icon: brain }
+      - { name: RAG (Retrieval-Augmented Generation), icon: brain }
+      - { name: "Vector DBs (FAISS, ChromaDB)", icon: database }
+      - { name: Prisma, icon: database }
+      - { name: PostgreSQL, icon: database }
+      - { name: PostGIS, icon: database }
+      - { name: MySQL, icon: database }
+      - { name: Git, icon: git }
+  - title: Cloud & DevOps
+    icon: cloud
+    items:
+      - { name: "AWS (Bedrock, Neptune, AgentCore)", icon: cloud }
+      - { name: AWS Lambda, icon: cloud }
+      - { name: AWS S3, icon: cloud }
+      - { name: Firebase, icon: database }
+      - { name: Supabase, icon: database }
+      - { name: Vercel, icon: globe }
+      - { name: Docker, icon: container }
+  - title: Design & Tools
+    icon: pen
+    items:
+      - { name: Figma, icon: palette }
+      - { name: Canva, icon: palette }
+      - { name: DaVinci Resolve, icon: video }
+      - { name: Keynote, icon: presentation }
+  - title: Soft Skills
+    icon: users
+    items:
+      - { name: Communication, icon: message }
+      - { name: Problem-Solving, icon: brain }
+      - { name: Teamwork, icon: users }
+      - { name: Creativity, icon: palette }
+      - { name: Focus, icon: eye }
+      - { name: Adaptability, icon: zap }
+      - { name: Hackathon Agility, icon: zap }
+      - { name: Learning Agility, icon: brain }

@@ -1,17 +1,19 @@
 "use client"
 import { motion } from "framer-motion"
 import { Download } from "lucide-react"
+import { content } from "../../../generated/content"
 
 export function Resume() {
   // Resume details
+  const { name, resume } = content.profile
   const resumeDetails = {
-    title: "Ansh Agrawal's Resume",
-    description: "Full Stack Developer • AI Enthusiast",
-    fileType: "PDF",
-    lastUpdated: "Oct 2026",
-    fileSize: "0.8 MB",
-    previewImageSrc: "/Ansh_Agrawal_CV_P-1.png",
-    downloadUrl: "/Ansh_Agrawal_CV_P.pdf",
+    title: `${name}'s Resume`,
+    description: resume.description,
+    fileType: resume.fileType,
+    lastUpdated: resume.lastUpdated,
+    fileSize: resume.fileSize,
+    previewImageSrc: resume.preview,
+    downloadUrl: resume.file,
   }
 
   const handleDownload = () => {

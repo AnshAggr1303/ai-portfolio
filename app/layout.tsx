@@ -2,13 +2,14 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
+import config from "../portfolio.config"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Ansh Agrawal - AI Portfolio",
-  description: "Full-stack developer and AI enthusiast building innovative solutions",
-    generator: 'v0.dev'
+  title: config.siteTitle,
+  description: config.siteDescription,
+  generator: 'v0.dev'
 }
 
 export default function RootLayout({

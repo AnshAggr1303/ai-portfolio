@@ -2,6 +2,9 @@
 
 import type { Message } from "../types/chat"
 import type { ComponentType } from "./messageProcessor"
+import { content } from "../../generated/content"
+
+const remembered = content.chat.memory
 
 // The subset of COMPONENT_DATA fields that buildContextString reads
 interface ComponentData {
@@ -10,8 +13,7 @@ interface ComponentData {
   categories?: string[]
   favorites?: string[]
   expertise?: string
-  highlights?: Record<string, { description?: string; experience?: string; challenges?: string }>
-  details?: Record<string, { description?: string; impact?: string; duration?: string }>
+  highlight?: { label: string; description?: string; experience?: string; challenges?: string; impact?: string; duration?: string }
 }
 
 interface ComponentMemory {
@@ -33,76 +35,14 @@ export class ConversationMemory {
     conversationFlow: []
   }
 
-  // Updated COMPONENT_DATA with reordered projects + full details + removed Trade Sphere
+  // What gets recalled about each component, from content/chat.yml
   private static COMPONENT_DATA = {
-    fun: {
-      adventures: ["Kedarnath Trek", "BITS Goa Exploration"],
-      highlights: {
-        kedarnath: {
-          description: "Epic 22km trek to Kedarnath Temple",
-          challenges: "High altitude, weather conditions, physical endurance",
-          experience: "Life-changing spiritual and physical journey with friends",
-          photos: "Stunning mountain landscapes and temple views"
-        },
-        bits_goa: {
-          description: "Explored Goa on scooty during BITS Goa Hackathon finals",
-          experience: "Beaches, markets, and bonding with the team after intense coding rounds"
-        }
-      }
-    },
+    fun: remembered.fun,
     projects: {
-      featured: [
-        "Study Buddy",
-        "ReconAI",
-        "FloatChat",
-        "Smart Inventory"
-      ],
-      details: {
-        "study_buddy": {
-          description: "AI-powered, voice-enabled study companion",
-          duration: "6 months development",
-          impact: "Helped 200+ students improve study efficiency",
-          tech: "Next.js, Supabase, Gemini AI, STT"
-        },
-        "recon_ai": {
-          description: "AI-powered payment reconciliation engine for the Razorpay Buildathon",
-          duration: "Buildathon project",
-          impact: "100% precision and recall against hidden ground truth",
-          tech: "Python, FastAPI, LangGraph, PostgreSQL, Supabase, Next.js"
-        },
-        "floatchat": {
-          description: "Natural-language analytics tool over ARGO oceanographic float data",
-          duration: "Smart India Hackathon (cleared internal round)",
-          impact: "95% query success routing simple questions to text-to-SQL and complex ones to tool orchestration",
-          tech: "Python, FastAPI, PostgreSQL, PostGIS, LangChain, ChromaDB, Groq, Streamlit"
-        },
-        "smart_inventory": {
-          description: "AI-powered inventory management platform for SMBs",
-          duration: "Ongoing development",
-          impact: "Automates stock entry via OCR and runs autonomous reorder/shrinkage/demand-forecasting agents",
-          tech: "Next.js, TypeScript, PostgreSQL, Supabase, Tesseract.js, Gemini Vision, Vercel Cron"
-        }
-      }
+      featured: content.projects.map((p) => p.title),
+      highlight: remembered.projects.highlight
     },
-    skills: {
-      categories: ["Frontend", "Backend", "AI/ML", "Tools", "Databases"],
-      favorites: ["React", "Python", "Gemini AI", "AWS", "LangGraph"],
-      expertise: "Frontend with React & Tailwind, AI/ML with Python + LLM agents"
-    },
-    experience: {
-      hackathons: [
-        "Assesli Hackathon – 3rd Place",
-        "MUJ Hackathon – 1st Prize",
-        "BITS Goa CODESTORM – 4th Place",
-        "IIT Kanpur TechKriti – Top 5"
-      ],
-      achievements: [
-        "Multiple hackathon podium finishes",
-        "Developed multilingual AI solutions",
-        "Built award-winning AI cheating detection system"
-      ],
-      professional: "BTech CSE student at MUJ with strong project & hackathon experience"
-    }
+    skills: remembered.skills
   }
 
   static updateComponentMemory(message: Message): void {
@@ -153,20 +93,20 @@ export class ConversationMemory {
       case 'fun':
         contextString += `\nADVENTURE DETAILS AVAILABLE:\n`
         contextString += `- Adventures: ${data.adventures?.join(', ')}\n`
-        if (data.highlights?.kedarnath) {
-          contextString += `- Kedarnath Trek Details: ${data.highlights.kedarnath.description}\n`
-          contextString += `- Experience: ${data.highlights.kedarnath.experience}\n`
-          contextString += `- Challenges: ${data.highlights.kedarnath.challenges}\n`
+        if (data.highlight) {
+          contextString += `- ${data.highlight.label}: ${data.highlight.description}\n`
+          contextString += `- Experience: ${data.highlight.experience}\n`
+          contextString += `- Challenges: ${data.highlight.challenges}\n`
         }
         break
 
       case 'projects':
         contextString += `\nPROJECT DETAILS AVAILABLE:\n`
         contextString += `- Featured Projects: ${data.featured?.join(', ')}\n`
-        if (data.details?.study_buddy) {
-          contextString += `- Study Buddy: ${data.details.study_buddy.description}\n`
-          contextString += `- Impact: ${data.details.study_buddy.impact}\n`
-          contextString += `- Duration: ${data.details.study_buddy.duration}\n`
+        if (data.highlight) {
+          contextString += `- ${data.highlight.label}: ${data.highlight.description}\n`
+          contextString += `- Impact: ${data.highlight.impact}\n`
+          contextString += `- Duration: ${data.highlight.duration}\n`
         }
         break
 
@@ -179,9 +119,9 @@ export class ConversationMemory {
 
       case 'profile':
         contextString += `\nPROFILE CONTEXT:\n`
-        contextString += `- Current Status: BTech Student at Manipal University Jaipur\n`
-        contextString += `- Location: Gurgaon, Haryana\n`
-        contextString += `- Experience: ${this.COMPONENT_DATA.experience.professional}\n`
+        contextString += `- Current Status: ${remembered.profile.status}\n`
+        contextString += `- Location: ${remembered.profile.location}\n`
+        contextString += `- Experience: ${remembered.profile.experience}\n`
         break
 
       default:
@@ -223,7 +163,7 @@ export class ConversationMemory {
     }
 
     if (/craziest|crazy|adventure/i.test(query) && this.hasRecentComponent('fun')) {
-      context += `\nQUERY CONTEXT: User is asking about crazy/adventure experiences after seeing the fun component with Kedarnath trek details.\n`
+      context += `\nQUERY CONTEXT: ${remembered.funQueryNote}\n`
     }
 
     if (/work philosophy|approach/i.test(query)) {
@@ -231,7 +171,7 @@ export class ConversationMemory {
     }
 
     if (/professional experience/i.test(query)) {
-      context += `\nQUERY CONTEXT: User wants details about professional experience - should focus on hackathons, achievements, and experience narrative rather than just showing profile.\n`
+      context += `\nQUERY CONTEXT: ${remembered.experienceQueryNote}\n`
     }
 
     return context
