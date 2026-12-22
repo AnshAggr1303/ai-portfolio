@@ -166,9 +166,9 @@ git commit -m "feat: my portfolio"
 git push
 ```
 
-`npm test` and `npx playwright test` were written against the demo content, so some tests fail once
-it is replaced, even though the site works. The CI workflow in `.github/` runs them too. Update or
-remove the ones that name the demo content.
+`npm test` and `npx playwright test` work with your content as well as the demo's, and the CI
+workflow in `.github/` runs them on your fork. CI checks them against the sample content, so very
+different content (a single project, say) may still trip a test that needs more.
 
 On [Netlify](https://app.netlify.com), import your repository as a new site and add
 `GEMINI_API_KEY_1` under its environment variables. The key in `.env.local` stays on your computer.

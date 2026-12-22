@@ -114,7 +114,11 @@ test.describe("at 375px", () => {
     expect(await row.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeGreaterThan(0)
 
     // Let go between two cards and the row comes to rest with one of them in the middle
-    await row.evaluate((el) => el.scrollTo({ left: 300 }))
+    // Worked out from the second card, which can be centred however many projects there are
+    await row.evaluate((el) => {
+      const card = el.querySelectorAll('[role="button"]')[1].getBoundingClientRect()
+      el.scrollBy({ left: card.left + card.width / 2 - el.getBoundingClientRect().left - el.clientWidth / 2 - 60 })
+    })
     const offCentre = () =>
       row.evaluate((el) => {
         const middle = el.getBoundingClientRect().left + el.clientWidth / 2

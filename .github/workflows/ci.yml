@@ -48,31 +48,25 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # Proves the repo works as a template with only the sample content (added by task 27).
+  # Proves the repo works as a template: the owner's files are deleted, the setup wizard fills in
+  # the sample content, and the app has to pass its checks with only that.
   template:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       # No Gemini key on purpose: a fresh deploy of the template must build without one
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4
-      - name: Check for starter content
-        id: starter
-        run: |
-          if [ -d examples/starter-content ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
-        if: steps.starter.outputs.found == 'true'
         with:
           node-version: 20
           cache: npm
       - run: npm ci
-        if: steps.starter.outputs.found == 'true'
-      - name: Swap in starter content
-        if: steps.starter.outputs.found == 'true'
-        run: |
-          rm -rf content public/me
-          cp -R examples/starter-content/content content
-          cp -R examples/starter-content/public-me public/me 2>/dev/null || true
+      - name: Delete the owner's files and run setup
+        run: node scripts/make-template.mjs
       - run: npm run build
-        if: steps.starter.outputs.found == 'true'
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
