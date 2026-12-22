@@ -151,7 +151,7 @@ export class IntentAnalyzer {
       
       case 'skills':
         // Only elaborate if asking about learning/experience with specific skills
-        return /how did you learn|tell me about.*react|what's your experience.*python|describe your.*development/i.test(message)
+        return new RegExp(content.chat.elaboration.skills, "i").test(message)
       
       case 'profile':
         // Only elaborate if asking for more personal details

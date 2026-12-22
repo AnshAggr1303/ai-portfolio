@@ -8,6 +8,7 @@ import { content } from "../generated/content"
 import config from "../portfolio.config"
 import { MessageProcessor } from "../app/lib/messageProcessor"
 import { IntentAnalyzer } from "../app/lib/intentAnalyzer"
+import { ConversationMemory } from "../app/lib/conversationMemory"
 import { ComponentContextManager } from "../app/lib/componentContextManager"
 import embeddings from "../content/knowledge.embeddings.json"
 
@@ -57,6 +58,28 @@ test("elaboration patterns from content/ still match", () => {
     },
   ]
   assert.equal(IntentAnalyzer.analyzeIntent("how was kedarnath", recent).intentType, "elaboration")
+})
+
+test("remembered highlights and query notes are labelled from content/", () => {
+  const { memory } = content.chat
+  const cases = [
+    { type: "fun" as const, highlight: memory.fun.highlight },
+    { type: "projects" as const, highlight: memory.projects.highlight },
+  ]
+  for (const { type, highlight } of cases) {
+    ConversationMemory.updateComponentMemory({
+      id: type,
+      role: "assistant",
+      content: "",
+      timestamp: new Date(),
+      type,
+      componentContext: { type, shown: true, userQuery: "q" },
+    })
+    const prompt = ConversationMemory.buildContextString(type)
+    if (highlight) assert.ok(prompt.includes(`- ${highlight.label}: ${highlight.description}\n`))
+  }
+  assert.ok(ConversationMemory.getEnhancedContext("professional experience").includes(memory.experienceQueryNote))
+  ConversationMemory.clearMemory()
 })
 
 test("a section switched off in the config is answered without its card", () => {

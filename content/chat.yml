@@ -66,22 +66,23 @@ context:
 elaboration:
   fun: "tell me about.*trek|how was.*kedarnath|what happened.*mountain|describe.*adventure"
   projects: "tell me about.*study buddy|how did you build|what was.*challenging|describe.*development"
+  skills: "how did you learn|tell me about.*react|what's your experience.*python|describe your.*development"
 
 # Details remembered about each component after it has been shown
 memory:
   fun:
     adventures: [Kedarnath Trek, BITS Goa Exploration]
-    highlights:
-      kedarnath:
-        description: Epic 22km trek to Kedarnath Temple
-        challenges: High altitude, weather conditions, physical endurance
-        experience: Life-changing spiritual and physical journey with friends
+    highlight:
+      label: Kedarnath Trek Details
+      description: Epic 22km trek to Kedarnath Temple
+      challenges: High altitude, weather conditions, physical endurance
+      experience: Life-changing spiritual and physical journey with friends
   projects:
-    details:
-      study_buddy:
-        description: AI-powered, voice-enabled study companion
-        duration: 6 months development
-        impact: Helped 200+ students improve study efficiency
+    highlight:
+      label: Study Buddy
+      description: AI-powered, voice-enabled study companion
+      duration: 6 months development
+      impact: Helped 200+ students improve study efficiency
   skills:
     categories: [Frontend, Backend, AI/ML, Tools, Databases]
     favorites: [React, Python, Gemini AI, AWS, LangGraph]
@@ -91,3 +92,4 @@ memory:
     location: Gurgaon, Haryana
     experience: BTech CSE student at MUJ with strong project & hackathon experience
   funQueryNote: User is asking about crazy/adventure experiences after seeing the fun component with Kedarnath trek details.
+  experienceQueryNote: User wants details about professional experience - should focus on hackathons, achievements, and experience narrative rather than just showing profile.

@@ -8,14 +8,10 @@ import { createHash } from "crypto"
 import {
   Document,
   ChatMessage,
-  ComponentContext,
-  ProjectData,
-  SkillCategory,
-  Achievement
+  ComponentContext
 } from "./types"
 import type { ComponentType } from "./messageProcessor"
 import { APIKeyManager } from "./apiKeyManager"
-import { DataProviders } from "./dataProviders"
 import { ComponentContextManager } from "./componentContextManager"
 import { knowledgeBaseEntries } from "./knowledgeBase"
 import { content } from "../../generated/content"
@@ -337,19 +333,6 @@ Instructions:
       console.error("Error generating regular response:", error)
       return "Yo! Something went wrong on my end. Mind trying again? 🤖"
     }
-  }
-
-  // Utility methods - delegated to DataProviders
-  getProjectData(): ProjectData[] {
-    return DataProviders.getProjectData()
-  }
-
-  getSkillsData(): Record<string, SkillCategory> {
-    return DataProviders.getSkillsData()
-  }
-
-  getAchievementsData(): Achievement[] {
-    return DataProviders.getAchievementsData()
   }
 
   // Utility methods for monitoring

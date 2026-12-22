@@ -110,16 +110,17 @@ export interface ChatCopy {
     interestsDefault: string
     resume: string
   }
-  elaboration: { fun: string; projects: string }
+  elaboration: { fun: string; projects: string; skills: string }
   memory: {
     fun: {
       adventures: string[]
-      highlights: { kedarnath: { description: string; challenges: string; experience: string } }
+      highlight?: { label: string; description: string; challenges: string; experience: string }
     }
-    projects: { details: { study_buddy: { description: string; duration: string; impact: string } } }
+    projects: { highlight?: { label: string; description: string; duration: string; impact: string } }
     skills: { categories: string[]; favorites: string[]; expertise: string }
     profile: { status: string; location: string; experience: string }
     funQueryNote: string
+    experienceQueryNote: string
   }
 }
 

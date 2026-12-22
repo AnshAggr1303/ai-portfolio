@@ -13,8 +13,7 @@ interface ComponentData {
   categories?: string[]
   favorites?: string[]
   expertise?: string
-  highlights?: Record<string, { description?: string; experience?: string; challenges?: string }>
-  details?: Record<string, { description?: string; impact?: string; duration?: string }>
+  highlight?: { label: string; description?: string; experience?: string; challenges?: string; impact?: string; duration?: string }
 }
 
 interface ComponentMemory {
@@ -41,7 +40,7 @@ export class ConversationMemory {
     fun: remembered.fun,
     projects: {
       featured: content.projects.map((p) => p.title),
-      details: remembered.projects.details
+      highlight: remembered.projects.highlight
     },
     skills: remembered.skills
   }
@@ -94,20 +93,20 @@ export class ConversationMemory {
       case 'fun':
         contextString += `\nADVENTURE DETAILS AVAILABLE:\n`
         contextString += `- Adventures: ${data.adventures?.join(', ')}\n`
-        if (data.highlights?.kedarnath) {
-          contextString += `- Kedarnath Trek Details: ${data.highlights.kedarnath.description}\n`
-          contextString += `- Experience: ${data.highlights.kedarnath.experience}\n`
-          contextString += `- Challenges: ${data.highlights.kedarnath.challenges}\n`
+        if (data.highlight) {
+          contextString += `- ${data.highlight.label}: ${data.highlight.description}\n`
+          contextString += `- Experience: ${data.highlight.experience}\n`
+          contextString += `- Challenges: ${data.highlight.challenges}\n`
         }
         break
 
       case 'projects':
         contextString += `\nPROJECT DETAILS AVAILABLE:\n`
         contextString += `- Featured Projects: ${data.featured?.join(', ')}\n`
-        if (data.details?.study_buddy) {
-          contextString += `- Study Buddy: ${data.details.study_buddy.description}\n`
-          contextString += `- Impact: ${data.details.study_buddy.impact}\n`
-          contextString += `- Duration: ${data.details.study_buddy.duration}\n`
+        if (data.highlight) {
+          contextString += `- ${data.highlight.label}: ${data.highlight.description}\n`
+          contextString += `- Impact: ${data.highlight.impact}\n`
+          contextString += `- Duration: ${data.highlight.duration}\n`
         }
         break
 
@@ -172,7 +171,7 @@ export class ConversationMemory {
     }
 
     if (/professional experience/i.test(query)) {
-      context += `\nQUERY CONTEXT: User wants details about professional experience - should focus on hackathons, achievements, and experience narrative rather than just showing profile.\n`
+      context += `\nQUERY CONTEXT: ${remembered.experienceQueryNote}\n`
     }
 
     return context
