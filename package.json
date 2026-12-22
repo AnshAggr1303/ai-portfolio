@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "start": "next start",
     "pretest": "npm run content",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
     "precompute-embeddings": "npm run content && tsx scripts/precompute-embeddings.ts",
     "prepare": "husky && npm run content"
   },

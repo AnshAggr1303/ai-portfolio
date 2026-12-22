@@ -1,0 +1,16 @@
+{
+  "issue": 56,
+  "base": "863d36e",
+  "correctness": {
+    "pass": ["eval-56-correctness.test.ts: 2 tests (C3 content and file references; C6 tooling still in the repo)"],
+    "fail": ["eval-56-correctness.test.ts: 11 tests (C1, C2, C4, C6 README section, C7)"]
+  },
+  "edge": {
+    "pass": ["eval-56-edge.test.ts: 13 tests (early quit points, declining, second runs)"],
+    "fail": ["eval-56-edge.test.ts: 24 tests (C2, C4, C5 ninth-question cases, C7, C8)"]
+  },
+  "e2e": {
+    "pass": ["eval-56.spec.ts: all 6 C3 browser tests"],
+    "fail": ["eval-56.spec.ts: the C2 test (demo resume still served after setup)"]
+  }
+}

@@ -7,6 +7,7 @@ import { Writable } from "node:stream"
 import { fileURLToPath } from "node:url"
 import { parseDocument } from "yaml"
 import { loadContent } from "./load-content.mjs"
+import { OWNER_PATHS, TOOLING_PATHS } from "./owner-files.mjs"
 
 export const envFile = (key) => `GEMINI_API_KEY_1=${key}\n`
 
@@ -81,7 +82,7 @@ function prompter(input, output) {
 
   const confirm = async (question) => /^y(es)?$/i.test(await ask(`${question} [y/N]`))
 
-  return { askUntil, confirm, close: () => rl.close() }
+  return { ask, askUntil, confirm, close: () => rl.close() }
 }
 
 async function askProfile({ askUntil }) {
@@ -121,15 +122,25 @@ export async function runSetup({ root, input = process.stdin, output = process.s
   const envPath = join(root, ".env.local")
   const configPath = join(root, "portfolio.config.ts")
 
+  // public/me/ is made by setup, so without it any demo pictures here are still the owner's. Later
+  // runs leave public/ alone: a file there with a demo name may by then be the user's own.
+  const firstRun = !existsSync(pictures)
+  // Once the tooling is gone, a CLAUDE.md or .claude/ found here is the user's own: don't offer it
+  const hasTooling = TOOLING_PATHS.some(
+    (path) => path !== "CLAUDE.md" && path !== ".claude" && existsSync(join(root, path)),
+  )
+
   const prompt = prompter(input, output)
   let profile = null
   let key = null
+  let removeTooling = false
   try {
     const replaceContent =
       !(existsSync(content) || existsSync(pictures)) ||
       (await prompt.confirm(
         "content/ already holds a portfolio. Replace it (and public/me/) with a fresh one made from the sample? " +
-          "Anything you wrote there is lost.",
+          "Anything you wrote there is lost." +
+          (firstRun ? " The demo owner's pictures in public/ and assets/ are deleted too." : ""),
       ))
     if (replaceContent) profile = await askProfile(prompt)
 
@@ -145,6 +156,15 @@ export async function runSetup({ root, input = process.stdin, output = process.s
         { secret: true },
       )
     }
+
+    if (hasTooling) {
+      const answer = await prompt.ask(
+        "Also remove the agent tooling this repo was built with (CLAUDE.md, .claude/, backlog/, evals/ " +
+          "and the like)? Your site does not use it. [Y/n]",
+      )
+      // This deletes, so anything that is not clearly a yes keeps the files
+      removeTooling = /^(y(es)?)?$/i.test(answer)
+    }
   } finally {
     prompt.close()
   }
@@ -156,6 +176,8 @@ export async function runSetup({ root, input = process.stdin, output = process.s
 
     rmSync(content, { recursive: true, force: true })
     rmSync(pictures, { recursive: true, force: true })
+    // Before public/me/ is made, so a run that stops half way is still a first run
+    if (firstRun) for (const path of OWNER_PATHS) rmSync(join(root, path), { recursive: true, force: true })
     cpSync(join(starter, "content"), content, { recursive: true })
     cpSync(join(starter, "public-me"), pictures, { recursive: true })
     writeFileSync(join(content, "profile.md"), profileMd)
@@ -171,6 +193,11 @@ export async function runSetup({ root, input = process.stdin, output = process.s
     output.write("Wrote .env.local.\n")
   } else {
     output.write("Kept your .env.local.\n")
+  }
+
+  if (removeTooling) {
+    for (const path of TOOLING_PATHS) rmSync(join(root, path), { recursive: true, force: true })
+    output.write("Removed the agent tooling.\n")
   }
 
   output.write("\nDone. Start the site with `npm run dev`, then edit the files in content/ to make it yours.\n")

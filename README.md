@@ -58,7 +58,8 @@ npm run setup   # asks your name, role, links and key; replaces content/ with a 
 npm run dev     # http://localhost:3000
 ```
 
-`npm run setup` asks before it replaces anything. To run the demo as it is, skip it and put your key
+`npm run setup` asks before it replaces anything. On its first run it also deletes the demo owner's
+pictures, and it offers to remove the [agent tooling](#how-this-was-built). To run the demo as it is, skip it and put your key
 in `.env.local` yourself.
 
 The full walk-through is in [docs/make-your-own.md](docs/make-your-own.md).
@@ -172,6 +173,22 @@ npx playwright test
 ```
 
 Some tests expect the demo content, so they may need changes after you replace it.
+
+## How this was built
+
+Claude Code agents built much of this repo by working through a backlog of GitHub issues. The tooling
+stays here to show how. The site does not use it, and `npm run setup` offers to remove it from your
+copy.
+
+| Path | What it is |
+| --- | --- |
+| `CLAUDE.md` | The rules every agent session reads first |
+| `KIT-README.md` | Notes on the kit that started the overnight build |
+| `backlog/` | The planned issues, with dependencies and "Done when" lists |
+| `scripts/create-issues.mjs` | Turns the backlog into GitHub labels and issues |
+| `scripts/overnight.sh` | Runs the orchestrator in fresh sessions until the backlog is done |
+| `.claude/` | The orchestrator, builder, eval and judge agents |
+| `evals/`, `scripts/eval-lock.mjs`, `tests/eval-*`, `e2e/eval-*` | Locked tests each issue is graded against |
 
 ## Credits
 
