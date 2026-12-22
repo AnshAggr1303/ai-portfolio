@@ -7,8 +7,9 @@ import { setTimeout as sleep } from "node:timers/promises"
 
 const root = join(__dirname, "..")
 
-test("C1: next.config.js does not ignore type or lint errors during builds", () => {
-  const config = require(join(root, "next.config.js"))
+test("C1: next.config.js does not ignore type or lint errors during builds", async () => {
+  const loaded = await import(join(root, "next.config.js"))
+  const config = loaded.default ?? loaded
   assert.equal(typeof config, "object")
   assert.notEqual(config.typescript?.ignoreBuildErrors, true, "typescript.ignoreBuildErrors")
   assert.notEqual(config.eslint?.ignoreDuringBuilds, true, "eslint.ignoreDuringBuilds")

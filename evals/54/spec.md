@@ -32,4 +32,6 @@ Source: issue #54
 - Any other change to the Netlify or CI setup.
 
 ## Changes after lock
-(none)
+- 2026-12-23, judge dispute on PR #60: `tests/eval-54-correctness.test.ts` now loads `next.config.js` with
+  `await import()` instead of `require()`, which `npm run lint` rejects
+  (`@typescript-eslint/no-require-imports`). The assertions are unchanged.
