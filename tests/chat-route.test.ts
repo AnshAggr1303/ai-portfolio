@@ -20,7 +20,7 @@ before(async () => {
   mock.method(globalThis, "setInterval", () => 0)
 
   const { ragService } = await import("../app/lib/ragService")
-  mock.method(ragService, "generateResponse", model)
+  mock.method(ragService!, "generateResponse", model)
   ;({ POST } = await import("../app/api/chat/route"))
 })
 

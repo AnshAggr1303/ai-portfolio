@@ -1,0 +1,3 @@
+# The Deploy to Netlify button asks for these. Netlify detects the Next.js build by itself.
+[template.environment]
+  GEMINI_API_KEY_1 = "Gemini API key from https://aistudio.google.com/apikey"

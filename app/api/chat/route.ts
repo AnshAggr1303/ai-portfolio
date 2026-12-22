@@ -2,6 +2,7 @@
 
 import { type NextRequest, NextResponse } from "next/server"
 import { parseChatRequest } from "../../lib/chatRequest"
+import { demoReply } from "../../lib/demoMode"
 import { ragService } from "../../lib/ragService"
 import { clientIp, createMemoryRateLimitStore, type RateLimitStore } from "../../lib/rateLimit"
 
@@ -24,6 +25,10 @@ export async function POST(request: NextRequest) {
     if (!parsed.ok) {
       const error = parsed.status === 413 ? "Request too large" : "Invalid request"
       return NextResponse.json({ error }, { status: parsed.status })
+    }
+
+    if (!ragService) {
+      return NextResponse.json({ response: demoReply(parsed.data) })
     }
 
     const { message, chatHistory, componentContext, enhancedContext, intentType } = parsed.data

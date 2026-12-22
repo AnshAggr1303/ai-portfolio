@@ -12,6 +12,13 @@ interface ApiError {
 
 const MINUTE_MS = 60 * 1000
 
+const KEY_VARIABLES = [1, 2, 3, 4, 5, 6].map((n) => `GEMINI_API_KEY_${n}`)
+
+// False means demo mode: a fresh deploy must build and run before any key is added
+export function hasApiKey(): boolean {
+  return KEY_VARIABLES.some((name) => Boolean(process.env[name]))
+}
+
 // The only errors that leave this class. SDK error text can quote the API key, so it is
 // never re-thrown, attached as a cause, or logged.
 export class AllKeysExhaustedError extends Error {
@@ -43,16 +50,7 @@ export class APIKeyManager {
   }
 
   private initializeAPIKeys() {
-    const keyVariables = [
-      'GEMINI_API_KEY_1',
-      'GEMINI_API_KEY_2',
-      'GEMINI_API_KEY_3',
-      'GEMINI_API_KEY_4',
-      'GEMINI_API_KEY_5',
-      'GEMINI_API_KEY_6'
-    ]
-
-    keyVariables.forEach((keyVar, index) => {
+    KEY_VARIABLES.forEach((keyVar, index) => {
       const key = process.env[keyVar]
       if (key) {
         this.apiKeys.push({

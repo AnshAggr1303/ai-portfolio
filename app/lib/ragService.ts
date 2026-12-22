@@ -10,7 +10,7 @@ import {
   ComponentContext
 } from "./types"
 import type { ComponentType } from "./messageProcessor"
-import { APIKeyManager } from "./apiKeyManager"
+import { APIKeyManager, hasApiKey } from "./apiKeyManager"
 import { ComponentContextManager } from "./componentContextManager"
 import { knowledgeBaseEntries, systemPrompt } from "./knowledgeBase"
 import type { ChatKnowledge } from "./contentTypes"
@@ -341,5 +341,5 @@ Instructions:
   }
 }
 
-// Singleton instance
-export const ragService = new RAGService()
+// Singleton instance, or null in demo mode (no key configured)
+export const ragService = hasApiKey() ? new RAGService() : null

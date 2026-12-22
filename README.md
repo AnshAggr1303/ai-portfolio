@@ -202,10 +202,10 @@ npm run dev
 ### Deploy to Netlify
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/AnshAggr1303/ai-portfolio)
 
-**Build Settings:**
-- Build command: `npm run build`
-- Publish directory: `.next`
-- Add `GEMINI_API_KEY` in environment variables
+The button copies the repo into your GitHub account and asks for `GEMINI_API_KEY_1`
+([get a free key](https://aistudio.google.com/apikey)). Without a key the site still builds and runs:
+the cards work, and the chat says it is in demo mode. Add the key later in Netlify's environment
+variables and redeploy.
 
 ### Deploy to Vercel
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAnshAggr1303%2Fai-portfolio)
