@@ -3,6 +3,7 @@
 import type { Message } from "../types/chat"
 import type { ComponentType } from "./messageProcessor"
 import { ConversationMemory } from "./conversationMemory"
+import { MAX_ENHANCED_CONTEXT_CHARS, toHistoryPayload } from "./chatLimits"
 import { content as site } from "../../generated/content"
 
 const { context, localFallbacks } = site.chat
@@ -46,9 +47,9 @@ const callRAGAPI = async (
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         message: content,
-        chatHistory: chatHistory.slice(-6),
+        chatHistory: toHistoryPayload(chatHistory),
         componentContext,
-        enhancedContext,
+        enhancedContext: enhancedContext.slice(0, MAX_ENHANCED_CONTEXT_CHARS),
         intentType
       }),
     })
@@ -235,9 +236,12 @@ export const handleRAGResponse = async (
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         message: content,
-        chatHistory: chatHistory.slice(-6),
+        chatHistory: toHistoryPayload(chatHistory),
         componentContext,
-        enhancedContext: ConversationMemory.getEnhancedContext(content, recentComponent?.type),
+        enhancedContext: ConversationMemory.getEnhancedContext(content, recentComponent?.type).slice(
+          0,
+          MAX_ENHANCED_CONTEXT_CHARS,
+        ),
         intentType
       }),
     })

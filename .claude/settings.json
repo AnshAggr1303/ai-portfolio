@@ -37,8 +37,6 @@
       "Bash(git checkout:*)",
       "Bash(git branch:*)",
       "Bash(git worktree:*)",
-      "Bash(git push origin task/:*)",
-      "Bash(git push -u origin task/:*)",
       "Bash(gh issue:*)",
       "Bash(gh pr create --base redesign:*)",
       "Bash(gh pr view:*)",
@@ -48,7 +46,11 @@
       "Bash(gh pr list:*)",
       "Bash(gh pr merge:*)",
       "Bash(gh run:*)",
-      "Bash(gh label:*)"
+      "Bash(gh label:*)",
+      "Bash(git push:*)",
+      "Bash(git merge origin/redesign:*)",
+      "Bash(git -C:*)",
+      "Bash(npx next:*)"
     ],
     "deny": [
       "Read(./.env)",
@@ -65,7 +67,16 @@
       "Bash(wget:*)",
       "Bash(sudo:*)",
       "Bash(gh pr create --base main:*)",
-      "Bash(gh repo delete:*)"
+      "Bash(gh repo delete:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push origin HEAD:main:*)",
+      "Bash(git push -u origin main:*)",
+      "Bash(git push -u origin redesign:*)",
+      "Bash(git push origin --delete:*)",
+      "Bash(git push --delete:*)"
+    ],
+    "additionalDirectories": [
+      "/Users/anshagrawal/autobuild"
     ]
   }
 }
