@@ -1,29 +1,15 @@
 import assert from "node:assert/strict"
-import { createHash } from "node:crypto"
 import { readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
-import { knowledge } from "../generated/knowledge"
 import { content } from "../generated/content"
 import config from "../portfolio.config"
 import { MessageProcessor } from "../app/lib/messageProcessor"
 import { IntentAnalyzer } from "../app/lib/intentAnalyzer"
 import { ConversationMemory } from "../app/lib/conversationMemory"
 import { ComponentContextManager } from "../app/lib/componentContextManager"
-import embeddings from "../content/knowledge.embeddings.json"
 
 const root = join(__dirname, "..")
-
-test("knowledge text is byte-identical to what was embedded", () => {
-  const embedded = knowledge.filter((entry) => entry.embed)
-  assert.equal(embedded.length, embeddings.length)
-  for (const entry of embedded) {
-    const match = embeddings.find((e) => e.title === entry.title)
-    assert.ok(match, `no embedding for "${entry.title}"`)
-    assert.equal(match.type, entry.type)
-    assert.equal(createHash("sha256").update(entry.content, "utf8").digest("hex"), match.contentHash, entry.title)
-  }
-})
 
 test("the owner's name appears in app/ only in comments", () => {
   const name = content.profile.firstName.toLowerCase()

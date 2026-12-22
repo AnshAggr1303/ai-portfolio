@@ -7,6 +7,8 @@ icon: mic
 stack: [Next.js, Gemini 2.0/2.5, Supabase, VAD, LangGraph, Ngrok, REST APIs, Web Speech API]
 year: "2025"
 repo: https://github.com/AnshAggr1303/Agentic-Chatbot-System
+notes:
+  - "Goal: turn AI into a real study companion for students"
 media:
   poster: /study-buddy-main.png
   images:
