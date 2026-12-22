@@ -1,6 +1,5 @@
 "use client"
 
-import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { content } from "../../../generated/content"
 import { motion, type Variants } from "framer-motion"
@@ -127,13 +126,13 @@ const Skills = () => {
                         transition: { duration: 0.2 },
                       }}
                     >
-                      <Badge
-                        variant="secondary"
-                        className="bg-gray-800 text-gray-100 border-gray-700 px-3 py-1.5 font-normal flex items-center gap-2"
+                      <span
+                        data-testid="skill-chip"
+                        className="flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#25282e,#17191d)] px-3 py-1.5 text-xs text-foreground"
                       >
                         {skill.icon}
                         {skill.name}
-                      </Badge>
+                      </span>
                     </motion.div>
                   ))}
                 </motion.div>
