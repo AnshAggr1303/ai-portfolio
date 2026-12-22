@@ -7,6 +7,8 @@ icon: waves
 stack: [Python, FastAPI, PostgreSQL, PostGIS, LangChain, ChromaDB, Groq, Streamlit, Plotly]
 year: "2026"
 repo: https://github.com/AnshAggr1303/FloatChat
+notes:
+  - "Router: complex spatial queries are handled by MCP tool orchestration"
 media:
   poster: /floatchat-main.png
   images:
