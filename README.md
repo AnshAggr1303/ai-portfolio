@@ -16,9 +16,7 @@ so you can [make it your own](docs/make-your-own.md) without touching a componen
 
 ![Chat view: project cards with All, AI, Data and SaaS filters](docs/screenshots/app-projects.png)
 
-| Contact | Resume |
-| --- | --- |
-| ![Contact card](docs/screenshots/cards-contact-1280.png) | ![Resume card](docs/screenshots/cards-resume-1280.png) |
+![Chat view: profile card with photo, bio and tags](docs/screenshots/app-profile.png)
 
 ## Features
 
@@ -120,7 +118,7 @@ flowchart TD
   rotation --> gemini[("Gemini API")]
 ```
 
-The landing page also draws `/icon`, `/apple-icon` and `/opengraph-image` from your logo.
+The site also serves `/icon`, `/apple-icon` and `/opengraph-image`, drawn from your logo.
 
 ### Key rotation
 

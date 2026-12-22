@@ -111,7 +111,8 @@ write it down.
 Everything here is in `portfolio.config.ts`.
 
 **Logo.** Replace `public/me/logo.svg`, or point `logo.light` and `logo.dark` at your own files. The
-site is dark, so `dark` is the one you see. The favicon and link preview are drawn from it.
+pages and the link preview use `dark`. The favicon and Apple touch icon use `light` on a white tile,
+so it has to show up on white.
 
 **Theme preset.** Pick the accent colour:
 
@@ -149,10 +150,12 @@ Setup does not delete them, so remove them before you publish:
 rm -r assets public/brand
 rm public/profile.webp public/kedarnath.webp public/ansh-logo.webp public/Ansh_Agrawal_CV_P*
 rm public/{aarogya-ai,datai,exam-guard,floatchat,mujeats,reconai,smart-inventory,study-buddy}-*.webp
+rm docs/screenshots/{app,cards,landing}-*
 ```
 
-Leave the `public/placeholder*` files: a test uses them. The `app-*` and `cards-*` pictures in
-`docs/screenshots/` show the original demo, so replace them if you keep its README.
+Leave the `public/placeholder*` files: a test uses them. The last command removes the screenshots of
+the original demo, including `landing-1280.png` and `landing-375.png`, which show the drawn logo.
+The `README.md` displays some of them, so replace it with your own.
 
 Check that it builds, then commit and push:
 
