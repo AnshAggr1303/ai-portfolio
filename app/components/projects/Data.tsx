@@ -131,7 +131,7 @@ const ProjectContent = ({ project }: { project: ProjectProps }) => {
                     className={`${getObjectFit()} transition-transform hover:scale-105 ${
                       image.aspectRatio === "auto" ? "w-full h-auto" : ""
                     }`}
-                    sizes={projectData.isMobile ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" : "100vw"}
+                    sizes={projectData.isMobile ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" : "(max-width: 1024px) 100vw, 912px"}
                   />
                 </div>
               )

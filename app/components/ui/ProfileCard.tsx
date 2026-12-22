@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import type React from "react"
 import { useState } from "react"
 import { content } from "../../../generated/content"
@@ -18,8 +19,6 @@ export interface ProfileCardProps {
 const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, company, bio, tags, profileImage }) => {
   const [imageError, setImageError] = useState(false)
 
-  const fallbackSrc = "/profile.png"
-
   return (
     <div className="mx-auto w-full max-w-5xl py-4 font-inter">
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
@@ -27,26 +26,21 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, c
         <div className="relative mx-auto aspect-square w-full max-w-sm">
           <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-lg bg-white">
             <div
-              className="h-full w-full"
+              className="relative h-full w-full"
               style={{
                 opacity: 0,
                 animation: "scaleIn 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards",
               }}
             >
-              {!imageError ? (
-                <img
-                  src={profileImage || "/profile.png"}
-                  alt={name}
-                  className="h-full w-full object-cover object-center"
-                  onError={() => setImageError(true)}
-                />
-              ) : (
-                <img
-                  src={fallbackSrc || "/placeholder.svg"}
-                  alt={name}
-                  className="h-full w-full object-cover object-center"
-                />
-              )}
+              <Image
+                src={imageError || !profileImage ? "/placeholder.svg" : profileImage}
+                alt={name}
+                fill
+                sizes="(max-width: 767px) 100vw, 384px"
+                priority
+                className="object-cover object-center"
+                onError={() => setImageError(true)}
+              />
             </div>
           </div>
         </div>

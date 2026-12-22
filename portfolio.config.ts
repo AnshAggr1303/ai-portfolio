@@ -29,7 +29,7 @@ const config: PortfolioConfig = {
     // The current light landing page still uses this remote picture
     light:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/vecteezy_avengers-logo-vector-avengers-icon-free-vector_19136349.jpg-jQ2Z7mP0WosUinWFiVSbqQ00PCOhHH.jpeg",
-    dark: "/brand/logo-white.png",
+    dark: "/brand/logo-white.webp",
   },
   sections: {
     profile: true,

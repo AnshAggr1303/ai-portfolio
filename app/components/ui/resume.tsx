@@ -1,6 +1,7 @@
 "use client"
 import { motion } from "framer-motion"
 import { Download } from "lucide-react"
+import Image from "next/image"
 import { content } from "../../../generated/content"
 
 export function Resume() {
@@ -37,11 +38,14 @@ export function Resume() {
         whileHover={{ scale: 1.01 }}
       >
         {/* Preview Image */}
-        <div className="aspect-[3/4] w-full overflow-hidden rounded-t-xl">
-          <img
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-xl">
+          <Image
             src={resumeDetails.previewImageSrc || "/placeholder.svg"}
             alt="Resume Preview"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 100vw, 736px"
+            priority
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
 

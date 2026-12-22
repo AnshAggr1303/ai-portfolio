@@ -7,7 +7,7 @@ age: 21
 location: Gurgaon, Haryana, IN
 email: anshagrawal148@gmail.com
 handle: "@_anshhagrawal_"
-photo: /profile.png
+photo: /profile.webp
 tags: [AI, developer, SaaS builder, GGN]
 
 # Order here is the order on the contact card
@@ -21,7 +21,7 @@ resume:
   fileType: PDF
   lastUpdated: Oct 2026
   fileSize: 0.8 MB
-  preview: /Ansh_Agrawal_CV_P-1.png
+  preview: /Ansh_Agrawal_CV_P-1.webp
   file: /Ansh_Agrawal_CV_P.pdf
 
 # The internship / availability card

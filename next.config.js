@@ -42,7 +42,8 @@ const nextConfig = {
   },
   images: {
     remotePatterns: [{ protocol: "https", hostname: IMAGE_HOST }],
-    unoptimized: true,
+    // Visitors get a file sized for their screen, as AVIF or WebP when the browser accepts it
+    formats: ["image/avif", "image/webp"],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]

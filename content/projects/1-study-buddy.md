@@ -8,12 +8,12 @@ stack: [Next.js, Gemini 2.0/2.5, Supabase, VAD, LangGraph, Ngrok, REST APIs, Web
 year: "2025"
 repo: https://github.com/AnshAggr1303/Agentic-Chatbot-System
 media:
-  poster: /study-buddy-main.png
+  poster: /study-buddy-main.webp
   images:
-    - { src: /study-buddy-1.png, alt: Study Buddy Welcome Interface }
-    - { src: /study-buddy-2.png, alt: Study Buddy Voice Features }
-    - { src: /study-buddy-3.png, alt: Study Buddy Dashboard }
-    - { src: /study-buddy-4.png, alt: Study Buddy Advanced Features }
-    - { src: /study-buddy-5.png, alt: Study Buddy Backpropagation Explanation, aspectRatio: square }
+    - { src: /study-buddy-1.webp, alt: Study Buddy Welcome Interface }
+    - { src: /study-buddy-2.webp, alt: Study Buddy Voice Features }
+    - { src: /study-buddy-3.webp, alt: Study Buddy Dashboard }
+    - { src: /study-buddy-4.webp, alt: Study Buddy Advanced Features }
+    - { src: /study-buddy-5.webp, alt: Study Buddy Backpropagation Explanation, aspectRatio: square }
 ---
 A real-time voice assistant for academic support with contextual memory, agentic behavior, and web search. Built using Gemini 2.0/2.5, Supabase, and LangGraph.

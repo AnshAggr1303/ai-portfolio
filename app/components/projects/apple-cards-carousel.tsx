@@ -263,7 +263,15 @@ export const Card = ({
             {card.title}
           </motion.p>
         </div>
-        <BlurImage src={card.src} alt={card.title} fill className="absolute inset-0 z-10 object-cover" />
+        {/* The first cards are on screen as soon as the carousel appears */}
+        <BlurImage
+          src={card.src}
+          alt={card.title}
+          fill
+          sizes="224px"
+          priority={index < 3}
+          className="absolute inset-0 z-10 object-cover"
+        />
       </motion.button>
     </>
   )
@@ -278,9 +286,7 @@ export const BlurImage = ({ height, width, src, className, alt, ...rest }: Image
       src={src || "/placeholder.svg"}
       width={width}
       height={height}
-      loading="lazy"
       decoding="async"
-      blurDataURL={typeof src === "string" ? src : undefined}
       alt={alt ? alt : "Background of a beautiful view"}
       {...rest}
     />
