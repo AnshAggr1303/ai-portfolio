@@ -149,20 +149,58 @@ test("asking for projects again and again leaves no card blank", async ({ page }
     await expect(rows).toHaveCount(asked + 1)
   }
   await expect(replies).toHaveCount(sets)
-  await expect(glassCards(page)).toHaveCount(sets * content.projects.length)
+
+  // Only the newest reply is glass, so the page total does not grow with the chat
+  const projectReplies = page.getByTestId("projects-reply")
+  const latest = projectReplies.last()
+  const total = content.projects.length
+  await expect(projectReplies).toHaveCount(sets)
+  await expect(glassCards(page)).toHaveCount(total)
+  await expect(latest.locator(".tactile-credit-card")).toHaveCount(total)
+  await expect(rows.locator("[data-glass=webgl]")).toHaveCount(1)
+  await expect(latest.locator("[data-glass=webgl]")).toHaveCount(1)
+
+  for (let reply = 0; reply < sets - 1; reply++) {
+    const earlier = projectReplies.nth(reply)
+    await expect(earlier.locator("canvas")).toHaveCount(0)
+    await expect(cards(page).locator("[data-glass=fallback]")).toHaveCount((sets - 1) * total)
+    for (const [index, project] of content.projects.entries()) {
+      const face = earlier.getByRole("button", { name: `Open ${project.title}` }).locator("[data-glass=fallback]")
+      await face.scrollIntoViewIfNeeded()
+      for (const text of [project.title, project.year]) {
+        await expect(face.getByText(text, { exact: true }), `reply ${reply}, card ${index}`).toBeVisible()
+      }
+    }
+  }
 
   // Each card paints the shared context's output onto its own 2D canvas
-  for (const card of await glassCards(page).all()) {
+  for (let index = 0; index < total; index++) {
+    const card = latest.locator(".tactile-credit-card").nth(index)
     await card.scrollIntoViewIfNeeded()
     await expect
-      .poll(() =>
-        card.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
-          const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height)
-          return data.some((value, i) => i % 4 === 3 && value > 0)
-        }),
+      .poll(
+        // Looked up in the page, so a missing canvas fails with the message below and not a test timeout
+        () =>
+          card.evaluate((el) => {
+            const canvas = el.querySelector("canvas")
+            if (!canvas || !canvas.width || !canvas.height) return false
+            const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height)
+            return data.some((value, i) => i % 4 === 3 && value > 0)
+          }),
+        { message: `card ${index} of the latest reply never painted`, timeout: 15_000 },
       )
       .toBe(true)
   }
+
+  // An earlier reply still filters and opens
+  const first = projectReplies.first()
+  await first.getByRole("button", { name: "AI", exact: true }).click()
+  const ai = content.projects.filter((p) => p.category === "ai")
+  await expect(first.getByRole("button", { name: /^Open / })).toHaveCount(ai.length)
+  await first.getByRole("button", { name: "All", exact: true }).click()
+  await first.getByRole("button", { name: `Open ${content.projects[0].title}` }).click()
+  await expect(page.getByRole("dialog", { name: content.projects[0].title })).toBeVisible()
+
   // The support probe and the library's shared renderer, however many cards there are
   const used = await page.evaluate(() => (window as unknown as { webgl2Canvases: Set<unknown> }).webgl2Canvases.size)
   expect(used).toBeLessThanOrEqual(2)

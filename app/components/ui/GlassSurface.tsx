@@ -55,13 +55,16 @@ export const useCanUseGlass = () => useSyncExternalStore(subscribe, canUseGlass,
 type GlassSurfaceProps = HTMLAttributes<HTMLDivElement> & {
   // Limited to the spec radii above bevelWidth, which the glass shader needs
   radius?: 12 | 16 | 24 | 28 | 32
+  // false keeps the CSS surface even where WebGL works
+  glass?: boolean
 }
 
 // A card with a glass hull behind its content, so buttons and links inside stay clickable.
-export function GlassSurface({ radius = 24, className, style, children, ...props }: GlassSurfaceProps) {
+export function GlassSurface({ radius = 24, glass: wanted = true, className, style, children, ...props }: GlassSurfaceProps) {
   const cardRef = useRef<HTMLDivElement>(null)
   const layerRef = useRef<HTMLDivElement>(null)
-  const glass = useCanUseGlass()
+  const supported = useCanUseGlass()
+  const glass = wanted && supported
 
   // The hull is behind the content and never sees the pointer itself, so pass the card's events on
   useEffect(() => {

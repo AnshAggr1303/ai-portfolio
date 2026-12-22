@@ -29,7 +29,8 @@ const ARROWS = [
   { label: "Scroll right", step: SCROLL_STEP, Icon: ArrowRight },
 ]
 
-export default function AllProjects() {
+// glass is off for replies further up the chat, which then use the CSS cards
+export default function AllProjects({ glass = true }: { glass?: boolean }) {
   const [filter, setFilter] = useState<Filter>("all")
   const [open, setOpen] = useState<Project | null>(null)
   const [canScroll, setCanScroll] = useState([false, false])
@@ -54,10 +55,10 @@ export default function AllProjects() {
   }, [filter, checkScroll])
 
   return (
-    <div className="w-full pt-8">
+    <div data-testid="projects-reply" className="w-full pt-8">
       <h2 className="project-heading text-xl font-bold md:text-3xl">My Projects</h2>
 
-      <GlassSurface radius={24} role="group" aria-label="Filter projects" className="mt-4 inline-flex gap-1 p-1">
+      <GlassSurface glass={glass} radius={24} role="group" aria-label="Filter projects" className="mt-4 inline-flex gap-1 p-1">
         {FILTERS.map(({ value, label }) => (
           <button
             key={value}
@@ -78,7 +79,7 @@ export default function AllProjects() {
       <div ref={rowRef} onScroll={checkScroll} className="overflow-x-auto px-2 py-5 [scrollbar-width:none]">
         <div className="mx-auto flex w-max gap-[18px]">
           {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} onOpen={() => setOpen(project)} />
+            <ProjectCard key={project.slug} project={project} glass={glass} onOpen={() => setOpen(project)} />
           ))}
         </div>
         {projects.length === 0 && <p className="text-sm text-muted-foreground">No projects here yet.</p>}

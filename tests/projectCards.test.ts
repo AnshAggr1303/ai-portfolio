@@ -5,7 +5,20 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { filterProjects, FILTERS } from "../app/components/projects/AllProjects"
 import { CARD_PROPS, ProjectCard } from "../app/components/projects/ProjectCard"
+import { latestProjectsId } from "../app/lib/latestProjects"
 import { content } from "../generated/content"
+
+test("only the newest projects reply is picked for glass", () => {
+  assert.equal(latestProjectsId([]), undefined)
+  assert.equal(latestProjectsId([{ id: "a", type: "skills" }]), undefined)
+  const messages = [
+    { id: "a", type: "projects" as const },
+    { id: "b", type: "projects" as const },
+    { id: "c", type: "skills" as const },
+  ]
+  // A later reply of another kind does not take the glass away
+  assert.equal(latestProjectsId(messages), "b")
+})
 
 test("card props are the ones in the design spec", () => {
   const spec = readFileSync("docs/design-spec.md", "utf8")

@@ -62,8 +62,11 @@ function Face({ project }: { project: Project }) {
   )
 }
 
-export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const glass = useCanUseGlass()
+type ProjectCardProps = { project: Project; onOpen: () => void; glass?: boolean }
+
+export function ProjectCard({ project, onOpen, glass: wanted = true }: ProjectCardProps) {
+  const supported = useCanUseGlass()
+  const glass = wanted && supported
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== "Enter" && event.key !== " ") return
