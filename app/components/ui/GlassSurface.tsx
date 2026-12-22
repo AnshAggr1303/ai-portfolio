@@ -49,6 +49,9 @@ function subscribe(onChange: () => void) {
 
 const canUseGlass = () => !window.matchMedia(REDUCED_MOTION).matches && hasWebGL2()
 
+// The server cannot know either answer, so it renders the CSS fallback
+export const useCanUseGlass = () => useSyncExternalStore(subscribe, canUseGlass, () => false)
+
 type GlassSurfaceProps = HTMLAttributes<HTMLDivElement> & {
   // Limited to the spec radii above bevelWidth, which the glass shader needs
   radius?: 12 | 16 | 24 | 28 | 32
@@ -58,8 +61,7 @@ type GlassSurfaceProps = HTMLAttributes<HTMLDivElement> & {
 export function GlassSurface({ radius = 24, className, style, children, ...props }: GlassSurfaceProps) {
   const cardRef = useRef<HTMLDivElement>(null)
   const layerRef = useRef<HTMLDivElement>(null)
-  // The server cannot know either answer, so it renders the CSS fallback
-  const glass = useSyncExternalStore(subscribe, canUseGlass, () => false)
+  const glass = useCanUseGlass()
 
   // The hull is behind the content and never sees the pointer itself, so pass the card's events on
   useEffect(() => {
