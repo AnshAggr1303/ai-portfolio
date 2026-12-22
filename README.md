@@ -58,8 +58,8 @@ npm run setup   # asks your name, role, links and key; replaces content/ with a 
 npm run dev     # http://localhost:3000
 ```
 
-`npm run setup` asks before it replaces anything. To run the demo as it is, skip it and put your key
-in `.env.local` yourself.
+`npm run setup` asks before it replaces anything. To run the demo as it is, skip it, run
+`cp .env.example .env.local` and put your key in `.env.local`.
 
 The full walk-through is in [docs/make-your-own.md](docs/make-your-own.md).
 

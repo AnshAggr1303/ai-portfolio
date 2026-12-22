@@ -37,6 +37,9 @@ Setup asks for your name, role, email, links and key. It asks before replacing a
 - points the logo in `portfolio.config.ts` at `public/me/logo.svg`
 - writes your key to `.env.local`, which git ignores
 
+To set the key by hand instead, run `cp .env.example .env.local` and fill it in. The example file
+explains each variable.
+
 Open http://localhost:3000.
 
 ![Landing page after setup, showing the new first name and the sample logo](screenshots/guide-landing.png)
