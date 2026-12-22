@@ -100,7 +100,7 @@ const Skills = () => {
     >
       <Card className="w-full border-none px-0 pb-12 shadow-none bg-transparent">
         <CardHeader className="px-0 pb-1">
-          <CardTitle className="text-black px-0 text-4xl font-bold">Skills & Expertise</CardTitle>
+          <CardTitle className="text-foreground px-0 text-4xl font-bold">Skills & Expertise</CardTitle>
         </CardHeader>
 
         <CardContent className="px-0">

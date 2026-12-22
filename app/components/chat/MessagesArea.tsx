@@ -154,12 +154,12 @@ export default function MessagesArea({ messages, isLoading, messagesEndRef, onSe
     <div className="flex-1 overflow-y-auto">
       <div className="max-w-3xl mx-auto px-4 py-6 pt-20">
         {messages.length === 0 && (
-          <motion.div className="text-center text-gray-600 mt-20" {...MOTION_CONFIG}>
-            <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <MessageCircle className="w-8 h-8 text-gray-600" />
+          <motion.div className="text-center text-muted-foreground mt-20" {...MOTION_CONFIG}>
+            <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <MessageCircle className="w-8 h-8 text-muted-foreground" />
             </div>
-            <p className="text-xl font-semibold text-gray-700 mb-2">Start a conversation!</p>
-            <p className="text-sm text-gray-500">Ask me about projects, skills, or anything else.</p>
+            <p className="text-xl font-semibold text-foreground mb-2">Start a conversation!</p>
+            <p className="text-sm text-muted-foreground">Ask me about projects, skills, or anything else.</p>
           </motion.div>
         )}
 
