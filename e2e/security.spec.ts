@@ -37,7 +37,7 @@ test("an unlisted host is blocked", async ({ page }) => {
   await expect.poll(() => violations).toContain("img-src https://example.com/x.png")
 })
 
-test("the external logo loads", async ({ page }) => {
+test("the landing logo loads", async ({ page }) => {
   await page.goto("/")
   await expect.poll(() => page.getByAltText("Ansh Logo").evaluate(loaded)).toBe(true)
 })

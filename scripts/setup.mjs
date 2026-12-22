@@ -41,8 +41,7 @@ function siteConfigText(source, { name, role }) {
   const set = (text, field, value) =>
     text.replace(new RegExp(`(\\b${field}:\\s*)"(?:[^"\\\\]|\\\\.)*"`), (_, label) => label + JSON.stringify(value))
 
-  let text = source.replace(/^\s*\/\/ The current light landing page.*\n/m, "")
-  text = set(text, "siteTitle", `${name} - AI Portfolio`)
+  let text = set(source, "siteTitle", `${name} - AI Portfolio`)
   text = set(text, "siteDescription", `${name}, ${role}`)
   text = set(text, "light", "/me/logo.svg")
   return set(text, "dark", "/me/logo.svg")
