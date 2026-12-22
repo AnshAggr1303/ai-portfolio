@@ -1,0 +1,11 @@
+{
+  "issue": 55,
+  "lockedAt": "2026-12-22T20:06:39.736Z",
+  "files": {
+    "e2e/eval-55-edge.spec.ts": "5fc2afc76646a8dbf7cb5f8f11a8763a6abe4fc25d4e9736b2f1cbcff7d9a3e0",
+    "e2e/eval-55.spec.ts": "f22c818bf2fa82eed1f351d0985f7f43f6154d1a2a9ad842aea8e8a92d3cfaaf",
+    "evals/55/spec.md": "4285cca5753b4809cdabc5302913d894f3a20e591276cac8ee19e4b1140b4c32",
+    "tests/eval-55-correctness.test.ts": "cd27824cafd6223dae952004cb0a14383b8fefe796216ae484f290b1c786e1b8",
+    "tests/eval-55-edge.test.ts": "770ffcd899eb223ab32c14a2620771f9e249be38db40b9fa21b0e6e247e419b6"
+  }
+}

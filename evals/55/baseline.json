@@ -1,0 +1,19 @@
+{
+  "issue": 55,
+  "base": "863d36e",
+  "correctness": {
+    "pass": [],
+    "fail": ["eval-55-correctness.test.ts: all 10 tests (.env.example, the C3 test and the documented command do not exist yet)"]
+  },
+  "edge": {
+    "pass": [],
+    "fail": [
+      "eval-55-edge.test.ts: all 28 tests",
+      "eval-55-edge.spec.ts: all 5 browser tests (first fails reading .env.example, the rest do not run)"
+    ]
+  },
+  "e2e": {
+    "pass": [],
+    "fail": ["eval-55.spec.ts: all 7 browser tests"]
+  }
+}
