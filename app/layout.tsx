@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
+import config from "../portfolio.config"
 import { siteMetadata } from "./lib/siteMetadata"
 
 // Inter is a variable font, so every weight in the spec (400 to 800) comes with it
