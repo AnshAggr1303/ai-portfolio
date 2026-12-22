@@ -10,6 +10,24 @@ interface ApiError {
   errorDetails?: Array<{ violations?: Array<{ quotaId?: string }> }>
 }
 
+const MINUTE_MS = 60 * 1000
+
+// The only errors that leave this class. SDK error text can quote the API key, so it is
+// never re-thrown, attached as a cause, or logged.
+export class AllKeysExhaustedError extends Error {
+  constructor() {
+    super('All API keys exhausted')
+    this.name = 'AllKeysExhaustedError'
+  }
+}
+
+export class GeminiRequestError extends Error {
+  constructor() {
+    super('Gemini request failed')
+    this.name = 'GeminiRequestError'
+  }
+}
+
 export class APIKeyManager {
   private apiKeys: APIKey[] = []
   private currentKeyIndex = 0
@@ -46,6 +64,8 @@ export class APIKeyManager {
           dailyExhaustedUntil: 0,       // Fix 3: reset at midnight
           lastUsed: 0,
           requestCount: 0,
+          minuteWindowStart: 0,
+          minuteRequestCount: 0,
           errorCount: 0,
           rateLimitResetTime: 0,
           dailyRequestCount: 0,
@@ -115,49 +135,42 @@ export class APIKeyManager {
       }
     })
 
-    const availableKeys = this.apiKeys.filter(key => {
-      if (key.permanentlyDisabled) return false   // Fix 7: never use permanently disabled keys
-      if (!key.isHealthy) return false
-      if (key.dailyExhausted) return false        // Fix 8: skip daily-exhausted keys
-      if (key.dailyRequestCount >= this.rateLimitConfig.requestsPerDay) return false
-      if (key.rateLimitResetTime > now) return false
-
-      const minuteWindow = 60 * 1000
-      const recentRequests = key.requestCount
-      if (recentRequests >= this.rateLimitConfig.requestsPerMinute) {
-        if (now - key.lastUsed < minuteWindow) return false
+    // Rotate over the full list: indexing a filtered one skips keys whenever it shrinks
+    for (let offset = 0; offset < this.apiKeys.length; offset++) {
+      const index = (this.currentKeyIndex + offset) % this.apiKeys.length
+      if (this.isAvailable(this.apiKeys[index], now)) {
+        this.currentKeyIndex = (index + 1) % this.apiKeys.length
+        return this.apiKeys[index]
       }
-
-      return true
-    })
-
-    if (availableKeys.length === 0) {
-      console.warn('No available keys, checking for keys past cooldown...')
-      const waitingKeys = this.apiKeys
-        .filter(key => key.isHealthy && !key.permanentlyDisabled && !key.dailyExhausted)
-        .sort((a, b) => a.lastUsed - b.lastUsed)
-
-      return waitingKeys[0] || null
     }
 
-    const keyIndex = this.currentKeyIndex % availableKeys.length
-    this.currentKeyIndex = (this.currentKeyIndex + 1) % availableKeys.length
+    // Never fall back to a cooling key: calling it again only extends the rate limit
+    return null
+  }
 
-    return availableKeys[keyIndex]
+  private isAvailable(key: APIKey, now: number): boolean {
+    if (key.permanentlyDisabled) return false   // Fix 7: never use permanently disabled keys
+    if (!key.isHealthy) return false
+    if (key.dailyExhausted) return false        // Fix 8: skip daily-exhausted keys
+    if (key.dailyRequestCount >= this.rateLimitConfig.requestsPerDay) return false
+    if (key.rateLimitResetTime > now) return false
+
+    const windowOpen = now - key.minuteWindowStart < MINUTE_MS
+    return !windowOpen || key.minuteRequestCount < this.rateLimitConfig.requestsPerMinute
   }
 
   async executeWithRetry<T>(
     operation: (genAI: GoogleGenerativeAI) => Promise<T>,
     maxRetries = 3
   ): Promise<T> {
-    let lastError: Error | null = null
+    // Quota and auth failures only move on to the next key; maxRetries limits the other
+    // failures, so a bad request isn't replayed against every key.
+    let failures = 0
 
-    for (let attempt = 0; attempt < maxRetries; attempt++) {
+    for (let attempt = 0; attempt < this.apiKeys.length + maxRetries; attempt++) {
       const key = this.getHealthyKey()
-      if (!key) {
-        await this.waitForAvailableKey()
-        continue
-      }
+      // Fail fast: a serverless request can't outwait a cooldown
+      if (!key) throw new AllKeysExhaustedError()
 
       try {
         const genAI = new GoogleGenerativeAI(key.key)
@@ -167,11 +180,10 @@ export class APIKeyManager {
 
       } catch (caught: unknown) {
         const error = caught as ApiError
-        lastError = caught instanceof Error ? caught : new Error(String(error?.message))
-        console.error(`API call failed with key ${key.id}:`, error.message)
+        console.error(`API call failed with key ${key.id} (status ${error?.status ?? 'unknown'})`)
         this.updateKeyStats(key, false)
 
-        if (error.status === 429) {
+        if (error?.status === 429) {
           if (this.isDailyQuotaExhausted(error)) {
             // Fix 9: Mark as daily-exhausted, not just a short cooldown
             key.dailyExhausted = true
@@ -183,18 +195,21 @@ export class APIKeyManager {
             key.rateLimitResetTime = Date.now() + this.rateLimitConfig.cooldownTime
             console.log(`Key ${key.id} rate limited, cooling down`)
           }
-        } else if (error.status === 403 || error.status === 401) {
+        } else if (error?.status === 403 || error?.status === 401) {
           // Fix 10: Permanently disable leaked/invalid keys, never health-check again
           key.isHealthy = false
           key.permanentlyDisabled = true
           console.error(`Key ${key.id} permanently disabled due to auth error (${error.status})`)
-        } else if ((error.status ?? 0) >= 500) {
-          console.log(`Server error with key ${key.id}, will retry`)
+        } else if (++failures >= maxRetries) {
+          break
         }
       }
     }
 
-    throw lastError || new Error('All API keys exhausted')
+    // Report exhaustion if the failures above used up the last usable key
+    const now = Date.now()
+    if (!this.apiKeys.some(key => this.isAvailable(key, now))) throw new AllKeysExhaustedError()
+    throw new GeminiRequestError()
   }
 
   private updateKeyStats(key: APIKey, success: boolean) {
@@ -202,6 +217,11 @@ export class APIKeyManager {
     key.lastUsed = now
     key.requestCount++
     key.dailyRequestCount++
+    if (now - key.minuteWindowStart >= MINUTE_MS) {
+      key.minuteWindowStart = now
+      key.minuteRequestCount = 0
+    }
+    key.minuteRequestCount++
 
     if (!success) {
       key.errorCount++
@@ -214,18 +234,6 @@ export class APIKeyManager {
         }
       }
     }
-  }
-
-  private async waitForAvailableKey(timeout = 30000): Promise<void> {
-    const startTime = Date.now()
-
-    while (Date.now() - startTime < timeout) {
-      const key = this.getHealthyKey()
-      if (key) return
-      await new Promise(resolve => setTimeout(resolve, 1000))
-    }
-
-    throw new Error('Timeout waiting for available API key')
   }
 
   private async performHealthCheck(): Promise<void> {
@@ -255,16 +263,18 @@ export class APIKeyManager {
           key.permanentlyDisabled = true
           console.error(`Key ${key.id} permanently disabled during health check (${error.status})`)
         } else {
-          console.log(`Key ${key.id} still unhealthy:`, error)
+          console.log(`Key ${key.id} still unhealthy (status ${error?.status ?? 'unknown'})`)
         }
       }
     }
   }
 
   private startHealthChecks() {
-    setInterval(() => {
+    const timer = setInterval(() => {
       this.performHealthCheck()
-    }, 5 * 60 * 1000)
+    }, 5 * 60 * 1000) as unknown as { unref?: () => void }
+    // The check alone shouldn't keep a process (or the test runner) alive
+    timer.unref?.()
   }
 
   getKeyStats() {
