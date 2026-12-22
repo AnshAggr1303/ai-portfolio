@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      GEMINI_API_KEY_1: ci-placeholder
+      # No Gemini key on purpose: a fresh deploy of the template must build without one
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4
