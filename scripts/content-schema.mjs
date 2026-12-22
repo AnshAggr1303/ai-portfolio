@@ -60,6 +60,7 @@ export const project = object({
     ),
   }),
   credits: text.optional(),
+  notes: list.optional(),
 })
 
 export const experience = object({
