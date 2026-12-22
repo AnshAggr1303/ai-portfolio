@@ -21,11 +21,11 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, c
   const fallbackSrc = "/profile.png"
 
   return (
-    <div className="mx-auto w-full max-w-5xl py-4 font-inter">
+    <div className="mx-auto w-full max-w-5xl py-4">
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
         {/* Image section */}
         <div className="relative mx-auto aspect-square w-full max-w-sm">
-          <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-lg bg-white">
+          <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-lg bg-card">
             <div
               className="h-full w-full"
               style={{
@@ -60,24 +60,24 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, c
               animation: "fadeInUp 0.6s ease-out forwards",
             }}
           >
-            <h1 className="bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-2xl font-bold text-transparent md:text-3xl tracking-tight leading-tight">
+            <h1 className="text-foreground text-2xl font-bold md:text-3xl tracking-tight leading-tight">
               {name}
             </h1>
             <div className="mt-1 flex flex-col gap-1 md:flex-row md:items-center md:gap-4">
               {age !== undefined && (
                 <>
-                  <p className="text-gray-600 font-medium text-sm">{age} years old</p>
-                  <div className="bg-gray-300 hidden h-1.5 w-1.5 rounded-full md:block" />
+                  <p className="text-muted-foreground font-medium text-sm">{age} years old</p>
+                  <div className="bg-subtle hidden h-1.5 w-1.5 rounded-full md:block" />
                 </>
               )}
-              <p className="text-gray-600 font-medium text-sm">{location}</p>
+              <p className="text-muted-foreground font-medium text-sm">{location}</p>
             </div>
-            <p className="text-gray-800 mt-1 text-base font-semibold">{title}</p>
-            <p className="text-gray-500 text-sm mt-0.5 font-medium">{company}</p>
+            <p className="text-foreground mt-1 text-base font-semibold">{title}</p>
+            <p className="text-muted-foreground text-sm mt-0.5 font-medium">{company}</p>
           </div>
 
           <div
-            className="text-gray-800 mt-3 leading-relaxed font-medium text-sm"
+            className="text-foreground mt-3 leading-relaxed font-medium text-sm"
             style={{
               opacity: 0,
               transform: "translateY(20px)",
@@ -102,7 +102,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, c
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="bg-gray-100 text-gray-700 rounded-full px-2.5 py-1 text-xs font-medium hover:bg-gray-200 transition-colors"
+                className="bg-muted text-foreground rounded-full px-2.5 py-1 text-xs font-medium hover:bg-input transition-colors"
               >
                 {tag}
               </span>
@@ -112,12 +112,6 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, c
       </div>
 
       <style jsx>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        
-        .font-inter {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-        }
-
         @keyframes scaleIn {
           to {
             transform: scale(1);

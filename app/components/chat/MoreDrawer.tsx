@@ -129,7 +129,6 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1, duration: 0.4 }}
                   className="text-3xl font-bold text-gray-900 tracking-tight"
-                  style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif' }}
                 >
                   More Options
                 </motion.h2>
@@ -138,7 +137,6 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.4 }}
                   className="text-base text-gray-500 mt-1 font-medium"
-                  style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif' }}
                 >
                   Choose what you&apos;d like to explore
                 </motion.p>
@@ -169,7 +167,6 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                           </div>
                           <h3 
                             className="text-xl font-semibold text-gray-900 tracking-tight"
-                            style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif' }}
                           >
                             {categoryGroup.category}
                           </h3>
@@ -215,7 +212,6 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                                         ? "text-white"
                                         : "text-gray-900 group-hover:text-gray-900"
                                     }`}
-                                    style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif' }}
                                   >
                                     {item.label}
                                   </span>
@@ -246,7 +242,6 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
               >
                 <p 
                   className="text-xs text-gray-500 text-center font-medium"
-                  style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif' }}
                 >
                   Drag down or tap outside to close
                 </p>

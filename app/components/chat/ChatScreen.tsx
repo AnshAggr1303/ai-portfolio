@@ -35,15 +35,12 @@ export default function ChatScreen({
   onBack,
 }: ChatScreenProps) {
   return (
-    <div className="flex flex-col h-screen bg-gray-50 relative">
+    <div className="flex flex-col h-screen relative">
       {/* Apple-style Back Button */}
       {onBack && (
         <motion.button
           onClick={onBack}
-          className="fixed top-6 left-6 z-50 w-9 h-9 bg-gray-50 rounded-full flex items-center justify-center transition-all duration-200 hover:bg-gray-100 active:bg-gray-200"
-          style={{ 
-            fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif'
-          }}
+          className="fixed top-6 left-6 z-50 w-9 h-9 bg-muted rounded-full flex items-center justify-center transition-all duration-200 hover:bg-input"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ 
@@ -52,7 +49,7 @@ export default function ChatScreen({
           }}
           whileTap={{ scale: 0.96 }}
         >
-          <ArrowLeft className="h-5 w-5 text-gray-700" strokeWidth={2.5} />
+          <ArrowLeft className="h-5 w-5 text-foreground" strokeWidth={2.5} />
         </motion.button>
       )}
 

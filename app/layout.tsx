@@ -1,10 +1,12 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Inter, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import config from "../portfolio.config"
 
-const inter = Inter({ subsets: ["latin"] })
+// Inter is a variable font, so every weight in the spec (400 to 800) comes with it
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: "500", variable: "--font-jetbrains-mono" })
 
 export const metadata: Metadata = {
   title: config.siteTitle,
@@ -18,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className={`dark ${inter.variable} ${jetBrainsMono.variable}`}>
+      <body className="font-sans">{children}</body>
     </html>
   )
 }

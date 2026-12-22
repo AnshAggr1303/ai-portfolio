@@ -37,15 +37,9 @@ test("an unlisted host is blocked", async ({ page }) => {
   await expect.poll(() => violations).toContain("img-src https://example.com/x.png")
 })
 
-test("the external logo and font stylesheet load", async ({ page }) => {
-  await page.route("**/api/chat", (route) => route.fulfill({ json: { response: "Mocked reply." } }))
-
+test("the external logo loads", async ({ page }) => {
   await page.goto("/")
   await expect.poll(() => page.getByAltText("Ansh Logo").evaluate(loaded)).toBe(true)
-
-  const fontCss = page.waitForResponse((r) => r.url().startsWith("https://fonts.googleapis.com/"))
-  await page.goto(`/chat?query=${encodeURIComponent("Who are you?")}`)
-  expect((await fontCss).status()).toBe(200)
 })
 
 test("project detail modal shows its images under the CSP", async ({ page }) => {

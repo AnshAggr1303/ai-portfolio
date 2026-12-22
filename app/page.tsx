@@ -126,7 +126,7 @@ export default function Home() {
         {config.sections.internship && <motion.button
           onClick={() => goToChat("Are you looking for an internship?")}
           disabled={isNavigating}
-          className="relative flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-black shadow-md transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
+          className="relative flex cursor-pointer items-center gap-2 rounded-full border border-border bg-input px-4 py-1.5 text-sm font-medium text-foreground shadow-md transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
           whileHover={!isNavigating ? { scale: 1.05 } : {}}
           whileTap={!isNavigating ? { scale: 0.95 } : {}}
         >
@@ -188,7 +188,7 @@ export default function Home() {
           }}
           className="relative w-full max-w-lg"
         >
-          <div className="mx-auto flex items-center rounded-full border border-neutral-200 bg-white py-2.5 pr-2 pl-6 shadow-sm transition-all hover:border-neutral-300">
+          <div className="mx-auto flex items-center rounded-full border border-border bg-input py-2.5 pr-2 pl-6 shadow-sm transition-all hover:border-input">
             <input
               ref={inputRef}
               type="text"
@@ -197,13 +197,13 @@ export default function Home() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask me anything…"
               disabled={isNavigating}
-              className="w-full border-none bg-transparent text-base text-black placeholder:text-gray-500 focus:outline-none disabled:opacity-50"
+              className="w-full border-none bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={!input.trim() || isNavigating}
               aria-label="Submit question"
-              className="flex items-center justify-center rounded-full bg-[#0171E3] p-2.5 text-white transition-colors hover:bg-blue-600 disabled:opacity-70 dark:bg-blue-600 dark:hover:bg-blue-700"
+              className="flex items-center justify-center rounded-full bg-primary p-2.5 text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-70"
             >
               {isNavigating && loadingQuery === input.trim() ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
@@ -222,9 +222,9 @@ export default function Home() {
               onClick={() => goToChat(questions[key])}
               disabled={isNavigating}
               variant="outline"
-              className="border-border hover:bg-border/30 aspect-square w-full cursor-pointer rounded-2xl border bg-white/30 py-8 shadow-none backdrop-blur-lg active:scale-95 md:p-10 disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden"
+              className="border-border hover:bg-muted aspect-square w-full cursor-pointer rounded-2xl border bg-muted py-8 shadow-none backdrop-blur-lg active:scale-95 md:p-10 disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden"
             >
-              <div className="flex h-full flex-col items-center justify-center gap-1 text-gray-700">
+              <div className="flex h-full flex-col items-center justify-center gap-1 text-foreground">
                 {isNavigating && loadingQuery === questions[key] ? (
                   <>
                     <Loader2 size={22} className="animate-spin" color={color} />

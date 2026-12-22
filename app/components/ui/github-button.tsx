@@ -31,7 +31,7 @@ export function GithubButton({
         onClick={handleClick}
         variant="outline"
         size={size}
-        className="flex items-center gap-2 bg-white/30 backdrop-blur-lg border border-gray-200/50 hover:bg-white/60 transition-all duration-300"
+        className="flex items-center gap-2 backdrop-blur-lg border border-border hover:bg-muted transition-all duration-300"
       >
         <Github className="w-4 h-4" />
         <span className="font-medium">{label}</span>

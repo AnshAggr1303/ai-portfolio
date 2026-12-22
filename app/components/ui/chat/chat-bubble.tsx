@@ -61,8 +61,8 @@ ChatBubble.displayName = "ChatBubble"
 const chatBubbleMessageVariants = cva("", {
   variants: {
     variant: {
-      received: "text-gray-900 bg-transparent rounded-lg py-2",
-      sent: "p-2 px-5 bg-[#007AFF] text-white rounded-3xl",
+      received: "text-foreground bg-transparent rounded-lg py-2",
+      sent: "p-2 px-5 bg-primary text-primary-foreground rounded-3xl",
     },
     layout: {
       default: "",
