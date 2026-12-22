@@ -29,6 +29,13 @@ function setup(t: TestContext) {
   return { cursor: createFluidCursor(ctx), hues, frames }
 }
 
+// Returns how many frames ran before the loop stopped asking for more
+function runUntilAsleep(frames: FrameRequestCallback[], frameMs: number) {
+  let ran = 0
+  while (frames.length && ran < 1000) frames.shift()!(1000 + ran++ * frameMs)
+  return ran
+}
+
 test("nothing runs until the pointer moves, and the loop sleeps once the trail has faded", (t) => {
   const { cursor, frames } = setup(t)
   assert.equal(frames.length, 0)
@@ -36,16 +43,20 @@ test("nothing runs until the pointer moves, and the loop sleeps once the trail h
   cursor.splat(0, 0, 100, 100, 0)
   assert.equal(frames.length, 1)
 
-  let ran = 0
-  while (frames.length && ran < 1000) {
-    frames.shift()!(0)
-    ran++
-  }
-  // life drops by 0.014 a frame: about 1.2 s at 60 fps
-  assert.equal(ran, 72)
+  // life drops by 0.014 per 60th of a second
+  assert.equal(runUntilAsleep(frames, 1000 / 60), 72)
 
   cursor.splat(100, 100, 110, 110, 2000)
   assert.equal(frames.length, 1, "the next movement wakes it up")
+})
+
+test("the trail lasts as long on slow and fast screens as at 60 fps", (t) => {
+  const { cursor, frames } = setup(t)
+  for (const fps of [5, 10, 30, 60, 120, 144]) {
+    cursor.splat(0, 0, 100, 100, 0)
+    const seconds = runUntilAsleep(frames, 1000 / fps) / fps
+    assert.ok(seconds >= 1.1 && seconds <= 1.5, `${fps} fps took ${seconds} s`)
+  }
 })
 
 test("every colour is between teal and violet", (t) => {

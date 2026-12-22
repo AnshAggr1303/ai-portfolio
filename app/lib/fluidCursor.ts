@@ -5,6 +5,7 @@
 export const CURSOR_WIDTH = 1280
 export const CURSOR_HEIGHT = 820
 const MAX_SPLATS = 120
+const FRAME_MS = 1000 / 60
 
 interface Splat {
   x: number
@@ -23,26 +24,35 @@ const clamp = (v: number) => Math.max(-14, Math.min(14, v))
 export function createFluidCursor(ctx: CanvasRenderingContext2D) {
   const parts: Splat[] = []
   let raf = 0
+  let previous: number | null = null
 
-  const paint = () => {
+  const paint = (now: number) => {
+    // The reference's numbers are per 60 Hz frame. Count the frames' worth of time that passed, so
+    // the trail lasts as long on a slow machine or a 120 Hz screen.
+    const steps = previous === null ? 1 : (now - previous) / FRAME_MS
+    previous = now
+    const drag = 0.94 ** steps
+    const travel = (1 - drag) / 0.06 // 1 for one step
+
     ctx.globalCompositeOperation = "destination-out" // fade what is already drawn
-    ctx.fillStyle = "rgba(0,0,0,0.06)"
+    ctx.fillStyle = `rgba(0,0,0,${1 - drag})`
     ctx.fillRect(0, 0, CURSOR_WIDTH, CURSOR_HEIGHT)
     ctx.globalCompositeOperation = "screen" // screen never blows out to white
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i]
-      p.x += p.vx
-      p.y += p.vy
-      p.vx *= 0.94
-      p.vy *= 0.94
-      p.r += 1.1
-      p.life -= 0.014
+      p.x += p.vx * travel
+      p.y += p.vy * travel
+      p.vx *= drag
+      p.vy *= drag
+      p.r += 1.1 * steps
+      p.life -= 0.014 * steps
       if (p.life <= 0) {
         parts.splice(i, 1)
         continue
       }
       const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r)
-      g.addColorStop(0, `hsla(${p.h},90%,58%,${0.17 * p.life})`)
+      // Fainter when frames come faster than 60 Hz, so they don't pile up into a brighter trail
+      g.addColorStop(0, `hsla(${p.h},90%,58%,${0.17 * p.life * Math.min(1, steps)})`)
       g.addColorStop(1, `hsla(${p.h},85%,60%,0)`)
       ctx.fillStyle = g
       ctx.beginPath()
@@ -52,6 +62,7 @@ export function createFluidCursor(ctx: CanvasRenderingContext2D) {
     if (!parts.length) {
       ctx.clearRect(0, 0, CURSOR_WIDTH, CURSOR_HEIGHT)
       raf = 0 // sleep
+      previous = null
       return
     }
     raf = requestAnimationFrame(paint)
@@ -72,6 +83,7 @@ export function createFluidCursor(ctx: CanvasRenderingContext2D) {
     stop() {
       cancelAnimationFrame(raf)
       raf = 0
+      previous = null
       parts.length = 0
     },
   }
