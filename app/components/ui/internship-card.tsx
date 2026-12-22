@@ -66,7 +66,7 @@ const InternshipCard = () => {
         {/* Internship Info */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div className="flex items-start gap-3">
-            <CalendarDays className="mt-1 h-5 w-5 text-blue-500" />
+            <CalendarDays className="mt-1 h-5 w-5 text-link" />
             <div>
               <p className="text-foreground text-sm font-medium">Availability</p>
               <p className="text-muted-foreground text-sm">
@@ -102,7 +102,7 @@ const InternshipCard = () => {
                   <li>
                     <a
                       href={`/chat?query=${encodeURIComponent(availability.skillsQuestion)}`}
-                      className="cursor-pointer text-blue-500 underline hover:text-blue-600 transition-colors"
+                      className="cursor-pointer text-link underline hover:text-link/80 transition-colors"
                     >
                       See more
                     </a>

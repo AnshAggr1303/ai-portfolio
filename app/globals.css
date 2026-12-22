@@ -17,7 +17,10 @@
   --text-secondary: #9da0a6;
   --text-muted: #71757e;
 
+  /* Blue, the default preset. --accent fills bubbles and buttons under white text; --link is
+     lighter so that it reads as text on the dark background. */
   --accent: #0071e3;
+  --link: #3b82f6;
   --available: #4ade80;
   --available-bg: rgba(34, 197, 94, 0.12);
   --destructive: #dc2626;
@@ -28,6 +31,17 @@
   --radius-24: 24px;
   --radius-28: 28px;
   --radius-32: 32px;
+}
+
+/* The other presets; portfolio.config.ts picks one through <html data-accent> */
+:root[data-accent="violet"] {
+  --accent: #7c3aed;
+  --link: #a78bfa;
+}
+
+:root[data-accent="teal"] {
+  --accent: #0f766e;
+  --link: #2dd4bf;
 }
 
 @layer base {

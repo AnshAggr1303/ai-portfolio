@@ -10,11 +10,15 @@ export type SectionName =
   | "internship"
   | "more"
 
+/** The colours behind each name are in app/globals.css */
+export type AccentPreset = "blue" | "violet" | "teal"
+
 export interface PortfolioConfig {
   siteTitle: string
   siteDescription: string
   repoUrl: string
-  accentPreset: "blue"
+  /** Colour of links, your chat bubbles and the main buttons: "blue", "violet" or "teal" */
+  accentPreset: AccentPreset
   logo: { light: string; dark: string }
   /** Set a section to false to hide its buttons and stop the chat showing its card */
   sections: Record<SectionName, boolean>

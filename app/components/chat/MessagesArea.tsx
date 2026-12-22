@@ -102,7 +102,7 @@ const MarkdownComponents = {
   a: ({ href, children }: MdProps) => (
     <a 
       href={href} 
-      className="text-blue-600 dark:text-blue-400 hover:underline" 
+      className="text-link hover:underline"
       target="_blank" 
       rel="noopener noreferrer"
     >

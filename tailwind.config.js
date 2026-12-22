@@ -27,6 +27,7 @@ module.exports = {
         popover: { DEFAULT: token("--surface"), foreground: token("--text-primary") },
         card: { DEFAULT: token("--surface"), foreground: token("--text-primary") },
         subtle: token("--text-muted"),
+        link: token("--link"),
         available: { DEFAULT: token("--available"), bg: token("--available-bg") },
       },
       fontFamily: {
