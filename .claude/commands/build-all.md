@@ -13,7 +13,10 @@ Loop:
    closed. Order by issue number.
 3. Take up to 3 ready issues that do not touch the same area (same page or same files).
    Label each `in-progress` (`gh issue edit <n> --add-label in-progress`).
-4. For each, start a `builder` subagent with: "Implement issue #<n>." Run them in parallel.
+4. For each, first check for an open PR from an earlier run:
+   `gh pr list --base redesign --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("task/<n>-"))'`.
+   If one exists, skip the builder and go straight to step 5 with that PR. Otherwise start a `builder`
+   subagent with: "Implement issue #<n>." Run them in parallel.
 5. When a builder returns a PR:
    a. Wait for CI: `gh pr checks <pr> --watch --fail-fast` (give up after 25 minutes).
    b. Start a `verifier` subagent: "Verify PR #<pr> for issue #<n>."

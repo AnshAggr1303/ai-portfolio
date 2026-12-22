@@ -5,6 +5,7 @@ import type React from "react"
 import { categoryButtons } from "../../constants/quickQuestions"
 import { motion } from "framer-motion"
 import type { Message } from "../../types/chat"
+import { MAX_MESSAGE_CHARS } from "../../lib/chatLimits"
 
 interface ChatInputProps {
   inputValue: string
@@ -126,6 +127,7 @@ export default function ChatInput({
             <div className="flex items-center rounded-full border border-[#E5E5E9] bg-[#ECECF0] py-2 pr-2 pl-6">
               <input
                 type="text"
+                maxLength={MAX_MESSAGE_CHARS}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}

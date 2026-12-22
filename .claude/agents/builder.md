@@ -27,4 +27,8 @@ Rules:
 - Never touch `main`, never force-push, never merge your own PR, never read `.env*`.
 - If the issue needs an account, payment, secret or a design decision not in the spec, stop and
   return "BLOCKED: <the exact question>".
+- To bring your branch up to date with `redesign`, run `git merge origin/redesign` and push normally.
+  Never rebase, never force-push.
+- If your branch `task/<n>-...` already exists with commits (an earlier run), reuse it:
+  `git worktree add ../wt-<n> task/<n>-<slug>` without `-b`, then continue from step 4.
 - If you are given verifier feedback, fix exactly those points on the same branch and push again.
