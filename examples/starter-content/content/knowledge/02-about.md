@@ -1,10 +1,11 @@
 ---
-title: "About Me"
+# Your profile, projects, experience, skills and adventures already reach the chat.
+# Put anything else visitors might ask about in files like this one.
+title: "More About Me"
 type: facts
-embed: false
 ---
 
-## About me
-- Web developer based in Springfield
-- Enjoys open source, hiking and writing about what I learn
-- Replace these lines with facts visitors might ask about: education, goals, availability, hobbies
+## More about {{firstName}}
+- Sample fact: started programming by automating a chore at home
+- Sample fact: currently learning about accessibility testing
+- Sample fact: enjoys open source and writing up what I learn

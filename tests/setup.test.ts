@@ -4,6 +4,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { PassThrough } from "node:stream"
 import { test, type TestContext } from "node:test"
+import { buildChatKnowledge } from "../scripts/build-chat-knowledge.mjs"
 import { loadContent } from "../scripts/load-content.mjs"
 import { envFile, runSetup } from "../scripts/setup.mjs"
 
@@ -36,19 +37,26 @@ async function run(dir: string, answers: string[]) {
 const envSize = (dir: string) => statSync(join(dir, ".env.local")).size
 
 test("the sample content is complete: valid, three projects, every picture present", () => {
-  const { content, knowledge } = loadContent(join(starter, "content"))
+  const { content } = loadContent(join(starter, "content"))
   assert.equal(content.projects.length, 3)
 
   const paths = JSON.stringify(content).match(/\/me\/[\w.-]+/g) ?? []
   assert.ok(paths.length > 0)
   for (const path of paths) assert.ok(existsSync(join(starter, "public-me", path.slice(4))), path)
+})
 
-  // Without a key nothing can be embedded, so an embedded sample document would stop the build
-  assert.deepEqual(knowledge.filter((entry: { embed: boolean }) => entry.embed), [])
+test("the sample chat speaks as the sample persona and knows nothing of the owner", () => {
+  const chat = buildChatKnowledge(loadContent(join(starter, "content")))
+
+  assert.match(chat.systemPrompt, /^You are Jordan Lee,[\s\S]*Act as me, Jordan Lee/)
+  assert.ok(chat.chunks.some((chunk: { title: string }) => chunk.title === "More About Me"))
+  assert.doesNotMatch(JSON.stringify(chat), /\{\{|ansh|gurgaon|manipal|study buddy/i)
 })
 
 test("setup writes the answers into a fresh copy of the sample", async (t) => {
   const dir = clone(t)
+  // The owner's saved vectors must go with the rest of their content
+  writeFileSync(join(dir, "content", "knowledge.embeddings.json"), "[]")
   const shown = await run(dir, [
     "y",
     'Ada "The: First" $& Byron',
@@ -74,6 +82,8 @@ test("setup writes the answers into a fresh copy of the sample", async (t) => {
   assert.ok(content.profile.bio.length > 0)
 
   assert.ok(!existsSync(join(dir, "content", "owner.md")))
+  assert.ok(!existsSync(join(dir, "content", "knowledge.embeddings.json")))
+  assert.match(buildChatKnowledge(loadContent(join(dir, "content"))).systemPrompt, /Act as me, Ada /)
   assert.deepEqual(readdirSync(join(dir, "public", "me")), readdirSync(join(starter, "public-me")))
 
   const config = readFileSync(join(dir, "portfolio.config.ts"), "utf8")
