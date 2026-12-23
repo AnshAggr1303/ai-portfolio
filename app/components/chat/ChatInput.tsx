@@ -13,6 +13,8 @@ interface ChatInputProps {
   inputValue: string
   setInputValue: (value: string) => void
   isLoading: boolean
+  // The question from the address is still being answered, so nothing else can be sent yet
+  isAnsweringFirst: boolean
   showQuickQuestions: boolean
   setShowQuickQuestions: (show: boolean) => void
   handleSendMessage: (messageContent?: string) => void
@@ -24,6 +26,7 @@ export default function ChatInput({
   inputValue,
   setInputValue,
   isLoading,
+  isAnsweringFirst,
   showQuickQuestions,
   setShowQuickQuestions,
   handleSendMessage,
@@ -146,7 +149,7 @@ export default function ChatInput({
               />
               <button
                 type="submit"
-                disabled={isLoading || !inputValue.trim()}
+                disabled={isLoading || isAnsweringFirst || !inputValue.trim()}
                 aria-label="Send message"
                 className="flex flex-shrink-0 items-center justify-center rounded-full bg-primary p-2 text-primary-foreground disabled:opacity-50 hover:bg-primary/90 transition-colors"
               >

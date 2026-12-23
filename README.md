@@ -170,6 +170,7 @@ npm run build
 npm test
 npx playwright install chromium   # once
 npx playwright test
+npm run lighthouse                # mobile score budget, see docs/lighthouse.md
 ```
 
 Some tests expect the demo content, so they may need changes after you replace it.

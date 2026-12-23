@@ -10,6 +10,7 @@ interface ChatScreenProps {
   inputValue: string
   setInputValue: (value: string) => void
   isLoading: boolean
+  isAnsweringFirst: boolean
   showQuickQuestions: boolean
   setShowQuickQuestions: (show: boolean) => void
   handleSendMessage: (messageContent?: string) => void
@@ -25,6 +26,7 @@ export default function ChatScreen({
   inputValue,
   setInputValue,
   isLoading,
+  isAnsweringFirst,
   showQuickQuestions,
   setShowQuickQuestions,
   handleSendMessage,
@@ -67,6 +69,7 @@ export default function ChatScreen({
         inputValue={inputValue}
         setInputValue={setInputValue}
         isLoading={isLoading}
+        isAnsweringFirst={isAnsweringFirst}
         showQuickQuestions={showQuickQuestions}
         setShowQuickQuestions={setShowQuickQuestions}
         handleSendMessage={handleSendMessage}

@@ -106,3 +106,20 @@ test("without WebGL2 the composer falls back to CSS and still works", async ({ p
   await expectFallbackComposerWorks(page)
   expect(errors).toEqual([])
 })
+
+test("send waits for the answer to the question in the address", async ({ page }) => {
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  await page.route("**/api/chat", async (route) => {
+    await held
+    await route.fulfill({ json: { response: "Mocked reply." } })
+  })
+  // A card question shows its card first, so the composer is on screen while the line is still coming
+  await page.goto(`/chat?query=${encodeURIComponent("What are your projects?")}`)
+
+  await page.getByPlaceholder("Ask me anything").fill("And another thing")
+  const send = page.getByRole("button", { name: "Send message" })
+  await expect(send).toBeDisabled()
+  release()
+  await expect(send).toBeEnabled()
+})
