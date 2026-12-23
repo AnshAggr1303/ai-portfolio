@@ -39,6 +39,7 @@ export default function ChatInterface() {
       inputValue={inputValue}
       setInputValue={setInputValue}
       isLoading={isLoading}
+      isAnsweringFirst={initialLoading}
       showQuickQuestions={showQuickQuestions}
       setShowQuickQuestions={setShowQuickQuestions}
       handleSendMessage={handleSendMessage}
