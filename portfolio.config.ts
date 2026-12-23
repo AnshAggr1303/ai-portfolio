@@ -16,6 +16,8 @@ export type AccentPreset = "blue" | "violet" | "teal"
 export interface PortfolioConfig {
   /** Browser tab title. Leave unset to use "<your name> - AI Portfolio" from content/profile.md */
   siteTitle?: string
+  /** Where this portfolio is live. The README's "Live demo" link should match it */
+  siteUrl?: string
   repoUrl: string
   /** Colour of links, your chat bubbles and the main buttons: "blue", "violet" or "teal" */
   accentPreset: AccentPreset
@@ -25,6 +27,7 @@ export interface PortfolioConfig {
 }
 
 const config: PortfolioConfig = {
+  siteUrl: "https://anshagrawal.netlify.app",
   repoUrl: "https://github.com/AnshAggr1303/ai-portfolio",
   accentPreset: "blue",
   logo: {
