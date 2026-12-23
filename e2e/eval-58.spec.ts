@@ -158,7 +158,8 @@ for (const viewport of VIEWPORTS) {
     test(`C6: a typed question leads to chat, where every card and the composer work (${viewport.width}px)`, async ({
       page,
     }) => {
-      test.slow()
+      // The longest walk: about 1.5 min on a CI runner without a GPU
+      test.setTimeout(240_000)
       const errors = watchErrors(page)
       await mockChat(page)
       await page.goto("/")
@@ -226,7 +227,8 @@ for (const viewport of VIEWPORTS) {
         await card.hover({ position: { x: 24, y: 24 } })
         await expect.poll(lean, SLOW).toContain("perspective")
         await page.mouse.move(1, 1)
-        await expect.poll(lean, SLOW).toBe("")
+        // The card eases back a step per frame, and CPU-drawn frames are slow
+        await expect.poll(lean, { timeout: 30_000 }).toBe("")
       }
       await page.screenshot({ path: `${SHOTS}/chat-cards-${viewport.width}.png` })
 

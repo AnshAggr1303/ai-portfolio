@@ -41,4 +41,7 @@ against the sample content too: no hard-coded owner names.
 Running Lighthouse in CI.
 
 ## Changes after lock
-(none)
+- Judge dispute on PR #63, timing only, in `e2e/eval-58.spec.ts`, "a typed question leads to chat": the
+  test timeout goes from 90 s (`test.slow()`) to 240 s, and the poll for the contact card levelling
+  again from 15 s to 30 s. CI without a GPU ran out of time while the card was still easing back.
+  No assertion changed.
