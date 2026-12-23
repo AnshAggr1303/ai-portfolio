@@ -1,0 +1,16 @@
+{
+  "issue": 59,
+  "base": "redesign after #63",
+  "correctness": {
+    "pass": ["eval-59-correctness.test.ts: 5 (C1 type check, C2 length and role names, C3)"],
+    "fail": ["eval-59-correctness.test.ts: 4 (C1 siteUrl, demo link, old address; C2 section links)"]
+  },
+  "edge": {
+    "pass": ["eval-59-edge.test.ts: 4 (C2 length and role names, C3)", "eval-59-edge.spec.ts: both browser tests"],
+    "fail": ["eval-59-edge.test.ts: 21 (C1, C2 links, C4, C5)"]
+  },
+  "e2e": {
+    "pass": [],
+    "fail": ["eval-59.spec.ts: both C1 tests, on the address checks only"]
+  }
+}

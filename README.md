@@ -6,7 +6,7 @@ text from Google Gemini, or as a card with your projects, skills, resume or cont
 It is also a template: everything about the person lives in `content/` and `portfolio.config.ts`,
 so you can [make it your own](docs/make-your-own.md) without touching a component.
 
-**[Live demo](https://ai-portfolio-main.netlify.app)**
+**[Live demo](https://anshagrawal.netlify.app)**
 &nbsp;·&nbsp; [Make your own](docs/make-your-own.md)
 &nbsp;·&nbsp; [How it works](#how-it-works)
 
@@ -177,9 +177,18 @@ Some tests expect the demo content, so they may need changes after you replace i
 
 ## How this was built
 
-Claude Code agents built much of this repo by working through a backlog of GitHub issues. The tooling
-stays here to show how. The site does not use it, and `npm run setup` offers to remove it from your
-copy.
+Claude Code agents built much of this repo by working through a backlog of GitHub issues:
+
+- An **orchestrator** takes the next open issue and passes it from one agent to the next.
+- **Eval agents** write tests for it first, without seeing any implementation, and the tests are
+  locked ([how the evals work](evals/README.md)).
+- A **builder** writes the code on its own branch and opens a pull request. It may not edit the
+  locked tests.
+- A **judge** runs the checks, scores the pull request and passes or fails it. Only a pass with green
+  CI is merged.
+
+The tooling stays here to show how. The site does not use it, and `npm run setup` offers to remove it
+from your copy. The agent definitions are in [`.claude/`](.claude/).
 
 | Path | What it is |
 | --- | --- |

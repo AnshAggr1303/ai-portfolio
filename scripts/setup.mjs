@@ -38,12 +38,14 @@ function profileText(source, { name, role, email, links }) {
   return `---\n${profile.toString({ lineWidth: 0 })}---\n${body}`
 }
 
-// The title and description follow content/profile.md, so only the logo needs changing
+// The title and description follow content/profile.md, so only the logo needs changing.
+// The demo owner's address is not the new owner's, so it goes.
 function siteConfigText(source) {
+  const unowned = source.replace(/^[ \t]*siteUrl:.*\n/m, "")
   const set = (text, field, value) =>
     text.replace(new RegExp(`(\\b${field}:\\s*)"(?:[^"\\\\]|\\\\.)*"`), (_, label) => label + JSON.stringify(value))
 
-  const text = set(source, "light", "/me/logo.svg")
+  const text = set(unowned, "light", "/me/logo.svg")
   return set(text, "dark", "/me/logo.svg")
 }
 
