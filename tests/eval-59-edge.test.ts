@@ -278,7 +278,7 @@ describe("C4", () => {
   // A failure only means something if the untouched copy passes
   const copy = () => {
     if (!dir) {
-      const made = cloneRepo({ after: (fn) => cleanups.push(fn) })
+      const made = cloneRepo({ after: (fn: () => void) => cleanups.push(fn) })
       expectPass(made, "untouched copy")
       dir = made
     }

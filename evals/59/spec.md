@@ -38,4 +38,6 @@ Source: issue #59, CLAUDE.md "Product rules"
 Checking that external links are live. Changing the app's metadata or pages.
 
 ## Changes after lock
-(none)
+- Judge dispute on PR #64, types only, in `tests/eval-59-edge.test.ts`: the `fn` parameter of the
+  `after` callback passed to `cloneRepo` is now annotated `() => void`. `tsc --noEmit` failed without
+  it (TS7006). No assertion changed.
