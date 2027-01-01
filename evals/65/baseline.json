@@ -1,0 +1,16 @@
+{
+  "issue": 65,
+  "base": "redesign at 4ac9d7b",
+  "correctness": {
+    "pass": ["eval-65-correctness.test.ts: 3 (C5 tokens)"],
+    "fail": ["eval-65-correctness.test.ts: 12 (C1, C2, C3)"]
+  },
+  "edge": {
+    "pass": [],
+    "fail": ["eval-65-edge.test.ts: 11 (C1, C2, C3, C6)", "eval-65-edge.spec.ts: all 10 browser tests (no data-theme)"]
+  },
+  "e2e": {
+    "pass": [],
+    "fail": ["eval-65.spec.ts: all 11 tests (C2, C4, C5, C6; no data-theme)"]
+  }
+}
