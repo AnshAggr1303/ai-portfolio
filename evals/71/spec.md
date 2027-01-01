@@ -31,4 +31,4 @@ the content (or `generated/content`), do not hard-code the owner's projects exce
 and skip C2 when the content is not the owner's (as existing tests do for owner-only checks).
 
 ## Changes after lock
-(none)
+- `e2e/eval-71.spec.ts`: 180 s time limit for the C3 "text readable" and C6 "decorative art" tests (no assertion changes), because their normal run time reached the old limits (90 s and 30 s) and they failed at random.

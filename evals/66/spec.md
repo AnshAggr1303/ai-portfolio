@@ -39,4 +39,4 @@ The reference's "first visit follows prefers-color-scheme" is NOT wanted: docs/t
 means `defaultTheme` (already built in #65).
 
 ## Changes after lock
-(none)
+- tests/eval-66-correctness.test.ts: added `navigator` to the stand-in DOM, because react-dom/client reads it on load and Node 20 (CI) has no global one, so all 12 tests failed whatever the app did. No assertion changed.

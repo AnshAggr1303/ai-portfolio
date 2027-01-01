@@ -222,6 +222,7 @@ function matchMedia(query: string) {
 
 const browser = {
   document: fakeDocument,
+  navigator: { userAgent: "node" },
   matchMedia,
   innerWidth: 1280,
   innerHeight: 800,
