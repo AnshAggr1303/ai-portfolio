@@ -58,7 +58,7 @@ test("the theme switch flips data-theme on a phone, and the choice survives a re
   await expect(page.getByRole("button", { name: `Switch to ${start} theme` })).toBeVisible()
 })
 
-test("every page has the dark background and self-hosted fonts",async ({ page }) => {
+test("every page has the dark background and self-hosted fonts", async ({ page }) => {
   // A light OS setting must not switch the site to light
   await page.emulateMedia({ colorScheme: "light" })
   await page.route("**/api/chat", (route) => route.fulfill({ json: { response: "Mocked reply." } }))
