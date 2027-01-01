@@ -44,4 +44,4 @@ Classic cards (#68), classic carousel/detail/More drawer (#69), lazy loading of 
 checks (#70), the `themeSwitch` option and docs (#73). The Avengers logo in landing.jpg is NOT wanted.
 
 ## Changes after lock
-(none)
+- `e2e/eval-67-edge.spec.ts` C7 (dark/light switch): the white heading is now checked by painted colour channels, not the string `rgb(255, 255, 255)`, because Chromium reports the existing `color-mix()` token as `color(srgb 1 1 1)` (same white, fails on `redesign` too).

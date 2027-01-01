@@ -1,10 +1,10 @@
 {
   "issue": 67,
-  "lockedAt": "2027-01-01T18:56:15.039Z",
+  "lockedAt": "2027-01-01T20:47:57.966Z",
   "files": {
-    "e2e/eval-67-edge.spec.ts": "33cdd90fa94b538b73775e57364a994a3ca2f2eab4ac2ad518fd2f3effe0254b",
+    "e2e/eval-67-edge.spec.ts": "525d37e7b11755a2fd83a0fdd55b07948e83af0a8cf50621f350477c4cbb6a9e",
     "e2e/eval-67.spec.ts": "d26bd7338c4cf9a64034aec1d759ad8083537279c9e8c2a878351bc86d04e420",
-    "evals/67/spec.md": "dee1ad4ec2f4fbc09e2bfb4d37c7922af2fbad0febbcf3e8fa31048d83f8388b",
+    "evals/67/spec.md": "bd61f5e41ae3ba49a0671eef8f30bfa52c6996233bb3eb06107c8bbe17e42050",
     "tests/eval-67-correctness.test.ts": "29e7e644f76f15a4b4428ca947229963f746704273d0597e136055efe54c3c80",
     "tests/eval-67-edge.test.ts": "bdea9d6dff5e83bc62b057bf104a96afa9f8e7e5b9675f550bb418efc6a4e5ae"
   }

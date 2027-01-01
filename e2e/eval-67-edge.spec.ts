@@ -195,7 +195,14 @@ test("C7: dark to light and back on the landing removes the glass, then restores
     const logo = page.getByRole("img", { name: `${content.profile.firstName} Logo` })
     expect(decodeURIComponent((await logo.getAttribute("src"))!)).toContain(config.logo.dark)
     for (const channel of await backdrop(page.getByRole("heading", { level: 1 }))) expect(channel).toBeLessThan(60)
-    await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("color", "rgb(255, 255, 255)")
+    // Channels, not the CSS string: Chromium may report the same white as color(srgb 1 1 1)
+    const ink = await page.getByRole("heading", { level: 1 }).evaluate((element) => {
+      const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!
+      context.fillStyle = getComputedStyle(element).color
+      context.fillRect(0, 0, 1, 1)
+      return Array.from(context.getImageData(0, 0, 1, 1).data)
+    })
+    expect(ink).toEqual([255, 255, 255, 255])
   }
 
   await expectDark()
