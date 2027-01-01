@@ -28,6 +28,7 @@ export const OWNER_PATHS = [
   "public/ansh-logo.webp",
   "public/kedarnath.webp",
   "public/profile.webp",
+  "public/projects",
   ...projectPictures.map((name) => `public/${name}.webp`),
 ]
 

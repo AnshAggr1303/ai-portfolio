@@ -135,6 +135,9 @@ Everything here is in `portfolio.config.ts`.
 pages and the link preview use `dark`. The favicon and Apple touch icon use `light` on a white tile,
 so it has to show up on white.
 
+**Default theme.** `defaultTheme` is `"dark"` or `"light"`: the theme for visitors with no `theme`
+cookie. The light look is not built yet, so for now both render the dark design.
+
 **Theme preset.** Pick the accent colour:
 
 ```ts
