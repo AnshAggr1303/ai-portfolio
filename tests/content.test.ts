@@ -19,6 +19,8 @@ test("the owner's name appears in app/ only in comments", () => {
     const code = readFileSync(join(root, "app", file), "utf8")
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/^\s*\/\/.*$/gm, "")
+      // A cookie attribute, not a name: it contains "Sam", the sample owner of a fresh template
+      .replace(/\bSameSite\b/g, "")
     if (code.toLowerCase().includes(name)) offenders.push(file)
   }
   assert.deepEqual(offenders, [])
