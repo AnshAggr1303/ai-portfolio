@@ -9,8 +9,8 @@ module.exports = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "*.{js,ts,jsx,tsx,mdx}",
   ],
-  // Dark only: `dark:` variants must follow <html class="dark">, not the visitor's OS setting
-  darkMode: "class",
+  // `dark:` variants follow the visitor's chosen theme, not the OS setting
+  darkMode: ["selector", '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
@@ -19,9 +19,9 @@ module.exports = {
         ring: token("--accent"),
         background: token("--page-bg"),
         foreground: token("--text-primary"),
-        primary: { DEFAULT: token("--accent"), foreground: token("--text-primary") },
+        primary: { DEFAULT: token("--accent"), foreground: token("--on-accent") },
         secondary: { DEFAULT: token("--elevated"), foreground: token("--text-primary") },
-        destructive: { DEFAULT: token("--destructive"), foreground: token("--text-primary") },
+        destructive: { DEFAULT: token("--destructive"), foreground: token("--on-accent") },
         muted: { DEFAULT: token("--elevated"), foreground: token("--text-secondary") },
         accent: { DEFAULT: token("--elevated"), foreground: token("--text-primary") },
         popover: { DEFAULT: token("--surface"), foreground: token("--text-primary") },
@@ -47,5 +47,8 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // `light:` styles the classic theme; the plain utilities draw the dark one
+    ({ addVariant }) => addVariant("light", ':root[data-theme="light"] &'),
+  ],
 }

@@ -2,6 +2,7 @@
 
 import FluidCursor from "./components/FluidCursor"
 import ThemeSwitch from "./components/ThemeSwitch"
+import { useTheme } from "./components/ThemeProvider"
 import { GlassSurface } from "@/components/ui/GlassSurface"
 import { MotionConfig, motion, type Variants } from "framer-motion"
 import { ArrowRight, BriefcaseBusiness, Github, Laugh, Layers, PartyPopper, UserRoundSearch, Loader2 } from "lucide-react"
@@ -47,6 +48,9 @@ export default function Home() {
   const [isNavigating, setIsNavigating] = useState(false)
   const [loadingQuery, setLoadingQuery] = useState<string | null>(null)
   const router = useRouter()
+  // One tree for both themes, so that switching keeps the typed text and the switch keeps focus
+  const classic = useTheme().theme === "light"
+  const logoAlt = `${content.profile.firstName} Logo`
 
   const goToChat = async (query: string) => {
     setIsNavigating(true)
@@ -77,11 +81,12 @@ export default function Home() {
             draws it: its deliberately low contrast is then no accessibility failure */}
         <div
           aria-hidden="true"
+          data-testid="watermark"
           data-name={content.profile.firstName}
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex select-none justify-center overflow-hidden whitespace-nowrap text-[min(300px,34vw)] font-extrabold leading-[0.8] text-white/[0.03] before:content-[attr(data-name)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex select-none justify-center overflow-hidden whitespace-nowrap text-[min(300px,34vw)] font-extrabold leading-[0.8] text-white/[0.03] before:content-[attr(data-name)] light:font-black light:before:bg-gradient-to-b light:before:from-neutral-500/10 light:before:to-neutral-500/[0.03] light:before:bg-clip-text light:before:text-transparent"
         />
 
-        <FluidCursor />
+        {!classic && <FluidCursor />}
 
         <div className="absolute right-4 top-6 z-20 flex h-8 items-center gap-2 sm:right-8 sm:gap-2.5">
           <ThemeSwitch />
@@ -90,7 +95,7 @@ export default function Home() {
             href={config.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-8 w-8 items-center justify-center gap-2 rounded-[10px] bg-input text-sm font-medium shadow-surface transition-colors hover:bg-white/[0.14] sm:w-[130px]"
+            className="flex h-8 w-8 items-center justify-center gap-2 rounded-[10px] bg-input text-sm font-medium shadow-surface transition-colors hover:bg-white/[0.14] light:border light:border-gray-200 light:bg-[#f7f8fa] light:shadow-none light:hover:bg-gray-100 sm:w-[130px]"
           >
             <Github aria-hidden="true" className="h-4 w-4" />
             <span className="sr-only sm:not-sr-only">GitHub Repo</span>
@@ -102,7 +107,7 @@ export default function Home() {
             type="button"
             onClick={() => goToChat("Are you looking for an internship?")}
             disabled={isNavigating}
-            className="absolute left-4 top-[23px] z-20 flex h-[34px] w-[186px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-input text-sm font-medium shadow-surface transition-colors hover:bg-white/[0.14] disabled:opacity-50 sm:left-6 max-[359px]:w-[170px]"
+            className="absolute left-4 top-[23px] z-20 flex h-[34px] w-[186px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-input text-sm font-medium shadow-surface transition-colors hover:bg-white/[0.14] disabled:opacity-50 light:border light:border-gray-200 light:bg-white light:shadow-md light:hover:bg-gray-50 sm:left-6 max-[359px]:w-[170px]"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-available opacity-70 motion-safe:animate-ping" />
@@ -119,16 +124,29 @@ export default function Home() {
           initial="hidden"
           animate="visible"
         >
-          <Image
-            src={config.logo.dark}
-            alt={`${content.profile.firstName} Logo`}
-            width={132}
-            height={85}
-            className="mb-6 h-[85px] w-[132px] object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.25)]"
-            priority
-          />
-          <h2 className="text-xl font-semibold">Hey, I&apos;m {content.profile.firstName} 👋</h2>
-          <h1 className="text-5xl font-extrabold tracking-[-1.5px] sm:text-[72px] sm:leading-[1.15] sm:tracking-[-2.5px]">
+          {classic ? (
+            <div data-testid="logo-tile" className="mb-6 h-20 w-20 rounded-2xl bg-white p-2 shadow-lg">
+              <Image
+                src={config.logo.light}
+                alt={logoAlt}
+                width={132}
+                height={85}
+                className="h-full w-full object-contain"
+                priority
+              />
+            </div>
+          ) : (
+            <Image
+              src={config.logo.dark}
+              alt={logoAlt}
+              width={132}
+              height={85}
+              className="mb-6 h-[85px] w-[132px] object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.25)]"
+              priority
+            />
+          )}
+          <h2 className="text-xl font-semibold light:md:text-2xl">Hey, I&apos;m {content.profile.firstName} 👋</h2>
+          <h1 className="text-5xl font-extrabold tracking-[-1.5px] light:font-bold light:tracking-normal sm:text-[72px] sm:leading-[1.15] sm:tracking-[-2.5px]">
             AI Portfolio
           </h1>
         </motion.div>
@@ -151,7 +169,7 @@ export default function Home() {
             <GlassSurface
               radius={32}
               // The ring goes round the whole pill: the input inside it has no visible edge
-              className="flex h-[62px] items-center pl-6 pr-2 has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-link"
+              className="flex h-[62px] items-center pl-6 pr-2 light:shadow-sm has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-link"
             >
               <input
                 type="text"
@@ -183,7 +201,11 @@ export default function Home() {
             {questionConfig.map(({ key, color, icon: Icon }) => {
               const loading = isNavigating && loadingQuery === questions[key]
               return (
-                <GlassSurface key={key} radius={16} className="h-[82px] w-[calc((100%-2rem)/3)] md:w-[125px]">
+                <GlassSurface
+                  key={key}
+                  radius={16}
+                  className="h-[82px] w-[calc((100%-2rem)/3)] light:text-gray-700 light:[--surface:#f7f8fa] md:w-[125px]"
+                >
                   <button
                     type="button"
                     onClick={() => goToChat(questions[key])}

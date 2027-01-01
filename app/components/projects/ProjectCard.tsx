@@ -119,7 +119,7 @@ export function ProjectCard({ project, onOpen, glass: wanted = true }: ProjectCa
           <Face project={project} />
         </TactileCreditCard>
       ) : (
-        <div data-glass="fallback" className="h-80 w-56 rounded-[24px] bg-[rgba(16,16,20,.9)] p-6">
+        <div data-glass="fallback" className="h-80 w-56 rounded-[24px] bg-[rgba(16,16,20,.9)] p-6 light:text-white light:[--card-icon-muted:#b4b4bd] light:[--card-text:#fff]">
           <div className="flex h-full flex-col justify-between">
             <Face project={project} />
           </div>

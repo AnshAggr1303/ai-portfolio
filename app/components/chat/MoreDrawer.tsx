@@ -108,7 +108,7 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                 onDragEnd={handleDragEnd}
                 data-testid="more-sheet"
                 // The dark blur sits behind the glass so the rows stay readable over the chat
-                className="h-[85vh] w-full max-w-lg overflow-hidden rounded-t-[24px] bg-[rgba(16,16,20,.72)] backdrop-blur-xl"
+                className="h-[85vh] w-full max-w-lg overflow-hidden rounded-t-[24px] bg-[rgba(16,16,20,.72)] backdrop-blur-xl light:bg-white"
               >
                 {/* 24px taller than the sheet: the glass keeps its radius and the bottom corners are cut off */}
                 <GlassSurface radius={24} className="flex h-[calc(100%+24px)] flex-col pb-6">
@@ -144,7 +144,7 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                           </h3>
 
                           {/* One rounded block per group, rows split by hairlines */}
-                          <div className="divide-y divide-white/5 overflow-hidden rounded-2xl bg-muted">
+                          <div className="divide-y divide-white/5 light:divide-black/5 overflow-hidden rounded-2xl bg-muted">
                             {group.questions.map((item) => {
                               const selected = selectedId === item.id
                               return (
@@ -169,7 +169,7 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                     })}
                   </div>
 
-                  <p className="border-t border-white/5 px-6 py-4 text-center text-xs font-medium text-muted-foreground">
+                  <p className="border-t border-white/5 light:border-black/5 px-6 py-4 text-center text-xs font-medium text-muted-foreground">
                     Drag down or tap outside to close
                   </p>
                 </GlassSurface>

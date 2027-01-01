@@ -85,7 +85,7 @@ export default function ChatInput({
                           // Add the more message directly to trigger the drawer
                           setMessages((prev: Message[]) => [...prev, moreMessage])
                         }}
-                        className="flex items-center gap-2 px-3 py-2 bg-muted hover:bg-input border border-border hover:border-input rounded-xl transition-all duration-200 text-sm group shadow-sm"
+                        className="flex items-center gap-2 px-3 py-2 bg-muted hover:bg-input border border-border hover:border-input rounded-xl transition-all duration-200 text-sm group shadow-sm light:border-gray-200 light:bg-white light:hover:border-gray-300 light:hover:bg-gray-50"
                       >
                         <IconComponent className="w-4 h-4 flex-shrink-0" style={{ color: category.color }} />
                         <span className="text-foreground font-medium whitespace-nowrap">
@@ -100,7 +100,7 @@ export default function ChatInput({
                     <button
                       key={index}
                       onClick={() => handleSendMessage(category.prompt)}
-                      className="flex items-center gap-2 px-3 py-2 bg-muted hover:bg-input border border-border hover:border-input rounded-xl transition-all duration-200 text-sm group shadow-sm"
+                      className="flex items-center gap-2 px-3 py-2 bg-muted hover:bg-input border border-border hover:border-input rounded-xl transition-all duration-200 text-sm group shadow-sm light:border-gray-200 light:bg-white light:hover:border-gray-300 light:hover:bg-gray-50"
                     >
                       <IconComponent className="w-4 h-4 flex-shrink-0" style={{ color: category.color }} />
                       <span className="text-foreground font-medium whitespace-nowrap">
@@ -134,9 +134,9 @@ export default function ChatInput({
               radius={28}
               data-testid="composer"
               // The ring goes round the whole pill: the input inside it has no visible edge
-              className="flex h-[54px] items-center gap-2 pr-2 pl-6 has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-link"
+              className="flex h-[54px] items-center gap-2 pr-2 pl-6 light:[--surface-shadow:inset_0_0_0_1px_#e5e5e9] light:[--surface:#ececf0] has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-link"
             >
-              <span aria-hidden="true" data-testid="composer-glint" className={styles.glint} />
+              <span aria-hidden="true" data-testid="composer-glint" className={`${styles.glint} light:hidden`} />
               <input
                 type="text"
                 maxLength={MAX_MESSAGE_CHARS}

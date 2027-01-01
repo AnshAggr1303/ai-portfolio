@@ -16,6 +16,8 @@
   --text-primary: #ffffff;
   --text-secondary: #9da0a6;
   --text-muted: #71757e;
+  /* Text on --accent and --destructive fills: white in both themes */
+  --on-accent: #ffffff;
 
   /* Blue, the default preset. --accent fills bubbles and buttons under white text; --link is
      lighter so that it reads as text on the dark background. */
@@ -42,6 +44,37 @@
 :root[data-accent="teal"] {
   --accent: #0f766e;
   --link: #2dd4bf;
+}
+
+/* Light, the classic theme (docs/themes-spec.md): the same token names with light values, so that
+   components need no second set of colour classes. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --page-bg: #ffffff;
+  --surface: #ffffff;
+  --hairline: #e5e7eb;
+  --elevated: rgba(17, 24, 39, 0.05);
+
+  --text-primary: #030712;
+  --text-secondary: #5f6673;
+  --text-muted: #9ca3af;
+
+  --link: #0066cc;
+  --available: #22c55e;
+}
+
+:root[data-theme="light"][data-accent="violet"] {
+  --link: #6d28d9;
+}
+
+:root[data-theme="light"][data-accent="teal"] {
+  --link: #0f766e;
+}
+
+/* The dot grid and glows belong to the dark theme */
+:root[data-theme="light"] body::before {
+  content: none;
 }
 
 @layer base {
