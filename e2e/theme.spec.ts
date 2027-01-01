@@ -41,7 +41,24 @@ test("the accent preset recolours bubbles, buttons and links", async ({ page }) 
   }
 })
 
-test("every page has the dark background and self-hosted fonts", async ({ page }) => {
+test("the theme switch flips data-theme on a phone, and the choice survives a reload", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto("/")
+  await page.waitForLoadState("networkidle")
+  const root = page.locator("html")
+  const start = config.defaultTheme
+  const next = start === "dark" ? "light" : "dark"
+  await expect(root).toHaveAttribute("data-theme", start)
+
+  await page.getByRole("button", { name: `Switch to ${next} theme` }).click()
+  await expect(root).toHaveAttribute("data-theme", next)
+
+  await page.reload()
+  await expect(root).toHaveAttribute("data-theme", next)
+  await expect(page.getByRole("button", { name: `Switch to ${start} theme` })).toBeVisible()
+})
+
+test("every page has the dark background and self-hosted fonts",async ({ page }) => {
   // A light OS setting must not switch the site to light
   await page.emulateMedia({ colorScheme: "light" })
   await page.route("**/api/chat", (route) => route.fulfill({ json: { response: "Mocked reply." } }))

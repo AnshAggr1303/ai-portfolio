@@ -1,0 +1,123 @@
+/* docs/reference/theme-switch.dc.html: a pill with sun and moon, and a knob under the active one.
+   Plain CSS on purpose: a WebGL surface would be slow without a GPU and light has no glass. */
+.pill {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* 44 px to touch, whatever height the pill is */
+.pill::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.pill:focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 3px;
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 999px;
+  transition: left 0.45s cubic-bezier(0.2, 1.3, 0.35, 1);
+}
+
+.sun,
+.moon {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  transition: color 0.3s;
+}
+
+.light {
+  width: 68px;
+  height: 37px;
+  background: #f3f4f6;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.light .knob {
+  left: 3px;
+  width: 30px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.light .sun,
+.light .moon {
+  color: #9ca3af;
+}
+
+.light .sun {
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  color: #111827;
+}
+
+.light .moon {
+  width: 16px;
+  height: 16px;
+  margin-right: 7px;
+}
+
+.dark {
+  width: 64px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.22),
+    inset 1.5px 2px 1.5px -1px rgba(255, 255, 255, 0.45),
+    0 8px 20px -10px rgba(0, 0, 0, 0.8);
+}
+
+.dark .knob {
+  left: 34px;
+  width: 27px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.dark .sun,
+.dark .moon {
+  color: #71757e;
+}
+
+.dark .sun {
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+}
+
+.dark .moon {
+  width: 15px;
+  height: 15px;
+  margin-right: 8px;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob,
+  .sun,
+  .moon {
+    transition: none;
+  }
+}

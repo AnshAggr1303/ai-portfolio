@@ -1,6 +1,7 @@
 import type React from "react"
 import MessagesArea from "./MessagesArea"
 import ChatInput from "./ChatInput"
+import ThemeSwitch from "../ThemeSwitch"
 import type { Message } from "../../types/chat"
 import { ArrowLeft } from "lucide-react"
 import { motion } from "framer-motion"
@@ -55,6 +56,11 @@ export default function ChatScreen({
           <ArrowLeft className="h-5 w-5 text-foreground" strokeWidth={2.5} />
         </motion.button>
       )}
+
+      {/* Top bar, right: level with the Back button */}
+      <div className="fixed top-6 right-6 z-50 flex h-9 items-center">
+        <ThemeSwitch />
+      </div>
 
       {/* Messages Area */}
       <MessagesArea
