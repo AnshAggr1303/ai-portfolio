@@ -9,6 +9,9 @@ year: "2026"
 repo: https://github.com/AnshAggr1303/FloatChat
 notes:
   - "Router: complex spatial queries are handled by MCP tool orchestration"
+art:
+  dark: /projects/floatchat-dark.svg
+  light: /projects/floatchat-light.svg
 media:
   poster: /floatchat-main.webp
   images:

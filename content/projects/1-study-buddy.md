@@ -9,6 +9,9 @@ year: "2025"
 repo: https://github.com/AnshAggr1303/Agentic-Chatbot-System
 notes:
   - "Goal: turn AI into a real study companion for students"
+art:
+  dark: /projects/study-buddy-dark.svg
+  light: /projects/study-buddy-light.svg
 media:
   poster: /study-buddy-main.webp
   images:

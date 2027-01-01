@@ -31,13 +31,43 @@ const ICONS: Record<string, LucideIcon> = {
   code: Code,
 }
 
+// The art is a line logo low on a black card. Masking it by its own brightness leaves only the logo.
+// (A blend mode can't do this: the glass card isolates its content from the canvas behind it.)
+// The mask is cropped like the image, to the bottom square where the logo is drawn.
+function Logo({ src }: { src: string }) {
+  const mask = `url(${JSON.stringify(src)})`
+  return (
+    <img
+      data-testid="project-art"
+      src={src}
+      alt=""
+      draggable={false}
+      // Out of the layout, so that a long stack keeps all of its room
+      className="pointer-events-none absolute -left-3.5 -top-3.5 h-20 w-20 max-w-none object-cover object-bottom"
+      style={{
+        maskImage: mask,
+        maskMode: "luminance",
+        maskSize: "cover",
+        maskPosition: "bottom",
+      }}
+    />
+  )
+}
+
 // The "!" utilities beat the library's own stylesheet, which is injected after ours
 function Face({ project }: { project: Project }) {
   const Icon = ICONS[project.icon] ?? Code
   return (
     <>
       <div className="credit-card-top gap-3">
-        <Icon aria-hidden="true" className="h-[26px] w-[26px] shrink-0 text-[color:var(--card-text)] opacity-90" />
+        {/* The project's own logo takes the icon's place */}
+        {project.art ? (
+          <span className="relative h-[26px] w-[26px] shrink-0">
+            <Logo src={project.art.dark} />
+          </span>
+        ) : (
+          <Icon aria-hidden="true" className="h-[26px] w-[26px] shrink-0 text-[color:var(--card-text)] opacity-90" />
+        )}
         <span className="credit-card-bank-name text-right uppercase !text-[10px] !tracking-[.16em]">
           {project.label}
         </span>

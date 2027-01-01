@@ -54,6 +54,8 @@ Three layers, all fixed, nothing animated:
   top-right category in caps 10px letter-spacing .16em; bottom: title 22px 600, stack in mono
   10px letter-spacing .18em one per line, year under it. No owner name, no contactless icon,
   no network circles.
+- A project with `art` shows its line logo in place of the icon (80px square, black masked away,
+  taking no layout space). See `docs/themes-spec.md`, "Project card art".
 - Filter tabs All / AI / Data / SaaS (glass segmented control); cards filter in place.
 - Click opens the project detail sheet; its close button is a 40px dark round button.
 - Fallback without WebGL2: dark CSS card `rgba(16,16,20,.9)` with the same face.

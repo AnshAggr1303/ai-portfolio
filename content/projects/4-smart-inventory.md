@@ -10,6 +10,9 @@ repo: https://github.com/AnshAggr1303/smart-inventory
 notes:
   - "Status: deployed to production on Vercel"
   - "Agentic inventory management"
+art:
+  dark: /projects/smart-inventory-dark.svg
+  light: /projects/smart-inventory-light.svg
 media:
   poster: /smart-inventory-main.webp
   images:

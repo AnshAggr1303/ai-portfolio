@@ -7,6 +7,9 @@ icon: map
 stack: [TypeScript, Next.js, Gemini]
 year: "2026"
 repo: https://github.com/your-username/trail-notes
+art:
+  dark: /me/card-art-dark.svg
+  light: /me/card-art-light.svg
 media:
   poster: /me/trail-notes-poster.svg
   images:

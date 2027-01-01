@@ -7,6 +7,9 @@ icon: calendar
 stack: [React, Node.js, SQLite]
 year: "2025"
 live: https://example.com/slot-book
+art:
+  dark: /me/card-art-dark.svg
+  light: /me/card-art-light.svg
 media:
   poster: /me/slot-book-poster.svg
   images:

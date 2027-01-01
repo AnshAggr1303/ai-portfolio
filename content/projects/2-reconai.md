@@ -7,6 +7,9 @@ icon: receipt
 stack: [Python, FastAPI, LangGraph, PostgreSQL, Supabase, Next.js, TypeScript]
 year: "2026"
 repo: https://github.com/AnshAggr1303/finance-controller
+art:
+  dark: /projects/reconai-dark.svg
+  light: /projects/reconai-light.svg
 media:
   poster: /reconai-main.webp
   images:
