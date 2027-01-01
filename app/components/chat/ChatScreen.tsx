@@ -44,7 +44,7 @@ export default function ChatScreen({
         <motion.button
           onClick={onBack}
           aria-label="Back"
-          className="fixed top-6 left-6 z-50 w-9 h-9 bg-muted rounded-full flex items-center justify-center transition-all duration-200 hover:bg-input light:bg-transparent light:hover:bg-gray-100"
+          className="fixed top-6 left-6 z-50 w-9 h-9 bg-muted rounded-full flex items-center justify-center transition-all duration-200 hover:bg-input light:bg-[#f9fafb] light:hover:bg-gray-100"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ 

@@ -146,7 +146,7 @@ export default function Home() {
             />
           )}
           <h2 className="text-xl font-semibold light:md:text-2xl">Hey, I&apos;m {content.profile.firstName} 👋</h2>
-          <h1 className="text-5xl font-extrabold tracking-[-1.5px] light:font-bold sm:text-[72px] sm:leading-[1.15] sm:tracking-[-2.5px]">
+          <h1 className="text-5xl font-extrabold tracking-[-1.5px] light:font-bold light:tracking-normal sm:text-[72px] sm:leading-[1.15] sm:tracking-[-2.5px]">
             AI Portfolio
           </h1>
         </motion.div>
