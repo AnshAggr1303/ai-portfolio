@@ -50,7 +50,7 @@ export function ProjectSheet({ project, onClose }: { project: Project; onClose: 
       onClick={(event) => event.target === event.currentTarget && onClose()}
       className="m-0 h-full max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-transparent p-4 text-foreground backdrop:bg-black/80 backdrop:backdrop-blur-sm sm:p-10"
     >
-      <div className="mx-auto max-w-3xl rounded-[24px] bg-[#1b1e21] shadow-surface">
+      <div className="mx-auto max-w-3xl rounded-[24px] bg-[#1b1e21] shadow-surface light:bg-white">
         <div className="sticky top-0 z-10 flex justify-end p-4">
           <button
             type="button"

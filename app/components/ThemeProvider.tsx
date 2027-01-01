@@ -24,6 +24,11 @@ export function ThemeProvider({ initialTheme, children }: { initialTheme: Theme;
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 
+/** True in the light (classic) theme. Without a provider, as in a component test, it is dark */
+export function useIsClassic(): boolean {
+  return useContext(ThemeContext)?.theme === "light"
+}
+
 export function useTheme(): ThemeContextValue {
   const value = useContext(ThemeContext)
   if (!value) throw new Error("useTheme() needs a <ThemeProvider> above it")

@@ -176,7 +176,11 @@ export default function MessagesArea({ messages, isLoading, messagesEndRef, onSe
                   {/* Only show chat bubble if there's content */}
                   {message.content && (
                     <ChatBubble variant={message.role === "user" ? "sent" : "received"}>
-                      <ChatBubbleMessage variant={message.role === "user" ? "sent" : "received"} className="w-full">
+                      <ChatBubbleMessage
+                        variant={message.role === "user" ? "sent" : "received"}
+                        data-testid={message.role === "user" ? "user-bubble" : undefined}
+                        className="w-full"
+                      >
                         <div className="text-sm leading-relaxed prose prose-sm max-w-none dark:prose-invert">
                           <ReactMarkdown components={MarkdownComponents}>
                             {message.content}

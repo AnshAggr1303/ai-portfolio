@@ -3,6 +3,7 @@
 import { useEffect, useRef, useSyncExternalStore, type HTMLAttributes } from "react"
 import { TactileGlassFx } from "tactile-glass-ui"
 import { cn } from "@/lib/utils"
+import { useIsClassic } from "../ThemeProvider"
 
 // docs/design-spec.md, "Glass cards". The fluid and aurora zeros keep the rainbow aura off.
 export const GLASS_PROPS = {
@@ -49,8 +50,14 @@ function subscribe(onChange: () => void) {
 
 const canUseGlass = () => !window.matchMedia(REDUCED_MOTION).matches && hasWebGL2()
 
+const never = () => false
+
 // The server cannot know either answer, so it renders the CSS fallback
-export const useCanUseGlass = () => useSyncExternalStore(subscribe, canUseGlass, () => false)
+export function useCanUseGlass() {
+  // The classic theme has no glass at all, so it does not even probe for WebGL
+  const classic = useIsClassic()
+  return useSyncExternalStore(subscribe, classic ? never : canUseGlass, never)
+}
 
 type GlassSurfaceProps = HTMLAttributes<HTMLDivElement> & {
   // Limited to the spec radii above bevelWidth, which the glass shader needs

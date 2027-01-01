@@ -128,7 +128,7 @@ const Skills = () => {
                     >
                       <span
                         data-testid="skill-chip"
-                        className="flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#25282e,#17191d)] px-3 py-1.5 text-xs text-foreground"
+                        className="flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#25282e,#17191d)] px-3 py-1.5 text-xs text-foreground light:bg-muted light:bg-none"
                       >
                         {skill.icon}
                         {skill.name}
@@ -146,3 +146,4 @@ const Skills = () => {
 }
 
 export default Skills
+

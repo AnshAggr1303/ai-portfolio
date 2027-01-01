@@ -25,7 +25,6 @@ export const OWNER_PATHS = [
   "public/projects",
   "public/Ansh_Agrawal_CV_P-1.webp",
   "public/Ansh_Agrawal_CV_P.pdf",
-  "public/ansh-logo.webp",
   "public/kedarnath.webp",
   "public/profile.webp",
   ...projectPictures.map((name) => `public/${name}.webp`),

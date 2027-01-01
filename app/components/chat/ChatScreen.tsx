@@ -38,13 +38,13 @@ export default function ChatScreen({
   onBack,
 }: ChatScreenProps) {
   return (
-    <div className="flex flex-col h-screen relative">
+    <div className="flex flex-col h-screen relative light:bg-[#f9fafb]">
       {/* Apple-style Back Button */}
       {onBack && (
         <motion.button
           onClick={onBack}
           aria-label="Back"
-          className="fixed top-6 left-6 z-50 w-9 h-9 bg-muted rounded-full flex items-center justify-center transition-all duration-200 hover:bg-input"
+          className="fixed top-6 left-6 z-50 w-9 h-9 bg-muted rounded-full flex items-center justify-center transition-all duration-200 hover:bg-input light:bg-transparent light:hover:bg-gray-100"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ 
