@@ -1,0 +1,17 @@
+{
+  "issue": 67,
+  "base": "redesign at f367b69",
+  "correctness": {
+    "pass": ["eval-67-correctness.test.ts: 5 (C1 pill, repo link, tiles; C2 light logo config; C5 both themes)"],
+    "fail": ["eval-67-correctness.test.ts: 5 (C1 watermark; C2 logo tile and old asset)"]
+  },
+  "edge": {
+    "pass": ["eval-67-edge.test.ts: 1 (C2 logo file)", "eval-67-edge.spec.ts: some of C5, C6, C7, C8 (guards)"],
+    "fail": ["eval-67-edge.test.ts: 2 (C2 old asset)", "eval-67-edge.spec.ts: C2, C4, C5, C7, C8 tests that need the light design"]
+  },
+  "e2e": {
+    "pass": ["eval-67.spec.ts: some of C6, C7 (guards)"],
+    "fail": ["eval-67.spec.ts: C1, C2, C3, C5, C7, C8"]
+  },
+  "browser_totals": { "passed": 18, "failed": 33 }
+}
