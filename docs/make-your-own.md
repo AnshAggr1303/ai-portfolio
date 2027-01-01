@@ -33,7 +33,7 @@ npm run dev
 Setup asks for your name, role, email, links and key. It asks before replacing anything, then:
 
 - replaces `content/` with a sample portfolio that already has your answers in it
-- copies sample pictures and a sample resume to `public/me/`
+- copies sample pictures, card art and a sample resume to `public/me/`
 - points the logo in `portfolio.config.ts` at `public/me/logo.svg`
 - on its first run, deletes the original owner's pictures and resume from `public/` and `assets/`
 - writes your key to `.env.local`, which git ignores
@@ -75,6 +75,9 @@ stack: [TypeScript, Next.js]
 year: "2026"
 repo: https://github.com/you/my-project   # optional
 live: https://my-project.example.com      # optional
+art:                    # optional, the logo on the card
+  dark: /me/my-project-dark.svg
+  light: /me/my-project-light.svg
 media:
   poster: /me/my-project.webp
   images:
@@ -84,6 +87,22 @@ What it does, why you built it and how it went.
 ```
 
 `media.video` and `credits` are optional too.
+
+### Card art
+
+`art` gives a project card its own logo in place of the `icon`. Make two SVG files, each 265 × 378
+(`viewBox="0 0 265 378"`) with one line logo:
+
+- `dark`: a near-white logo (`#f8fafc`) on a solid black background. The card shows only the bright
+  parts, so black disappears into the glass.
+- `light`: the same logo in black on a solid white background, for the light theme.
+
+Draw the logo in the lower part, centred around x 132, y 253, and about 170 wide. The glass card
+crops to the bottom 265 × 265 square. Leave text out of the file: the title and category are real
+text on the card.
+
+The quickest start is to copy `public/me/card-art-dark.svg` and `card-art-light.svg`, which the sample
+projects share, and change the lines. Without `art`, the card shows its `icon`.
 
 ![Three sample project cards with filter tabs](screenshots/guide-projects.png)
 

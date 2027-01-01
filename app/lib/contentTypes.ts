@@ -52,6 +52,8 @@ export interface Project {
   repo?: string
   live?: string
   media: { video?: string; poster: string; images: ProjectImage[] }
+  /** Line logo for the project card, one 265 × 378 file per theme */
+  art?: { dark: string; light: string }
   credits?: string
   /** Extra facts the chat should know that the card doesn't show */
   notes?: string[]

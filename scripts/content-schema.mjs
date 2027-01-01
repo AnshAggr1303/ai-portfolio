@@ -59,6 +59,8 @@ export const project = object({
       }),
     ),
   }),
+  // The card's line logo, one file per theme
+  art: object({ dark: text, light: text }).optional(),
   credits: text.optional(),
   notes: list.optional(),
 })

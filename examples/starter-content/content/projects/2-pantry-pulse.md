@@ -7,6 +7,9 @@ icon: chart
 stack: [Python, FastAPI, PostgreSQL]
 year: "2025"
 repo: https://github.com/your-username/pantry-pulse
+art:
+  dark: /me/card-art-dark.svg
+  light: /me/card-art-light.svg
 media:
   poster: /me/pantry-pulse-poster.svg
   images:
