@@ -1,4 +1,5 @@
 // Site settings. The words and pictures about you live in content/.
+import type { Theme } from "./app/lib/theme"
 
 export type SectionName =
   | "profile"
@@ -21,6 +22,8 @@ export interface PortfolioConfig {
   repoUrl: string
   /** Colour of links, your chat bubbles and the main buttons: "blue", "violet" or "teal" */
   accentPreset: AccentPreset
+  /** What a first-time visitor sees: "light" or "dark". A visitor's own choice is kept in a cookie */
+  defaultTheme: Theme
   logo: { light: string; dark: string }
   /** Set a section to false to hide its buttons and stop the chat showing its card */
   sections: Record<SectionName, boolean>
@@ -30,6 +33,7 @@ const config: PortfolioConfig = {
   siteUrl: "https://anshagrawal.netlify.app",
   repoUrl: "https://github.com/AnshAggr1303/ai-portfolio",
   accentPreset: "blue",
+  defaultTheme: "dark",
   logo: {
     light: "/brand/logo-black.webp",
     dark: "/brand/logo-white.webp",

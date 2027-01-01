@@ -91,6 +91,8 @@ test("setup writes the answers into a fresh copy of the sample", async (t) => {
   assert.doesNotMatch(config, /^\s*siteTitle:\s*"/m)
   assert.match(config, /light:\s*"\/me\/logo\.svg"/)
   assert.match(config, /dark: "\/me\/logo\.svg"/)
+  // Not to be confused with logo.dark, which setup rewrites
+  assert.match(config, /defaultTheme: "dark"/)
 
   assert.equal(envSize(dir), envFile(DUMMY_KEY).length)
   assert.equal(envFile(DUMMY_KEY), `GEMINI_API_KEY_1=${DUMMY_KEY}\n`)
