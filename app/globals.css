@@ -74,6 +74,32 @@
   }
 }
 
+/* Theme change: the new theme grows over the old one as a circle from the switch, which sets
+   the --reveal-* values (ThemeSwitch.tsx). Without the API these rules match nothing. */
+::view-transition {
+  /* clicks during the reveal still reach the page */
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y));
+  }
+}
+
 /* Custom Project Heading Class */
 .project-heading {
   color: var(--text-primary);

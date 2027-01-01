@@ -1,0 +1,16 @@
+{
+  "issue": 66,
+  "base": "redesign at 028b447",
+  "correctness": {
+    "pass": [],
+    "fail": ["eval-66-correctness.test.ts: all 12 (C3, C4, C5; no ThemeSwitch module)"]
+  },
+  "edge": {
+    "pass": [],
+    "fail": ["eval-66-edge.test.ts: all 3 (C5, C8; no ThemeSwitch module)", "eval-66-edge.spec.ts: all 18 browser tests (no theme-switch)"]
+  },
+  "e2e": {
+    "pass": [],
+    "fail": ["eval-66.spec.ts: all 12 tests (C1, C2, C3, C5, C7, C8; no theme-switch)"]
+  }
+}

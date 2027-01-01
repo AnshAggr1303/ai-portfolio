@@ -1,6 +1,7 @@
 "use client"
 
 import FluidCursor from "./components/FluidCursor"
+import ThemeSwitch from "./components/ThemeSwitch"
 import { GlassSurface } from "@/components/ui/GlassSurface"
 import { MotionConfig, motion, type Variants } from "framer-motion"
 import { ArrowRight, BriefcaseBusiness, Github, Laugh, Layers, PartyPopper, UserRoundSearch, Loader2 } from "lucide-react"
@@ -82,22 +83,26 @@ export default function Home() {
 
         <FluidCursor />
 
-        <a
-          href={config.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute right-4 top-6 z-20 flex h-8 w-[130px] items-center justify-center gap-2 rounded-[10px] bg-input text-sm font-medium shadow-surface transition-colors hover:bg-white/[0.14] sm:right-8"
-        >
-          <Github className="h-4 w-4" />
-          GitHub Repo
-        </a>
+        <div className="absolute right-4 top-6 z-20 flex h-8 items-center gap-2 sm:right-8 sm:gap-2.5">
+          <ThemeSwitch />
+          {/* icon only on phones, where the full button would run into the left-hand pill */}
+          <a
+            href={config.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-8 w-8 items-center justify-center gap-2 rounded-[10px] bg-input text-sm font-medium shadow-surface transition-colors hover:bg-white/[0.14] sm:w-[130px]"
+          >
+            <Github aria-hidden="true" className="h-4 w-4" />
+            <span className="sr-only sm:not-sr-only">GitHub Repo</span>
+          </a>
+        </div>
 
         {config.sections.internship && (
           <button
             type="button"
             onClick={() => goToChat("Are you looking for an internship?")}
             disabled={isNavigating}
-            className="absolute left-4 top-[23px] z-20 flex h-[34px] w-[186px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-input text-sm font-medium shadow-surface transition-colors hover:bg-white/[0.14] disabled:opacity-50 sm:left-6"
+            className="absolute left-4 top-[23px] z-20 flex h-[34px] w-[186px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-input text-sm font-medium shadow-surface transition-colors hover:bg-white/[0.14] disabled:opacity-50 sm:left-6 max-[359px]:w-[170px]"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-available opacity-70 motion-safe:animate-ping" />

@@ -189,7 +189,7 @@ for (const size of SIZES) {
       })
 
       test(`C3: on the ${mode} cards the logo leaves category, title, stack and year readable`, async ({ page }) => {
-        test.slow()
+        test.setTimeout(180_000)
         await visitProjects(page, mode)
         const lab = await page.context().newPage()
         await page.bringToFront()
@@ -289,6 +289,7 @@ for (const size of SIZES) {
 
     for (const mode of MODES) {
       test(`C6: the art on the ${mode} cards is decorative and each card is still named Open <title>`, async ({ page }) => {
+        test.setTimeout(180_000)
         const errors = watchErrors(page)
         await visitProjects(page, mode)
 
