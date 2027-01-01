@@ -1,0 +1,17 @@
+{
+  "issue": 69,
+  "base": "redesign at b9476a5",
+  "correctness": {
+    "pass": ["eval-69-correctness.test.ts: 7 (C1 heading and cards, C2, C3, C6, C7)"],
+    "fail": ["eval-69-correctness.test.ts: 1 (C1 no filter chips)"]
+  },
+  "edge": {
+    "pass": ["eval-69-edge.test.ts: 6", "eval-69-edge.spec.ts: 16 (C2 art blocked, C3, C5, C7, C9 guards)"],
+    "fail": ["eval-69-edge.spec.ts: 4 (C2 art covers the card, C7 double click, C8 x2)"]
+  },
+  "e2e": {
+    "pass": ["eval-69.spec.ts: 6 (C3, C5, C7 at 1280 and 375)"],
+    "fail": ["eval-69.spec.ts: 14 (C1, C2, C4, C6, C8, C9 x2 at 1280 and 375)"]
+  },
+  "browser_totals": { "passed": 23, "failed": 18 }
+}
