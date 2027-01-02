@@ -3,8 +3,7 @@
 import type React from "react"
 import { MessageCircle } from "lucide-react"
 import ReactMarkdown from "react-markdown"
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
-import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism"
+import dynamic from "next/dynamic"
 import type { Message } from "../../types/chat"
 import { latestProjectsId } from "../../lib/latestProjects"
 import ProfileCard, { profileData } from "../ui/ProfileCard"
@@ -44,6 +43,11 @@ type MdProps = {
   children?: React.ReactNode
 }
 
+// The code shows as plain text until the highlighter arrives
+const CodeBlock = dynamic(() => import("./CodeBlock"), {
+  loading: () => <div className="my-4 h-10 animate-pulse rounded-lg bg-muted" />,
+})
+
 // Custom components for ReactMarkdown
 const MarkdownComponents = {
   code: ({ node, inline, className, children, ...props }: MdProps) => {
@@ -52,15 +56,9 @@ const MarkdownComponents = {
     
     if (!inline && language) {
       return (
-        <SyntaxHighlighter
-          style={oneDark}
-          language={language}
-          PreTag="div"
-          className="rounded-lg my-4"
-          {...props}
-        >
+        <CodeBlock language={language} {...props}>
           {String(children).replace(/\n$/, '')}
-        </SyntaxHighlighter>
+        </CodeBlock>
       )
     }
     

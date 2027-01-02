@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
-import { useIsClassic } from "@/components/ThemeProvider"
+import { useThemed } from "@/components/themed"
 import { ClassicProjectCard } from "@/components/projects/ClassicProjectCard"
 import { ProjectCard } from "@/components/projects/ProjectCard"
 import { ProjectSheet } from "@/components/projects/ProjectSheet"
@@ -37,10 +37,10 @@ export default function AllProjects({ glass = true }: { glass?: boolean }) {
   const [open, setOpen] = useState<Project | null>(null)
   const [canScroll, setCanScroll] = useState([false, false])
   const rowRef = useRef<HTMLDivElement>(null)
-  const classic = useIsClassic()
+  const classic = useThemed(true, false)
   // The classic carousel has no filter chips, so a filter chosen in dark must not hide anything
   const projects = classic ? content.projects : filterProjects(content.projects, filter)
-  const step = classic ? SCROLL_STEP.classic : SCROLL_STEP.glass
+  const step = useThemed(SCROLL_STEP.classic, SCROLL_STEP.glass)
 
   const checkScroll = useCallback(() => {
     const row = rowRef.current

@@ -1,9 +1,11 @@
 "use client"
 
 import { useEffect, useRef, useSyncExternalStore, type HTMLAttributes } from "react"
-import { TactileGlassFx } from "tactile-glass-ui"
-import { cn } from "@/lib/utils"
-import { useIsClassic } from "../ThemeProvider"
+// Not cn(): tailwind-merge is 8 kB that the landing page would download only for this file, and no
+// caller's classes clash with the ones here
+import { clsx } from "clsx"
+import { useThemed } from "../themed"
+import { useGlassLibrary } from "./glassLibrary"
 
 // docs/design-spec.md, "Glass cards". The fluid and aurora zeros keep the rainbow aura off.
 export const GLASS_PROPS = {
@@ -55,8 +57,7 @@ const never = () => false
 // The server cannot know either answer, so it renders the CSS fallback
 export function useCanUseGlass() {
   // The classic theme has no glass at all, so it does not even probe for WebGL
-  const classic = useIsClassic()
-  return useSyncExternalStore(subscribe, classic ? never : canUseGlass, never)
+  return useSyncExternalStore(subscribe, useThemed(never, canUseGlass), never)
 }
 
 type GlassSurfaceProps = HTMLAttributes<HTMLDivElement> & {
@@ -71,7 +72,9 @@ export function GlassSurface({ radius = 24, glass: wanted = true, className, sty
   const cardRef = useRef<HTMLDivElement>(null)
   const layerRef = useRef<HTMLDivElement>(null)
   const supported = useCanUseGlass()
-  const glass = wanted && supported
+  // The CSS fallback stays on screen until the glass has downloaded
+  const library = useGlassLibrary(wanted && supported)
+  const glass = library !== null
 
   // The hull is behind the content and never sees the pointer itself, so pass the card's events on
   useEffect(() => {
@@ -96,7 +99,7 @@ export function GlassSurface({ radius = 24, glass: wanted = true, className, sty
       {...props}
       ref={cardRef}
       // isolate keeps the -z-10 layer above this card's own parent backgrounds
-      className={cn("relative isolate", className)}
+      className={clsx("relative isolate", className)}
       style={{ borderRadius: radius, ...style }}
     >
       <div
@@ -104,11 +107,11 @@ export function GlassSurface({ radius = 24, glass: wanted = true, className, sty
         aria-hidden="true"
         data-glass={glass ? "webgl" : "fallback"}
         // Border and fill belong to the fallback only: a glass hull must stay bare
-        className={cn("pointer-events-none absolute inset-0 -z-10 rounded-[inherit]", !glass && "bg-card shadow-surface")}
+        className={clsx("pointer-events-none absolute inset-0 -z-10 rounded-[inherit]", !glass && "bg-card shadow-surface")}
       >
-        {glass && (
+        {library && (
           // Inline styles, because the library's own stylesheet would override position classes
-          <TactileGlassFx {...GLASS_PROPS} style={{ position: "absolute", inset: 0, borderRadius: "inherit" }} />
+          <library.TactileGlassFx{...GLASS_PROPS} style={{ position: "absolute", inset: 0, borderRadius: "inherit" }} />
         )}
       </div>
       {children}

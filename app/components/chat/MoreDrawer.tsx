@@ -16,7 +16,7 @@ import {
 import { moreQuestions } from "@/constants/quickQuestions"
 import { useLayoutEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
-import { useIsClassic } from "../ThemeProvider"
+import { useThemed } from "../themed"
 import { GlassSurface } from "../ui/GlassSurface"
 
 interface MoreDrawerProps {
@@ -76,8 +76,8 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const dragControls = useDragControls()
-  const classic = useIsClassic()
-  const look = classic ? LOOKS.classic : LOOKS.glass
+  const classic = useThemed(true, false)
+  const look = useThemed(LOOKS.classic, LOOKS.glass)
   // A ref, because the second click of a double click arrives before any re-render
   const sentRef = useRef(false)
 

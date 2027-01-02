@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ComponentProps, type PointerEvent } from "react"
 import { cn } from "@/lib/utils"
-import { useIsClassic } from "../ThemeProvider"
+import { useThemed } from "../themed"
 import { GlassSurface } from "./GlassSurface"
 
 const REST = { x: 0, y: 0, scale: 1 }
@@ -16,7 +16,7 @@ type TiltGlassCardProps = ComponentProps<typeof GlassSurface> & {
 
 // A GlassSurface that leans towards the pointer, with the same physics as TactileCreditCard.
 export function TiltGlassCard({ maxTilt, flat, ...props }: TiltGlassCardProps) {
-  const classic = useIsClassic()
+  const classic = useThemed(true, false)
   const motion = useRef({ current: { ...REST }, target: REST, hover: false, frame: 0 })
 
   useEffect(() => {
