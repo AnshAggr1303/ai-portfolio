@@ -95,11 +95,14 @@ const Skills = () => {
       initial={{ scale: 0.98, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] as const }}
-      className="mx-auto w-full max-w-5xl rounded-4xl"
+      data-testid="skills-card"
+      className="mx-auto w-full max-w-5xl break-words rounded-4xl"
     >
       <Card className="w-full border-none px-0 pb-12 shadow-none bg-transparent">
         <CardHeader className="px-0 pb-1">
-          <CardTitle className="text-foreground px-0 text-4xl font-bold">Skills & Expertise</CardTitle>
+          <CardTitle className="text-foreground px-0 text-4xl font-bold">
+            <h2>Skills & Expertise</h2>
+          </CardTitle>
         </CardHeader>
 
         <CardContent className="px-0">
@@ -128,7 +131,7 @@ const Skills = () => {
                     >
                       <span
                         data-testid="skill-chip"
-                        className="flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#25282e,#17191d)] px-3 py-1.5 text-xs text-foreground light:bg-muted light:bg-none"
+                        className="flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#25282e,#17191d)] px-3 py-1.5 text-xs text-foreground light:rounded-[8px] light:border light:border-gray-700 light:bg-gray-800 light:bg-none light:text-gray-100 light:[&>svg]:size-3 light:[&>svg]:shrink-0"
                       >
                         {skill.icon}
                         {skill.name}

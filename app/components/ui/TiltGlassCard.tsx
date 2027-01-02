@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useRef, type ComponentProps, type PointerEvent } from "react"
+import { cn } from "@/lib/utils"
+import { useIsClassic } from "../ThemeProvider"
 import { GlassSurface } from "./GlassSurface"
 
 const REST = { x: 0, y: 0, scale: 1 }
@@ -8,10 +10,13 @@ const REST = { x: 0, y: 0, scale: 1 }
 type TiltGlassCardProps = ComponentProps<typeof GlassSurface> & {
   // Degrees, per card in docs/design-spec.md, "Glass cards"
   maxTilt: number
+  // Classes of the classic theme's panel. Given these, light draws a flat div: no glass, no tilt
+  flat?: string
 }
 
 // A GlassSurface that leans towards the pointer, with the same physics as TactileCreditCard.
-export function TiltGlassCard({ maxTilt, ...props }: TiltGlassCardProps) {
+export function TiltGlassCard({ maxTilt, flat, ...props }: TiltGlassCardProps) {
+  const classic = useIsClassic()
   const motion = useRef({ current: { ...REST }, target: REST, hover: false, frame: 0 })
 
   useEffect(() => {
@@ -57,6 +62,13 @@ export function TiltGlassCard({ maxTilt, ...props }: TiltGlassCardProps) {
     motion.current.hover = false
     motion.current.target = REST
     animate(event.currentTarget)
+  }
+
+  if (classic && flat !== undefined) {
+    // The glass-only props stay off the div
+    const { radius, glass, className, ...plain } = props
+    void [radius, glass, className]
+    return <div {...plain} className={cn("overflow-hidden bg-[#f3f4f6]", flat)} />
   }
 
   return (

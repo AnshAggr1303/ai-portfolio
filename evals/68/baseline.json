@@ -1,0 +1,17 @@
+{
+  "issue": 68,
+  "base": "redesign at b9476a5",
+  "correctness": {
+    "pass": ["eval-68-correctness.test.ts: 8 (C1 photo, C3, C4, C5)"],
+    "fail": ["eval-68-correctness.test.ts: 5 (C1 order, C2 x2, C6 starter x2)"]
+  },
+  "edge": {
+    "pass": ["eval-68-edge.test.ts: 11", "eval-68-edge.spec.ts: 36"],
+    "fail": ["eval-68-edge.test.ts: 1 (C1 tagline)", "eval-68-edge.spec.ts: 14 (skills-card and light glass tests)"]
+  },
+  "e2e": {
+    "pass": [],
+    "fail": ["eval-68.spec.ts: 16 (C1-C5, C7, C8 at 1280 and 375)"]
+  },
+  "browser_totals": { "passed": 36, "failed": 30 }
+}

@@ -48,7 +48,12 @@ export function Photos({ photos, className = "", title }: PhotosProps) {
   return (
     <div className={`mx-auto w-full ${className}`}>
       {/* One frame around all the photos keeps the page's glass count low however many there are */}
-      <TiltGlassCard maxTilt={12} data-testid="adventure-card" className="w-full p-2 font-sans">
+      <TiltGlassCard
+        maxTilt={12}
+        data-testid="adventure-card"
+        className="w-full p-2 font-sans"
+        flat="w-full rounded-3xl px-6 py-8 font-sans"
+      >
         {/* Title Section (if provided) */}
         {title && (
           <div className="p-4">
@@ -57,12 +62,12 @@ export function Photos({ photos, className = "", title }: PhotosProps) {
         )}
 
         {/* Photos Grid */}
-        <div className={`grid ${getGridClasses()} gap-2`}>
+        <div className={`grid ${getGridClasses()} gap-2 light:gap-6`}>
           {photos.map((photo, index) => (
             <button
               type="button"
               key={index}
-              className="relative aspect-square cursor-pointer overflow-hidden rounded-2xl"
+              className="group relative aspect-square cursor-pointer overflow-hidden rounded-2xl"
               onClick={() => openPhoto(photo)}
             >
               <Image
@@ -76,12 +81,14 @@ export function Photos({ photos, className = "", title }: PhotosProps) {
                     : "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 344px"
                 }
                 priority={index === 0}
-                className="object-cover"
+                // The image grows, not the button, so the panel's padding stays put
+                className="object-cover light:transition-transform light:group-hover:scale-[1.02] motion-reduce:!transform-none"
               />
 
-              {/* Frosted caption bar, plain CSS: the WebGL glass cannot blur a photo behind it */}
+              {/* Frosted caption bar, plain CSS: the WebGL glass cannot blur a photo behind it.
+                  The classic theme shows the caption over the whole photo, on hover and focus only */}
               {photo.caption && (
-                <span className="absolute inset-x-0 bottom-0 flex h-14 items-center bg-black/35 px-4 text-left backdrop-blur-md">
+                <span className="absolute inset-x-0 bottom-0 flex h-14 items-center bg-black/35 px-4 text-left backdrop-blur-md light:top-0 light:h-auto light:items-end light:bg-black/30 light:p-4 light:opacity-0 light:backdrop-blur-none light:transition-opacity light:group-hover:opacity-100 light:group-focus-visible:opacity-100">
                   <span className="line-clamp-2 text-sm font-medium text-white">{photo.caption}</span>
                 </span>
               )}
