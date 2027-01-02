@@ -29,16 +29,17 @@ export function Resume() {
 
   return (
     <div className="mx-auto w-full py-8 font-sans">
-      {/* p-2 leaves the 8px of glass showing around the preview */}
+      {/* p-2 leaves the 8px of glass showing around the preview; the classic panel has it flush */}
       <TiltGlassCard
         maxTilt={8}
         radius={16}
         data-testid="resume-card"
         onClick={handleDownload}
         className="group cursor-pointer p-2"
+        flat="group cursor-pointer rounded-xl"
       >
         {/* Preview Image */}
-        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg">
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg light:rounded-none">
           <Image
             src={resumeDetails.previewImageSrc || "/placeholder.svg"}
             alt="Resume Preview"
@@ -52,7 +53,7 @@ export function Resume() {
         {/* Details area */}
         <div className="p-5">
           <div className="flex items-center justify-between">
-            <div>
+            <div className="min-w-0 break-words">
               <h3 className="text-lg font-medium text-foreground">{resumeDetails.title}</h3>
               <p className="text-sm text-muted-foreground">{resumeDetails.description}</p>
               <div className="mt-1 flex text-xs text-muted-foreground">

@@ -32,7 +32,9 @@ export default function ThemeSwitch() {
       return
     }
     aimReveal(event.currentTarget)
-    document.startViewTransition(flip)
+    // A second click skips the running reveal, which rejects `ready`: expected, not an error.
+    // Optional, because a stand-in for the API may return nothing
+    document.startViewTransition(flip)?.ready?.catch(() => {})
   }
 
   return (
