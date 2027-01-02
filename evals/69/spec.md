@@ -43,4 +43,8 @@ Profile, skills, contact, resume and fun cards (#68); lazy loading of glass code
 new project content.
 
 ## Changes after lock
-(none)
+- Dispute review, `e2e/eval-69.spec.ts` only, criteria unchanged. C3: the swipe is now real touch events
+  (`Input.dispatchTouchEvent`), checked against a plain div first, because `synthesizeScrollGesture`
+  scrolls nothing on the CI runners. C1: waits for the chat to stop moving and reads all card tops at
+  once. C4: 30 s per sheet image, and a failure prints the image's state. C8: 60 s for each wait while
+  software WebGL draws the dark page.

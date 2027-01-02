@@ -46,17 +46,17 @@ async function visitProjects(page: Page, theme: "light" | "dark" = "light") {
   await page.mouse.move(1, 1)
 }
 
-async function openMore(page: Page) {
+async function openMore(page: Page, timeout?: number) {
   const more = page.getByRole("button", { name: "More", exact: true })
   const show = page.getByRole("button", { name: "Show quick questions" })
-  await expect(more.or(show)).toBeVisible()
+  await expect(more.or(show)).toBeVisible({ timeout })
   if (!(await more.isVisible())) await show.click()
   await more.click()
-  await expect(drawerOf(page)).toBeVisible()
+  await expect(drawerOf(page)).toBeVisible({ timeout })
 }
 
 // Waits until an entrance animation has come to rest
-async function settled(locator: Locator) {
+async function settled(locator: Locator, timeout?: number) {
   let last = ""
   await expect
     .poll(async () => {
@@ -64,8 +64,38 @@ async function settled(locator: Locator) {
       const same = now === last
       last = now
       return same
-    }, { intervals: [200] })
+    }, { intervals: [200], timeout })
     .toBe(true)
+}
+
+// A finger dragging to the left, sent as real touch events for the browser to turn into a scroll.
+// (CDP's synthesizeScrollGesture scrolls nothing on the Linux CI runners, not even a plain div.)
+async function swipeLeft(page: Page, from: { x: number; y: number }, distance: number) {
+  const session = await page.context().newCDPSession(page)
+  const touch = (type: "touchStart" | "touchMove" | "touchEnd", x?: number) =>
+    session.send("Input.dispatchTouchEvent", { type, touchPoints: x === undefined ? [] : [{ x, y: from.y }] })
+  await touch("touchStart", from.x)
+  for (let step = 1; step <= 12; step++) {
+    await page.waitForTimeout(16)
+    await touch("touchMove", from.x - Math.round((distance * step) / 12))
+  }
+  await touch("touchEnd")
+  await session.detach()
+}
+
+// Proves that the swipe above scrolls on this machine, with no app code involved
+async function expectSwipeScrollsPlainDiv(page: Page) {
+  const lab = await page.context().newPage()
+  await lab.setContent(
+    '<meta name="viewport" content="width=device-width">' +
+      '<div id="row" style="width:300px;height:200px;overflow-x:auto"><div style="width:900px;height:200px"></div></div>',
+  )
+  await swipeLeft(lab, { x: 260, y: 100 }, 220)
+  await expect
+    .poll(() => lab.locator("#row").evaluate((el) => el.scrollLeft), { message: "control: a plain div swipes" })
+    .toBeGreaterThan(50)
+  await lab.close()
+  await page.bringToFront()
 }
 
 const luminance = (rgb: number[]) => {
@@ -174,7 +204,10 @@ for (const size of SIZES) {
       }
       await expectNoGlass(page)
 
-      const tops: number[] = []
+      // The chat scrolls down to the new message; measure once the cards have come to rest
+      await settled(cards(page).first())
+      // All tops are read in one go, so nothing can move between one card and the next
+      const tops = await cards(page).evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top))
       let lastLeft = -Infinity
       for (const project of projects) {
         const card = cardFor(page, project.title)
@@ -183,7 +216,6 @@ for (const size of SIZES) {
         expect(Math.abs(box.height - 378), `${project.title} height ${box.height}`).toBeLessThanOrEqual(4)
         expect(box.x, "cards run left to right").toBeGreaterThan(lastLeft)
         lastLeft = box.x
-        tops.push(box.y)
 
         const label = card.getByText(project.label, { exact: true })
         const title = card.getByText(project.title, { exact: true })
@@ -270,14 +302,10 @@ for (const size of SIZES) {
       }
 
       if (size.width < 500) {
+        await expectSwipeScrollsPlainDiv(page)
         const box = (await cards(page).first().boundingBox())!
-        const session = await page.context().newCDPSession(page)
-        await session.send("Input.synthesizeScrollGesture", {
-          x: Math.round(Math.min(size.width - 30, box.x + box.width - 20)),
-          y: Math.round(box.y + box.height / 2),
-          xDistance: -220,
-          gestureSourceType: "touch",
-        })
+        const x = Math.round(Math.min(size.width - 30, box.x + box.width - 20))
+        await swipeLeft(page, { x, y: Math.round(box.y + box.height / 2) }, 220)
         await expect.poll(position, { message: "a swipe moves the row" }).toBeGreaterThan(50)
         await expect(left).toBeEnabled()
       }
@@ -366,9 +394,20 @@ for (const size of SIZES) {
         const picture = sheet.getByRole("img", { name: image.alt, exact: true })
         await picture.scrollIntoViewIfNeeded()
         await expect(picture).toBeVisible()
+        // The server resizes and re-encodes each picture on first request, which can be slow on a
+        // small CI runner. A failure prints what the picture was doing.
         await expect
-          .poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
-          .toBe(true)
+          .poll(
+            () =>
+              picture.evaluate((img: HTMLImageElement) => {
+                if (img.complete && img.naturalWidth > 0) return "loaded"
+                const { top, bottom } = img.getBoundingClientRect()
+                const { complete, naturalWidth, currentSrc, loading } = img
+                return JSON.stringify({ complete, naturalWidth, currentSrc, loading, top, bottom })
+              }),
+            { timeout: 30_000, message: image.src },
+          )
+          .toBe("loaded")
       }
       const firstImage = sheet.getByRole("img", { name: project.media.images[0].alt, exact: true })
       expect((await firstImage.boundingBox())!.y, "images come after the links").toBeGreaterThan(
@@ -572,8 +611,9 @@ for (const size of SIZES) {
     })
 
     test("C8: switching theme with projects on screen swaps the look and keeps the messages", async ({ page }) => {
-      // Software WebGL draws the glass cards, which is slow
-      test.setTimeout(180_000)
+      // Software WebGL draws the glass cards, which is slow: every wait on the dark page gets longer
+      test.setTimeout(300_000)
+      const slow = { timeout: 60_000 }
       const errors = watchErrors(page)
       await visitProjects(page)
       const filters = page.getByRole("group", { name: "Filter projects" })
@@ -583,27 +623,27 @@ for (const size of SIZES) {
       const asked = await question.count()
 
       await page.getByTestId("theme-switch").click()
-      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
-      await expect(filters).toBeVisible()
-      await expect.poll(() => row.locator("canvas").count()).toBeGreaterThan(0)
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark", slow)
+      await expect(filters).toBeVisible(slow)
+      await expect.poll(() => row.locator("canvas").count(), slow).toBeGreaterThan(0)
       await expect(cards(page)).toHaveCount(projects.length)
       await expect(page.getByText("Mocked reply.")).toHaveCount(1)
       await expect(question).toHaveCount(asked)
       await shot(page, "switched-dark")
 
-      await openMore(page)
+      await openMore(page, slow.timeout)
       const sheet = page.getByTestId("more-sheet")
-      await settled(sheet)
+      await settled(sheet, slow.timeout)
       const box = (await sheet.boundingBox())!
       const [body] = await painted(page, [{ x: Math.round(box.x) + 8, y: Math.round(box.y + box.height / 2) }])
       expect(luminance(body), "the dark drawer stays dark").toBeLessThan(0.08)
       await shot(page, "dark-drawer")
       await page.keyboard.press("Escape")
-      await expect(drawerOf(page)).toBeHidden()
+      await expect(drawerOf(page)).toBeHidden(slow)
 
       await page.getByTestId("theme-switch").click()
-      await expect(page.locator("html")).toHaveAttribute("data-theme", "light")
-      await expect(filters).toHaveCount(0)
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "light", slow)
+      await expect(filters).toHaveCount(0, slow)
       await expectNoGlass(page)
       await expect(cards(page)).toHaveCount(projects.length)
       await expect(page.getByText("Mocked reply.")).toHaveCount(1)
