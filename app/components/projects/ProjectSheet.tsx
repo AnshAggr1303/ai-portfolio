@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react"
 import Image from "next/image"
 import { motion, MotionConfig } from "framer-motion"
 import { ChevronRight, Link as LinkIcon, X } from "lucide-react"
-import { useIsClassic } from "@/components/ThemeProvider"
+import { useThemed } from "@/components/themed"
 import type { Project, ProjectImage } from "@/lib/contentTypes"
 import { cn } from "@/lib/utils"
 
@@ -43,8 +43,8 @@ const LOOKS = {
 
 export function ProjectSheet({ project, onClose }: { project: Project; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const classic = useIsClassic()
-  const look = classic ? LOOKS.classic : LOOKS.glass
+  const classic = useThemed(true, false)
+  const look = useThemed(LOOKS.classic, LOOKS.glass)
   const heading = cn("text-sm font-semibold uppercase tracking-wide", look.heading)
   const links = [
     ...(project.repo ? [{ name: "GitHub", url: project.repo }] : []),

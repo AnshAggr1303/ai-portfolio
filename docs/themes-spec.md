@@ -12,7 +12,7 @@ One app, one content folder, one chat API. Only the presentation changes with th
 ## How the theme is chosen
 - Stored in a `theme` cookie (`light` | `dark`), read on the server in `app/layout.tsx`, so the page renders in the right theme with no flash.
 - No cookie: use `portfolio.config.ts` `defaultTheme` (`"dark"` for this site). The first paint must match.
-- `<html data-theme="light|dark">` is the single switch for CSS; components read it through `useTheme()`.
+- `<html data-theme="light|dark">` is the single switch for CSS; components pick their variant with `useThemed(light, dark)`.
 
 ## Theme switch (reference: `docs/reference/theme-switch.dc.html`)
 - Button just left of the GitHub Repo button on the landing page, and in the chat top bar.

@@ -58,6 +58,28 @@ test("the theme switch flips data-theme on a phone, and the choice survives a re
   await expect(page.getByRole("button", { name: `Switch to ${start} theme` })).toBeVisible()
 })
 
+test("a click on the theme switch leaves the visitor typing where they were", async ({ page }) => {
+  await page.goto("/")
+  await page.waitForLoadState("networkidle")
+  const input = page.getByRole("textbox", { name: "Ask me anything" })
+  await input.fill("half a question")
+  await page.getByTestId("theme-switch").click()
+  await expect(input).toBeFocused()
+  await page.keyboard.type(", finished")
+  await expect(input).toHaveValue("half a question, finished")
+})
+
+test("a reply with code is highlighted once the highlighter has downloaded", async ({ page }) => {
+  await page.route("**/api/chat", (route) => route.fulfill({ json: { response: "```js\nconst answer = 42\n```" } }))
+  await page.goto("/chat")
+  const input = page.getByPlaceholder("Ask me anything")
+  await page.waitForLoadState("networkidle")
+  await input.fill("Tell me something")
+  await input.press("Enter")
+  // The highlighter wraps each token in a span of its own
+  await expect(page.locator("code span", { hasText: /^const$/ })).toBeVisible()
+})
+
 test("every page has the dark background and self-hosted fonts", async ({ page }) => {
   // A light OS setting must not switch the site to light
   await page.emulateMedia({ colorScheme: "light" })

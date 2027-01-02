@@ -1,4 +1,4 @@
-// Port of docs/reference/fluid-cursor.js (dark values only, the site has no light theme).
+// Port of docs/reference/fluid-cursor.js (dark values only: the light theme has no cursor).
 // Soft splats that drift, spread and fade. Only the pointer makes them, and the loop sleeps
 // when nothing is left, so an idle page costs nothing.
 
@@ -25,6 +25,8 @@ export function createFluidCursor(ctx: CanvasRenderingContext2D) {
   const parts: Splat[] = []
   let raf = 0
   let previous: number | null = null
+  // Marks the canvas, and the chunk this code ships in. Tests may draw into a context without one
+  ctx.canvas?.setAttribute("data-engine", "fluid-cursor-engine")
 
   const paint = (now: number) => {
     // The reference's numbers are per 60 Hz frame. Count the frames' worth of time that passed, so

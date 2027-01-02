@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react"
-import { applyTheme, type Theme } from "../lib/theme"
+import { applyTheme, type Theme } from "../lib/applyTheme"
 
 interface ThemeContextValue {
   theme: Theme

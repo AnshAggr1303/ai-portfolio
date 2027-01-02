@@ -4,7 +4,7 @@ import Image from "next/image"
 import type React from "react"
 import { useState } from "react"
 import { content } from "../../../generated/content"
-import { useIsClassic } from "../ThemeProvider"
+import { useThemed } from "../themed"
 
 export interface ProfileCardProps {
   name: string
@@ -20,7 +20,7 @@ export interface ProfileCardProps {
 
 // No animation or hover effect of its own: the message around it already fades in
 const ProfileCard: React.FC<ProfileCardProps> = ({ name, age, location, title, tagline, bio, tags, profileImage }) => {
-  const classic = useIsClassic()
+  const classic = useThemed(true, false)
   const [imageError, setImageError] = useState(false)
 
   return (

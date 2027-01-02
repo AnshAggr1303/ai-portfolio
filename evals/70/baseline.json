@@ -1,0 +1,18 @@
+{
+  "issue": 70,
+  "base": "redesign at 41d0752",
+  "source": "the eval writers' own runs before the build (edge results come from several partial runs)",
+  "correctness": {
+    "pass": ["eval-70-correctness.test.ts: 1 (C2 positive control)"],
+    "fail": ["eval-70-correctness.test.ts: 11 (C1, C2, C4)"]
+  },
+  "edge": {
+    "pass": ["eval-70-edge.spec.ts: 17"],
+    "fail": ["eval-70-edge.spec.ts: 9 (C2 x6 incl. positive control, C5 fluid cursor, slow-network C3 and C5)"]
+  },
+  "e2e": {
+    "pass": ["eval-70.spec.ts: 8 (C3 and C5 fallbacks at 1280 and 375)"],
+    "fail": ["eval-70.spec.ts: 8 (C2, C4, C5 landing switch at 1280 and 375)"]
+  },
+  "browser_totals": { "passed": 25, "failed": 17 }
+}

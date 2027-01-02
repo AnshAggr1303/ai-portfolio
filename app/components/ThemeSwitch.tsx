@@ -43,6 +43,9 @@ export default function ThemeSwitch() {
       data-testid="theme-switch"
       aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
       onClick={toggle}
+      // A click or tap leaves focus, the caret and a phone's keyboard where they were, so a visitor
+      // can switch in the middle of typing. The keyboard still reaches the button with Tab
+      onMouseDown={(event) => event.preventDefault()}
       className={`${styles.pill} ${styles[theme]}`}
     >
       <span aria-hidden="true" data-testid="theme-switch-knob" className={styles.knob} />

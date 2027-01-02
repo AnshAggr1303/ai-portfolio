@@ -2,8 +2,8 @@
 
 import type { KeyboardEvent } from "react"
 import { BarChart3, Calendar, Code, Map, Mic, Package, Receipt, Waves, type LucideIcon } from "lucide-react"
-import { TactileCreditCard } from "tactile-glass-ui"
 import { useCanUseGlass } from "@/components/ui/GlassSurface"
+import { useGlassLibrary } from "@/components/ui/glassLibrary"
 import type { Project } from "@/lib/contentTypes"
 
 // docs/design-spec.md, "Project cards". Every optical prop not listed here stays at the library default.
@@ -96,7 +96,7 @@ type ProjectCardProps = { project: Project; onOpen: () => void; glass?: boolean 
 
 export function ProjectCard({ project, onOpen, glass: wanted = true }: ProjectCardProps) {
   const supported = useCanUseGlass()
-  const glass = wanted && supported
+  const library = useGlassLibrary(wanted && supported)
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== "Enter" && event.key !== " ") return
@@ -114,10 +114,10 @@ export function ProjectCard({ project, onOpen, glass: wanted = true }: ProjectCa
       onKeyDown={onKeyDown}
       className="shrink-0 cursor-pointer rounded-[24px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      {glass ? (
-        <TactileCreditCard {...CARD_PROPS} style={{ ...CARD_SIZE, cursor: "pointer" }}>
+      {library ? (
+        <library.TactileCreditCard {...CARD_PROPS} style={{ ...CARD_SIZE, cursor: "pointer" }}>
           <Face project={project} />
-        </TactileCreditCard>
+        </library.TactileCreditCard>
       ) : (
         <div data-glass="fallback" className="h-80 w-56 rounded-[24px] bg-[rgba(16,16,20,.9)] p-6 light:text-white light:[--card-icon-muted:#b4b4bd] light:[--card-text:#fff]">
           <div className="flex h-full flex-col justify-between">

@@ -1,17 +1,22 @@
 "use client"
 
-import FluidCursor from "./components/FluidCursor"
 import ThemeSwitch from "./components/ThemeSwitch"
-import { useTheme } from "./components/ThemeProvider"
+import { useThemed } from "./components/themed"
 import { GlassSurface } from "@/components/ui/GlassSurface"
 import { MotionConfig, motion, type Variants } from "framer-motion"
 import { ArrowRight, BriefcaseBusiness, Github, Laugh, Layers, PartyPopper, UserRoundSearch, Loader2 } from "lucide-react"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { MAX_MESSAGE_CHARS } from "./lib/chatLimits"
 import config from "../portfolio.config"
-import { content } from "../generated/content"
+// Not content.ts: that would send this page every project and skill
+import { profile } from "../generated/profile"
+
+// Downloaded in the dark theme only. `loading` gives it a Suspense boundary of its own, so that
+// switching theme never blanks the page while it arrives
+const FluidCursor = dynamic(() => import("./components/FluidCursor"), { loading: () => null })
 
 /* ---------- quick-question data ---------- */
 const questions = {
@@ -49,8 +54,8 @@ export default function Home() {
   const [loadingQuery, setLoadingQuery] = useState<string | null>(null)
   const router = useRouter()
   // One tree for both themes, so that switching keeps the typed text and the switch keeps focus
-  const classic = useTheme().theme === "light"
-  const logoAlt = `${content.profile.firstName} Logo`
+  const classic = useThemed(true, false)
+  const logoAlt = `${profile.firstName} Logo`
 
   const goToChat = async (query: string) => {
     setIsNavigating(true)
@@ -82,7 +87,7 @@ export default function Home() {
         <div
           aria-hidden="true"
           data-testid="watermark"
-          data-name={content.profile.firstName}
+          data-name={profile.firstName}
           className="pointer-events-none absolute inset-x-0 bottom-0 flex select-none justify-center overflow-hidden whitespace-nowrap text-[min(300px,34vw)] font-extrabold leading-[0.8] text-white/[0.03] before:content-[attr(data-name)] light:font-black light:before:bg-gradient-to-b light:before:from-neutral-500/10 light:before:to-neutral-500/[0.03] light:before:bg-clip-text light:before:text-transparent"
         />
 
@@ -145,7 +150,7 @@ export default function Home() {
               priority
             />
           )}
-          <h2 className="text-xl font-semibold light:md:text-2xl">Hey, I&apos;m {content.profile.firstName} 👋</h2>
+          <h2 className="text-xl font-semibold light:md:text-2xl">Hey, I&apos;m {profile.firstName} 👋</h2>
           <h1 className="text-5xl font-extrabold tracking-[-1.5px] light:font-bold light:tracking-normal sm:text-[72px] sm:leading-[1.15] sm:tracking-[-2.5px]">
             AI Portfolio
           </h1>
