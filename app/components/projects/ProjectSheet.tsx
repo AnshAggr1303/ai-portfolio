@@ -173,6 +173,9 @@ export function ProjectSheet({ project, onClose }: { project: Project; onClose: 
                     width={auto ? 800 : undefined}
                     height={auto ? 600 : undefined}
                     sizes={look.sizes}
+                    // The sheet exists only once opened, so nothing is saved by waiting; lazy loading
+                    // inside this scrolling, scaling dialog sometimes never started the request
+                    loading="eager"
                     className={auto ? "h-auto w-full" : "object-cover"}
                   />
                 </div>
