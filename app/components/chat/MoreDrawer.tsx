@@ -15,32 +15,60 @@ import {
 } from "lucide-react"
 import { moreQuestions } from "@/constants/quickQuestions"
 import { useLayoutEffect, useRef, useState } from "react"
+import { cn } from "@/lib/utils"
+import { useIsClassic } from "../ThemeProvider"
 import { GlassSurface } from "../ui/GlassSurface"
 
 interface MoreDrawerProps {
   onSendMessage: (message: string) => void
 }
 
-// Category icon and color mapping
+// Category icon and color mapping: iconColor for dark, classicIcon on a tint for light
 const getCategoryConfig = (category: string) => {
   switch (category) {
     case "Professional":
-      return { icon: Briefcase, iconColor: "text-green-400" }
+      return { icon: Briefcase, iconColor: "text-green-400", classicIcon: "text-green-600", tint: "bg-green-500/10" }
     case "Achievements & Recognition":
-      return { icon: Trophy, iconColor: "text-yellow-400" }
+      return { icon: Trophy, iconColor: "text-yellow-400", classicIcon: "text-yellow-600", tint: "bg-yellow-500/10" }
     case "Tech & Code":
-      return { icon: Code, iconColor: "text-purple-400" }
+      return { icon: Code, iconColor: "text-purple-400", classicIcon: "text-purple-600", tint: "bg-purple-500/10" }
     case "Journey & Timeline":
-      return { icon: Clock, iconColor: "text-indigo-400" }
+      return { icon: Clock, iconColor: "text-indigo-400", classicIcon: "text-indigo-600", tint: "bg-indigo-500/10" }
     case "Hobbies & Interests":
-      return { icon: Heart, iconColor: "text-pink-400" }
+      return { icon: Heart, iconColor: "text-pink-400", classicIcon: "text-pink-600", tint: "bg-pink-500/10" }
     case "Quick Facts":
-      return { icon: Zap, iconColor: "text-orange-400" }
+      return { icon: Zap, iconColor: "text-orange-400", classicIcon: "text-orange-600", tint: "bg-orange-500/10" }
     case "Me":
-      return { icon: User2, iconColor: "text-blue-400" }
+      return { icon: User2, iconColor: "text-blue-400", classicIcon: "text-blue-600", tint: "bg-blue-500/10" }
     default:
-      return { icon: Sparkles, iconColor: "text-muted-foreground" }
+      return { icon: Sparkles, iconColor: "text-muted-foreground", classicIcon: "text-gray-600", tint: "bg-gray-500/10" }
   }
+}
+
+// One drawer for both themes: the light one is the original site's, with a row per question
+const LOOKS = {
+  glass: {
+    overlay: "bg-black/60",
+    sheet: "bg-[rgba(16,16,20,.72)] backdrop-blur-xl",
+    close: "right-5 top-5 h-10 w-10 bg-[rgba(16,16,20,.9)] text-white hover:bg-black",
+    handle: "bg-muted",
+    list: "space-y-6",
+    group: "divide-y divide-white/5 overflow-hidden rounded-2xl bg-muted",
+    row: "py-3.5 focus-visible:-outline-offset-2",
+    rowIdle: "hover:bg-muted",
+    footer: "border-white/5",
+  },
+  classic: {
+    overlay: "bg-black/20 backdrop-blur-md",
+    sheet: "bg-white shadow-2xl",
+    close: "right-6 top-6 h-9 w-9 border border-gray-200 bg-gray-100 text-gray-600 hover:bg-gray-200",
+    handle: "bg-gray-300",
+    list: "space-y-8",
+    group: "space-y-2",
+    row: "rounded-2xl py-4",
+    rowIdle: "bg-gray-50 hover:bg-gray-100",
+    footer: "border-gray-200 bg-gray-50",
+  },
 }
 
 export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
@@ -48,6 +76,10 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const dragControls = useDragControls()
+  const classic = useIsClassic()
+  const look = classic ? LOOKS.classic : LOOKS.glass
+  // A ref, because the second click of a double click arrives before any re-render
+  const sentRef = useRef(false)
 
   // showModal puts the sheet above every transformed ancestor, keeps focus inside and returns it after
   useLayoutEffect(() => {
@@ -58,6 +90,8 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
   }, [])
 
   const handleQuestionClick = (question: string, id: string) => {
+    if (sentRef.current) return
+    sentRef.current = true
     setSelectedId(id)
     onSendMessage(question)
     // Close drawer after showing selection
@@ -91,7 +125,7 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               data-testid="more-overlay"
-              className="flex h-full items-end justify-center bg-black/60"
+              className={cn("flex h-full items-end justify-center", look.overlay)}
               onClick={(event) => event.target === event.currentTarget && setOpen(false)}
             >
               <motion.div
@@ -107,15 +141,15 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                 dragElastic={{ top: 0, bottom: 0.3 }}
                 onDragEnd={handleDragEnd}
                 data-testid="more-sheet"
-                // The dark blur sits behind the glass so the rows stay readable over the chat
-                className="h-[85vh] w-full max-w-lg overflow-hidden rounded-t-[24px] bg-[rgba(16,16,20,.72)] backdrop-blur-xl light:bg-white"
+                // In dark the blur sits behind the glass so the rows stay readable over the chat
+                className={cn("h-[85vh] w-full max-w-lg overflow-hidden rounded-t-[24px]", look.sheet)}
               >
                 {/* 24px taller than the sheet: the glass keeps its radius and the bottom corners are cut off */}
                 <GlassSurface radius={24} className="flex h-[calc(100%+24px)] flex-col pb-6">
                   <button
                     type="button"
                     aria-label="Close"
-                    className="absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(16,16,20,.9)] text-white transition-colors hover:bg-black"
+                    className={cn("absolute z-10 flex items-center justify-center rounded-full transition-colors", look.close)}
                     onClick={() => setOpen(false)}
                   >
                     <X className="h-5 w-5" />
@@ -125,26 +159,35 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                     className="cursor-grab touch-none select-none px-6 pb-4 pt-3"
                     onPointerDown={(event) => dragControls.start(event)}
                   >
-                    <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-muted" />
+                    <div className={cn("mx-auto mb-4 h-1.5 w-10 rounded-full", look.handle)} />
                     <h2 className="pr-12 text-3xl font-bold tracking-tight">More Options</h2>
                     <p className="mt-1 text-base font-medium text-muted-foreground">
                       Choose what you&apos;d like to explore
                     </p>
                   </div>
 
-                  <div data-testid="more-list" className="flex-1 space-y-6 overflow-y-auto overscroll-contain px-6 pb-6">
+                  <div data-testid="more-list" className={cn("flex-1 overflow-y-auto overscroll-contain px-6 pb-6", look.list)}>
                     {moreQuestions.map((group) => {
-                      const { icon: CategoryIcon, iconColor } = getCategoryConfig(group.category)
+                      const { icon: CategoryIcon, iconColor, classicIcon, tint } = getCategoryConfig(group.category)
 
                       return (
                         <section key={group.category}>
-                          <h3 className="mb-2 flex items-center gap-2 px-1 text-sm font-semibold text-muted-foreground">
-                            <CategoryIcon className={`h-4 w-4 ${iconColor}`} />
-                            {group.category}
-                          </h3>
+                          {classic ? (
+                            <div className="mb-4 flex items-center gap-3">
+                              <div className={cn("flex h-10 w-10 items-center justify-center rounded-2xl", tint)}>
+                                <CategoryIcon className={cn("h-5 w-5", classicIcon)} />
+                              </div>
+                              <h3 className="text-xl font-semibold tracking-tight">{group.category}</h3>
+                            </div>
+                          ) : (
+                            <h3 className="mb-2 flex items-center gap-2 px-1 text-sm font-semibold text-muted-foreground">
+                              <CategoryIcon className={`h-4 w-4 ${iconColor}`} />
+                              {group.category}
+                            </h3>
+                          )}
 
-                          {/* One rounded block per group, rows split by hairlines */}
-                          <div className="divide-y divide-white/5 light:divide-black/5 overflow-hidden rounded-2xl bg-muted">
+                          {/* Dark: one rounded block per group, rows split by hairlines. Light: separate rows */}
+                          <div className={look.group}>
                             {group.questions.map((item) => {
                               const selected = selectedId === item.id
                               return (
@@ -152,9 +195,11 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                                   key={item.id}
                                   type="button"
                                   onClick={() => handleQuestionClick(item.question, item.id)}
-                                  className={`group flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-base font-medium transition-colors focus-visible:-outline-offset-2 ${
-                                    selected ? "bg-primary text-primary-foreground" : "hover:bg-muted"
-                                  }`}
+                                  className={cn(
+                                    "group flex w-full items-center justify-between gap-3 px-4 text-left text-base font-medium transition-colors",
+                                    look.row,
+                                    selected ? "bg-primary text-primary-foreground" : look.rowIdle,
+                                  )}
                                 >
                                   {item.label}
                                   <ChevronRight
@@ -169,7 +214,7 @@ export default function MoreDrawer({ onSendMessage }: MoreDrawerProps) {
                     })}
                   </div>
 
-                  <p className="border-t border-white/5 light:border-black/5 px-6 py-4 text-center text-xs font-medium text-muted-foreground">
+                  <p className={cn("border-t px-6 py-4 text-center text-xs font-medium text-muted-foreground", look.footer)}>
                     Drag down or tap outside to close
                   </p>
                 </GlassSurface>
